@@ -133,6 +133,7 @@ class Typo3DocsThemeExtension extends Extension implements PrependExtensionInter
                         'confval_fields' => $this->getConfigValue($configs, 'confval_fields', ''),
                         'lint' => $this->getConfigValue($configs, 'lint', 'false'),
                         'lint_discouraged_phrases' => $this->getConfigValue($configs, 'lint_discouraged_phrases', ''),
+                        'lint_heading_allowed_words' => $this->getConfigValue($configs, 'lint_heading_allowed_words', ''),
                     ],
                 ],
             );
