@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace T3Docs\Typo3DocsTheme\Api;
 
-use function curl_close;
 use function curl_exec;
 use function curl_getinfo;
 use function curl_init;
@@ -68,7 +67,6 @@ final class TerService
 
         $response = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-        curl_close($ch);
 
         return $status === 200 && is_string($response) ? $response : null;
     }
