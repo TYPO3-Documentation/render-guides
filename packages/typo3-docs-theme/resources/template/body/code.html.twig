@@ -12,7 +12,7 @@
         {% set startWithLineNumber = node.startingLineNumber %}
     {% endif %}
 
-    {{ node.value | codehighlight(language=node.language, showLineNumbers=showLineNumbers, startWithLineNumber=startWithLineNumber, emphasizeLines=node.emphasizeLines, classes=node.classesString) | fold_lines(foldedLines) }}
+    {{ node.value | codehighlight(language=node.language ?? '', showLineNumbers=showLineNumbers, startWithLineNumber=startWithLineNumber, emphasizeLines=node.emphasizeLines, classes=node.classesString) | fold_lines(foldedLines) }}
     <div class="code-block-actions">
         {%- if foldedLines %}
             <button type="button" class="code-block-unfold" title="Show all lines" aria-pressed="false" hidden>
