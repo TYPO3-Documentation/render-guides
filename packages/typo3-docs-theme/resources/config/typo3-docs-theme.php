@@ -120,6 +120,7 @@ use T3Docs\Typo3DocsTheme\TextRoles\IssueReferenceTextRole;
 use T3Docs\Typo3DocsTheme\TextRoles\JavaScriptTextRole;
 use T3Docs\Typo3DocsTheme\TextRoles\OutputTextTextRole;
 use T3Docs\Typo3DocsTheme\TextRoles\PhpTextRole;
+use T3Docs\Typo3DocsTheme\TextRoles\PrivateIssueTextRole;
 use T3Docs\Typo3DocsTheme\TextRoles\RestructuredTextTextRole;
 use T3Docs\Typo3DocsTheme\TextRoles\ScssTextRole;
 use T3Docs\Typo3DocsTheme\TextRoles\ShellTextTextRole;
@@ -327,6 +328,8 @@ return static function (ContainerConfigurator $container): void {
         ->set(MainMenuJsonDocumentRenderer::class)
         ->tag('phpdoc.guides.noderenderer.mainmenu')
         ->set(IssueReferenceTextRole::class)
+        ->tag('phpdoc.guides.parser.rst.text_role')
+        ->set(PrivateIssueTextRole::class)
         ->tag('phpdoc.guides.parser.rst.text_role')
         ->set(phpDocumentor\Guides\ReferenceResolvers\Interlink\DefaultInventoryLoader::class)
         ->set(DefaultInterlinkParser::class)

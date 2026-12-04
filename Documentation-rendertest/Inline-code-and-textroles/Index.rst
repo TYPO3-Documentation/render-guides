@@ -47,6 +47,7 @@ html             ``:html:`<a href="#">```                          :html:`<a hre
 issue            ``:issue:`12345```                                :issue:`12345`                               To link to a TYPO3 issue.
 js               ``:js:`var f = function () {return 1;}```         :js:`var f = function () {return 1;}`
 php              ``:php:`$result = $a + 23;```                     :php:`$result = $a + 23;`
+privateissue     ``:privateissue:`123456```                        :privateissue:`123456`                       To name a private security issue in a changelog entry, without a link.
 sep              ``:sep:`|```                                      :sep:`|`                                     To give the separator '\|' a special style in some contexts like ``:ref:`Styled-Definition-Lists```
 ts               ``:ts:`lib.hello.value = Hello World!```          :ts:`lib.hello.value = Hello World!`
 typoscript       ``:typoscript:`lib.hello.value = Hello World!```  :typoscript:`lib.hello.value = Hello World!`

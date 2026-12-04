@@ -8,6 +8,8 @@ Important: #94951 - Restrict export functionality to allowed users
 
 See :issue:`94951`
 
+:privateissue:`123456`
+
 .. important::
     This change was introduced as part of the
     `TYPO3 11.5.11 and 10.4.29 security release <https://typo3.org/security/advisory/typo3-core-sa-2022-001>`__.
