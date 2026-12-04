@@ -2,6 +2,10 @@
 Document Title
 ==============
 
-Lorem Ipsum Dolor. :privateissue:`123456`
+See :issue:`102056`
 
-See :issue:`102056` and :privateissue:`98765`.
+:privateissue:`123456`
+
+Lorem Ipsum Dolor. :privateissue:`98765` Sit amet.
+
+:privateissue:`1` :privateissue:`2`

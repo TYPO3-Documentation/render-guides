@@ -7,13 +7,14 @@ namespace T3Docs\Typo3DocsTheme\Tests\Unit\TextRoles;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use phpDocumentor\Guides\Nodes\Inline\PlainTextInlineNode;
 use phpDocumentor\Guides\RestructuredText\Parser\DocumentParserContext;
 use Psr\Log\LoggerInterface;
+use T3Docs\Typo3DocsTheme\Nodes\Inline\PrivateIssueInlineNode;
 use T3Docs\Typo3DocsTheme\TextRoles\PrivateIssueTextRole;
 
 /**
- * A private issue is named, never linked: the reader could not open the link.
+ * A private issue is kept as meta information: it is neither linked, the reader
+ * could not open the link, nor shown.
  */
 #[CoversClass(PrivateIssueTextRole::class)]
 final class PrivateIssueTextRoleTest extends TestCase
@@ -27,26 +28,27 @@ final class PrivateIssueTextRoleTest extends TestCase
     }
 
     #[DataProvider('issueNumbers')]
-    public function testNamesTheIssueWithoutLinkingIt(string $content, string $expected): void
+    public function testKeepsTheIssueWithoutShowingIt(string $content, int $expected): void
     {
         $logger = $this->createMock(LoggerInterface::class);
         $logger->expects(self::never())->method('warning');
 
         $node = $this->process(new PrivateIssueTextRole($logger), $content);
 
-        self::assertInstanceOf(PlainTextInlineNode::class, $node);
-        self::assertSame($expected, $node->getValue());
+        self::assertInstanceOf(PrivateIssueInlineNode::class, $node);
+        self::assertSame($expected, $node->getIssue());
+        self::assertSame('', $node->toString());
     }
 
-    /** @return iterable<string, array{string, string}> */
+    /** @return iterable<string, array{string, int}> */
     public static function issueNumbers(): iterable
     {
-        yield 'an issue number' => ['123456', '(This changelog entry refers to the private security issue #123456)'];
-        yield 'surrounding blanks' => [' 98765 ', '(This changelog entry refers to the private security issue #98765)'];
+        yield 'an issue number' => ['123456', 123456];
+        yield 'surrounding blanks' => [' 98765 ', 98765];
     }
 
     #[DataProvider('invalidContent')]
-    public function testWarnsAndLeavesTheNumberOutWhenThereIsNone(string $content): void
+    public function testWarnsWhenThereIsNoIssueNumber(string $content): void
     {
         $logger = $this->createMock(LoggerInterface::class);
         $logger->expects(self::once())
@@ -58,8 +60,9 @@ final class PrivateIssueTextRoleTest extends TestCase
 
         $node = $this->process(new PrivateIssueTextRole($logger), $content);
 
-        self::assertInstanceOf(PlainTextInlineNode::class, $node);
-        self::assertSame('(This changelog entry refers to a private security issue)', $node->getValue());
+        self::assertInstanceOf(PrivateIssueInlineNode::class, $node);
+        self::assertNull($node->getIssue());
+        self::assertSame('', $node->toString());
     }
 
     /** @return iterable<string, array{string}> */
