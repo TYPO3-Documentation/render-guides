@@ -93,7 +93,7 @@ final class CheckLinkTextNodeTransformerTest extends TestCase
         if ($page !== null) {
             $document->addHeaderNode(new CheckLinkTextNode($page));
         }
-        $context = (new CompilerContext(new ProjectNode()))->withDocumentShadowTree($document);
+        $context = new CompilerContext(new ProjectNode())->withDocumentShadowTree($document);
         $transformer = new CheckLinkTextNodeTransformer(
             new Typo3DocsThemeSettings(['check_link_text' => $manual]),
             $logger,
