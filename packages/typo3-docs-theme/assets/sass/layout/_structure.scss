@@ -1,3 +1,5 @@
+@use 'sass:map';
+
 :root {
     --page-header-topbar-height: 44px;
     --page-header-height: calc(var(--page-header-topbar-height) + 88.75px);
@@ -38,7 +40,7 @@
 
 .page-header-inner {
     max-width: 100%;
-    width: map-get($container-max-widths, 'xl');
+    width: map.get($container-max-widths, 'xl');
     margin: 0 auto;
     padding-block: var(--page-header-padding-base);
     padding-inline: calc(#{$grid-gutter-width} / 2);
@@ -49,7 +51,7 @@
         gap: 0.75rem;
     }
     @include media-breakpoint-up(xxl) {
-        width: map-get($container-max-widths, 'xxl');
+        width: map.get($container-max-widths, 'xxl');
     }
 }
 
@@ -113,7 +115,7 @@
     display: flex;
     flex-flow: wrap column;
     max-width: 100%;
-    width: map-get($container-max-widths, 'xl');
+    width: map.get($container-max-widths, 'xl');
     padding: 0 calc(#{$grid-gutter-width} / 2);
     margin: 0 auto;
     position: relative;
@@ -121,7 +123,7 @@
         flex-flow: nowrap row;
     }
     @include media-breakpoint-up(xxl) {
-        width: map-get($container-max-widths, 'xxl');
+        width: map.get($container-max-widths, 'xxl');
     }
 }
 
