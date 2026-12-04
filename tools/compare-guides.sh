@@ -12,7 +12,7 @@
 #   MANUALS  Names of the manuals to render, separated by spaces.
 #            Default: the manuals marked "default" in the list below.
 #            MANUALS=all renders every manual in the list.
-#   ENV      "docker" (default) renders in php:8.2-cli without network, so
+#   ENV      "docker" (default) renders in php:8.4-cli without network, so
 #            that both renders see the same answers. "local" uses the php of
 #            the host.
 #
@@ -36,7 +36,7 @@ exceptions|https://github.com/TYPO3-Documentation/TYPO3CMS-Exceptions.git|main|D
 GUIDES=${1:-}
 BASE=${2:-origin/main}
 ENV=${ENV:-docker}
-PHP_IMAGE=php:8.2-cli
+PHP_IMAGE=php:8.4-cli
 PHP_ARGS=(-d memory_limit=4096M -d date.timezone=UTC)
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
