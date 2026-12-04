@@ -21,7 +21,7 @@ final class HtmlLineFolderTest extends TestCase
     {
         $html = '<pre><code>a' . "\n" . 'b</code></pre>';
 
-        self::assertSame($html, (new HtmlLineFolder())->fold($html, []));
+        self::assertSame($html, new HtmlLineFolder()->fold($html, []));
     }
 
     public function testWrapsARangeWithTheNewlineThatEndsIt(): void
@@ -32,13 +32,13 @@ final class HtmlLineFolderTest extends TestCase
             '<pre class="code-block"><code class="hljs php">one' . "\n"
             . self::toggle('2 lines') . '<span class="code-fold">two' . "\n" . 'three' . "\n" . '</span>'
             . 'four</code></pre>',
-            (new HtmlLineFolder())->fold($html, [[2, 3]]),
+            new HtmlLineFolder()->fold($html, [[2, 3]]),
         );
     }
 
     public function testSaysLineForOne(): void
     {
-        $folded = (new HtmlLineFolder())->fold("<pre><code>one\ntwo</code></pre>", [[2, 2]]);
+        $folded = new HtmlLineFolder()->fold("<pre><code>one\ntwo</code></pre>", [[2, 2]]);
 
         self::assertStringContainsString(self::toggle('1 line'), $folded);
     }
@@ -52,7 +52,7 @@ final class HtmlLineFolderTest extends TestCase
             . '<span class="code-fold"><span class="hljs-comment">/* one</span>' . "\n" . '</span>'
             . '<span class="hljs-comment">two */</span>' . "\n"
             . 'three</code></pre>',
-            (new HtmlLineFolder())->fold($html, [[1, 1]]),
+            new HtmlLineFolder()->fold($html, [[1, 1]]),
         );
     }
 
@@ -74,7 +74,7 @@ final class HtmlLineFolderTest extends TestCase
             . '<span data-line-number="2"><span class="hljs-comment">two */</span></span>' . "\n"
             . '<span data-emphasize-line><span data-line-number="3">three</span></span>'
             . '</code></pre>',
-            (new HtmlLineFolder())->fold($html, [[1, 1]]),
+            new HtmlLineFolder()->fold($html, [[1, 1]]),
         );
     }
 
@@ -82,7 +82,7 @@ final class HtmlLineFolderTest extends TestCase
     {
         $html = "<pre><code><span class=\"a\">&lt;?php\n\nuse <span class=\"b\">Foo</span>;\n</span>\nreturn 1;\n</code></pre>";
 
-        $folded = (new HtmlLineFolder())->fold($html, [[1, 3], [5, 5]]);
+        $folded = new HtmlLineFolder()->fold($html, [[1, 3], [5, 5]]);
 
         self::assertSame(
             html_entity_decode(strip_tags($html)),

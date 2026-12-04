@@ -19,7 +19,7 @@ final class UseStatementsTest extends TestCase
     #[DataProvider('examples')]
     public function testFindsTheClassesAnExampleImports(string $code, array $expected): void
     {
-        self::assertSame($expected, (new UseStatements())->of(new CodeNode(explode("\n", $code), 'php')));
+        self::assertSame($expected, new UseStatements()->of(new CodeNode(explode("\n", $code), 'php')));
     }
 
     /** @return iterable<string, array{string, list<string>}> */
@@ -67,7 +67,7 @@ final class UseStatementsTest extends TestCase
     {
         $code = "use Vendor\\Ext\\Service;";
 
-        self::assertSame([], (new UseStatements())->of(new CodeNode([$code], 'typoscript')));
-        self::assertSame([], (new UseStatements())->of(new CodeNode([$code], null)));
+        self::assertSame([], new UseStatements()->of(new CodeNode([$code], 'typoscript')));
+        self::assertSame([], new UseStatements()->of(new CodeNode([$code], null)));
     }
 }

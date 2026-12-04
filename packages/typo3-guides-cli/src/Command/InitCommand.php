@@ -220,7 +220,7 @@ final class InitCommand extends Command
             'siteSetPath' => $siteSetPath,
             'siteSetDefinition' => $siteSetDefinition,
         ];
-        (new DocumentationGenerator())->generate($data, __DIR__ . '/../../resources/templates', $outputDir, $enableExampleFileGeneration);
+        new DocumentationGenerator()->generate($data, __DIR__ . '/../../resources/templates', $outputDir, $enableExampleFileGeneration);
 
         return Command::SUCCESS;
     }
@@ -261,7 +261,7 @@ final class InitCommand extends Command
 
         $output->writeln('A <comment>composer.json</comment> file was found in the current directory.');
 
-        $composerInfo = (new PackagistService())->getComposerInfoFromJson($this->fetchComposerArray() ?? []);
+        $composerInfo = new PackagistService()->getComposerInfoFromJson($this->fetchComposerArray() ?? []);
 
         return $composerInfo;
     }
