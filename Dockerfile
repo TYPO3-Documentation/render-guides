@@ -1,4 +1,4 @@
-FROM php:8.2-cli-alpine AS builder
+FROM php:8.4-cli-alpine AS builder
 
 COPY --from=ghcr.io/php/pie:bin /pie /usr/bin/pie
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
@@ -12,7 +12,7 @@ COPY . /opt/guides
 RUN composer install --no-dev --no-interaction --no-progress  \
     --no-suggest --optimize-autoloader --classmap-authoritative
 
-FROM php:8.2-cli-alpine
+FROM php:8.4-cli-alpine
 
 COPY --from=ghcr.io/php/pie:bin /pie /usr/bin/pie
 RUN apk add --update $PHPIZE_DEPS
@@ -25,7 +25,7 @@ WORKDIR /opt/guides
 
 COPY --from=builder /opt/guides/vendor /opt/guides/vendor
 RUN echo "memory_limit=4G" >> /usr/local/etc/php/conf.d/typo3.ini
-RUN echo "error_reporting = E_ALL & ~E_DEPRECATED & ~E_STRICT" >> /usr/local/etc/php/conf.d/typo3.ini
+RUN echo "error_reporting = E_ALL & ~E_DEPRECATED" >> /usr/local/etc/php/conf.d/typo3.ini
 
 ARG TYPO3AZUREEDGEURIVERSION
 ENV TYPO3AZUREEDGEURIVERSION=$TYPO3AZUREEDGEURIVERSION
