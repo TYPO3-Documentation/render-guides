@@ -89,7 +89,7 @@ output looks plausible. Always pass both:
 **A manual is the real test.** The fixtures are small. Before claiming a
 rendering change works, render a real manual against this checkout and compare
 it with a render from `main` — the TYPO3 Core Changelog, at around 3900 pages,
-is the one that finds things. Use the `php:8.2-cli` container with
+is the one that finds things. Use the `php:8.4-cli` container with
 `-d memory_limit=4096M`, and mount the checkout and the manual under one root,
 because the CLI resolves the input path relative to the working directory.
 
