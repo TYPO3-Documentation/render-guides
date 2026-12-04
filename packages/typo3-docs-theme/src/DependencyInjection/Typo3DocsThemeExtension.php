@@ -36,6 +36,7 @@ use T3Docs\Typo3DocsTheme\Directives\FigureDirective;
 use T3Docs\Typo3DocsTheme\Nodes\Inline\CodeInlineNode;
 use T3Docs\Typo3DocsTheme\Nodes\Inline\ComposerInlineNode;
 use T3Docs\Typo3DocsTheme\Nodes\Inline\FileInlineNode;
+use T3Docs\Typo3DocsTheme\Nodes\Inline\PrivateIssueInlineNode;
 use T3Docs\Typo3DocsTheme\Nodes\Typo3VersionChangeNode;
 use T3Docs\Typo3DocsTheme\ReferenceResolvers\NamedLinkReferenceResolver;
 use T3Docs\Typo3DocsTheme\ReferenceResolvers\SelfInterlinkReferenceResolver;
@@ -176,9 +177,11 @@ class Typo3DocsThemeExtension extends Extension implements PrependExtensionInter
                 template(CodeInlineNode::class, 'inline/textroles/code.html.twig'),
                 template(ComposerInlineNode::class, 'inline/textroles/composer.html.twig'),
                 template(FileInlineNode::class, 'inline/textroles/file.html.twig'),
+                template(PrivateIssueInlineNode::class, 'inline/textroles/privateissue.html.twig'),
                 template(CodeInlineNode::class, 'inline/textroles/code.md.twig', 'md'),
                 template(ComposerInlineNode::class, 'inline/textroles/composer.md.twig', 'md'),
                 template(FileInlineNode::class, 'inline/textroles/file.md.twig', 'md'),
+                template(PrivateIssueInlineNode::class, 'inline/textroles/privateissue.md.twig', 'md'),
                 template(YoutubeNode::class, 'body/directive/youtube.md.twig', 'md'),
                 template(UmlNode::class, 'body/uml.md.twig', 'md'),
                 template(PhpComponentNode::class, 'body/directive/php/component.md.twig', 'md'),

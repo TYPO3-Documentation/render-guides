@@ -19,6 +19,7 @@ use T3Docs\Typo3DocsTheme\Compiler\NodeTransformers\CheckConfvalFieldsNodeTransf
 use T3Docs\Typo3DocsTheme\Compiler\NodeTransformers\CheckInterlinkShortcodeNodeTransformer;
 use T3Docs\Typo3DocsTheme\Compiler\NodeTransformers\CheckLinkTextNodeTransformer;
 use T3Docs\Typo3DocsTheme\Compiler\NodeTransformers\CodeInHeadlineNodeTransformer;
+use T3Docs\Typo3DocsTheme\Compiler\NodeTransformers\RemovePrivateIssueParagraphsTransformer;
 use T3Docs\Typo3DocsTheme\Compiler\NodeTransformers\TableCellDirectivesTransformer;
 use T3Docs\Typo3DocsTheme\ConfvalFields\ConfvalFields;
 use T3Docs\Typo3DocsTheme\Compiler\NodeTransformers\CollectFileObjectsTransformer;
@@ -120,6 +121,7 @@ use T3Docs\Typo3DocsTheme\TextRoles\IssueReferenceTextRole;
 use T3Docs\Typo3DocsTheme\TextRoles\JavaScriptTextRole;
 use T3Docs\Typo3DocsTheme\TextRoles\OutputTextTextRole;
 use T3Docs\Typo3DocsTheme\TextRoles\PhpTextRole;
+use T3Docs\Typo3DocsTheme\TextRoles\PrivateIssueTextRole;
 use T3Docs\Typo3DocsTheme\TextRoles\RestructuredTextTextRole;
 use T3Docs\Typo3DocsTheme\TextRoles\ScssTextRole;
 use T3Docs\Typo3DocsTheme\TextRoles\ShellTextTextRole;
@@ -174,6 +176,8 @@ return static function (ContainerConfigurator $container): void {
         ->tag('phpdoc.guides.compiler.nodeTransformers')
         ->public()
         ->set(CodeInHeadlineNodeTransformer::class)
+        ->tag('phpdoc.guides.compiler.nodeTransformers')
+        ->set(RemovePrivateIssueParagraphsTransformer::class)
         ->tag('phpdoc.guides.compiler.nodeTransformers')
         ->set(TableCellDirectivesTransformer::class)
         ->tag('phpdoc.guides.compiler.nodeTransformers')
@@ -327,6 +331,8 @@ return static function (ContainerConfigurator $container): void {
         ->set(MainMenuJsonDocumentRenderer::class)
         ->tag('phpdoc.guides.noderenderer.mainmenu')
         ->set(IssueReferenceTextRole::class)
+        ->tag('phpdoc.guides.parser.rst.text_role')
+        ->set(PrivateIssueTextRole::class)
         ->tag('phpdoc.guides.parser.rst.text_role')
         ->set(phpDocumentor\Guides\ReferenceResolvers\Interlink\DefaultInventoryLoader::class)
         ->set(DefaultInterlinkParser::class)
