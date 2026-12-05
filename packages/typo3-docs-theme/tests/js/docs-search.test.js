@@ -1,10 +1,10 @@
 /**
- * The search modal (search.js): how it opens, the keyboard path into
+ * The search modal (docs-search.js): how it opens, the keyboard path into
  * "Search in current" (#120), and the hardening against XSS and open
  * redirects (GHSA-m5h8-v326-qjw7).
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { mountSearch, openSearch, sanitizeHighlight, scopesFromUrl, searchHref } from '../../assets/js/search.js';
+import { mountSearchResultsTrigger, openSearch, sanitizeHighlight, scopesFromUrl, searchHref } from '../../assets/js/docs-search.js';
 
 const IMG_PAYLOAD = '<img src=x onerror="window.__xss = true">';
 const EMPTY = { results: [], suggest: { suggestions: {} } };
@@ -41,9 +41,8 @@ beforeEach(() => {
             <option value="">Search all</option>
             <option value="/p/brotkrueml/schema/3.11/en-us/">Search current</option>
         </select>
-        <search><div id="global-search-root"></div></search>
+        <search><docs-search></docs-search></search>
     `;
-    mountSearch();
 });
 
 afterEach(() => {
@@ -58,7 +57,7 @@ describe('opening the search', () => {
     });
 
     it('the header button opens the modal', () => {
-        document.querySelector('#global-search-root > button').click();
+        document.querySelector('docs-search > button').click();
         expect(modal().open).toBe(true);
     });
 
@@ -73,6 +72,12 @@ describe('opening the search', () => {
         expect(modal()?.open).toBe(true);
     });
 
+    it('Ctrl+K does nothing once <docs-search> is removed', () => {
+        document.querySelector('docs-search').remove();
+        document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
+        expect(modal()).toBeNull();
+    });
+
     it('K without a modifier does nothing', () => {
         document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', bubbles: true }));
         expect(modal()).toBeNull();
@@ -80,7 +85,7 @@ describe('opening the search', () => {
 
     it('the search results page still opens only one modal', () => {
         document.body.insertAdjacentHTML('beforeend', '<div id="global-search-results"></div>');
-        mountSearch();
+        mountSearchResultsTrigger();
         document.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: true, bubbles: true }));
         document.querySelector('#global-search-results .input-group').click();
         expect(document.querySelectorAll('#search-modal')).toHaveLength(1);

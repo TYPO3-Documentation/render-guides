@@ -1,9 +1,9 @@
 /**
  * The documentation search.
  *
- * A "Search" button goes into #global-search-root in the page header, and an
- * input-like trigger into #global-search-results on the search results page.
- * Either one, and Ctrl/Cmd+K, opens a modal <dialog> that suggests manuals,
+ * <docs-search> in the page header renders a "Search" button, and an
+ * input-like trigger goes into #global-search-results on the search results
+ * page. Either one, and Ctrl/Cmd+K, opens a modal <dialog> that suggests manuals,
  * versions and pages from docs.typo3.org as you type, and narrows the search
  * to the filters ("scopes") you pick.
  *
@@ -482,38 +482,58 @@ export const openSearch = () => {
 const searchButton = (attributes) => h('button', { type: 'button', class: 'btn btn-light', ...attributes, onclick: openSearch },
     icon('fa-solid fa-magnifying-glass'), h('span', { class: 'visually-hidden-below-md' }, '\u00a0Search'));
 
-/** Puts the triggers into the page; menu-expandable.js forwards #search-toggle to the header one. */
-export const mountSearch = () => {
-    document.getElementById('global-search-root')?.replaceChildren(
-        searchButton({ class: 'btn btn-light d-none d-lg-inline-flex', 'aria-keyshortcuts': 'Control+K Meta+K' }));
-
-    const results = document.getElementById('global-search-results');
-    if (results) {
-        const resultsInput = h('input', {
-            autocomplete: 'off',
-            class: 'form-control shadow-none',
-            id: 'globalsearchinput',
-            name: 'q',
-            placeholder: 'TYPO3 documentation...',
-            type: 'text',
-            readonly: true,
-        });
-        resultsInput.value = new URL(window.location.href).searchParams.get('q') ?? '';
-        results.replaceChildren(h('div', { class: 'input-group mb-3 mt-sm-3', onclick: openSearch },
-            resultsInput, searchButton({})));
+/**
+ * <docs-search>: the header's Search button, and Ctrl/Cmd+K while it is on
+ * the page. menu-expandable.js forwards the mobile #search-toggle to it.
+ */
+class DocsSearch extends HTMLElement {
+    connectedCallback() {
+        this.replaceChildren(searchButton({ class: 'btn btn-light d-none d-lg-inline-flex', 'aria-keyshortcuts': 'Control+K Meta+K' }));
+        document.addEventListener('keydown', this.#onKeyDown);
     }
+
+    disconnectedCallback() {
+        document.removeEventListener('keydown', this.#onKeyDown);
+    }
+
+    #onKeyDown = (event) => {
+        // Browsers use Ctrl+K to focus the address bar.
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+            event.preventDefault();
+            openSearch();
+        }
+    };
+}
+
+customElements.define('docs-search', DocsSearch);
+
+/**
+ * The search results page on docs.typo3.org is rendered by
+ * t3docs-search-indexer from its own templates, with the theme's assets. It
+ * offers #global-search-results for an input-like trigger showing the
+ * current query.
+ */
+export const mountSearchResultsTrigger = () => {
+    const results = document.getElementById('global-search-results');
+    if (!results) {
+        return;
+    }
+    const resultsInput = h('input', {
+        autocomplete: 'off',
+        class: 'form-control shadow-none',
+        id: 'globalsearchinput',
+        name: 'q',
+        placeholder: 'TYPO3 documentation...',
+        type: 'text',
+        readonly: true,
+    });
+    resultsInput.value = new URL(window.location.href).searchParams.get('q') ?? '';
+    results.replaceChildren(h('div', { class: 'input-group mb-3 mt-sm-3', onclick: openSearch },
+        resultsInput, searchButton({})));
 };
 
-document.addEventListener('keydown', (event) => {
-    // Browsers use Ctrl+K to focus the address bar.
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k' && document.getElementById('global-search-root')) {
-        event.preventDefault();
-        openSearch();
-    }
-});
-
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mountSearch);
+    document.addEventListener('DOMContentLoaded', mountSearchResultsTrigger);
 } else {
-    mountSearch();
+    mountSearchResultsTrigger();
 }
