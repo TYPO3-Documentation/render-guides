@@ -14,9 +14,8 @@ import './link-reference-modal.js';
 import './menu-expandable.js';
 import './scrolling.js';
 import './search-form.js';
+import './search.js';
 import './tabs-sync.js';
 import './toggle-options.js';
 import './toggle-section.js';
 import './versions.js';
-
-import '../../resources/js/search.jsx';

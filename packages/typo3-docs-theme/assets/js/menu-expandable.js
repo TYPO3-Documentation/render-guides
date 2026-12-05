@@ -54,7 +54,7 @@
     tocToggle.setAttribute('aria-expanded', tocCollapse.classList.contains('show'));
   }
 
-  // Mobile search toggle: forwards to the GlobalSearch trigger button, which opens the search modal directly
+  // Mobile search toggle: forwards to the header's search button (search.js), which opens the search modal directly
   function makeSearchToggle() {
     const searchToggle = document.getElementById('search-toggle');
     if (!searchToggle) return;
