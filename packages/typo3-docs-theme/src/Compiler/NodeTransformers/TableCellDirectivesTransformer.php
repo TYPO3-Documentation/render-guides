@@ -62,7 +62,7 @@ final class TableCellDirectivesTransformer implements NodeTransformer
             return $table;
         }
 
-        $result = (new TableNode($data, $headers, $table->getColumnWidth()))->withOptions($table->getOptions());
+        $result = new TableNode($data, $headers, $table->getColumnWidth())->withOptions($table->getOptions());
         $result->setClasses($table->getClasses());
 
         return $result;

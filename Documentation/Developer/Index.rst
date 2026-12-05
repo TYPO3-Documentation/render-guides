@@ -51,7 +51,7 @@ Most :bash:`make` commands can be prepended or appended with the parameter :bash
 By default most :bash:`make` commands all utilize Docker to run within a container.
 If the parameter :bash:`ENV=local` is appended or prepended to the command, they can
 also be run locally, without Docker. This can speed up processing and saves
-resources on build pipelines. This requires PHP on your host.
+resources on build pipelines. This requires PHP 8.4 or newer on your host.
 
 The :file:`Makefile` can also be executed via Composer. All commands in the
 :bash:`make` range are just passed onto the :file:`Makefile` via a Composer script,

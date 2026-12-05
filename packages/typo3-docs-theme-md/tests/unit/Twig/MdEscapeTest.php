@@ -19,7 +19,7 @@ final class MdEscapeTest extends TestCase
     protected function setUp(): void
     {
         // The node renderer is only used by the table helper, not by escaping.
-        $this->subject = (new ReflectionClass(MdExtension::class))->newInstanceWithoutConstructor();
+        $this->subject = new ReflectionClass(MdExtension::class)->newInstanceWithoutConstructor();
     }
 
     /** @return array<string, array{string, string}> */
