@@ -44,20 +44,6 @@ class AllDocumentationsMenuMobile extends AllDocumentationsMenuBase {
 
   /** Documentations popup */
 
-  createDocumentationCategoryHeader(text, href) {
-    let headerElement;
-    if (href) {
-      headerElement = document.createElement('a');
-      headerElement.setAttribute('href', href)
-    } else {
-      headerElement = document.createElement('div')
-    }
-    headerElement.innerHTML = text;
-
-    return headerElement;
-  }
-
-
   createDocumentationCategory(category, level = 1) {
     const section = document.createElement('li');
 
