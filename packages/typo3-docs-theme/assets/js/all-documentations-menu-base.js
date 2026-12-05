@@ -1,4 +1,6 @@
 
+let menuRequest; // shared by the header and sidebar menus
+
 export class AllDocumentationsMenuBase extends HTMLElement {
   MAINMENU_JSON_URL = 'https://docs.typo3.org/h/typo3/docs-homepage/main/en-us/mainmenu.json';
 
@@ -9,7 +11,8 @@ export class AllDocumentationsMenuBase extends HTMLElement {
 
     let response;
     try {
-      response = await fetch(url);
+      // A body can be read only once, and each menu reads its own.
+      response = (await (menuRequest ??= fetch(url))).clone();
     } catch (error) {
       this.reportUnavailable(proxyUrl, error);
       return
@@ -31,6 +34,19 @@ export class AllDocumentationsMenuBase extends HTMLElement {
     }
 
     this.data = json || [];
+  }
+
+  createDocumentationCategoryHeader(text, href) {
+    let headerElement;
+    if (href) {
+      headerElement = document.createElement('a');
+      headerElement.setAttribute('href', href)
+    } else {
+      headerElement = document.createElement('div')
+    }
+    headerElement.innerHTML = text;
+
+    return headerElement;
   }
 
   // Only docs.typo3.org may ask itself for the menu of all documentation, so
