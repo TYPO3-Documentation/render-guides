@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 //
 // Colors
 // -------------------------------------------------
@@ -34,7 +36,7 @@ $secondary-light:   tint-color($secondary, 20%);
 
 $tertiary:          #005e85;
 $tertiary-dark:     shade-color($tertiary, 20%);
-$tertiary-light:    lighten($tertiary, 20%);
+$tertiary-light:    color.adjust($tertiary, $lightness: 20%);
 
 $quaternary:        #75a75a;
 $quaternary-dark:   shade-color($quaternary, 20%);
@@ -70,7 +72,7 @@ $theme-colors: (
 $link-color:                   $gray-900;
 $link-hover-color:             $black;
 $link-alternate-color:         #ffffff;
-$link-alternate-hover-color:   darken($link-alternate-color, 15%);
+$link-alternate-hover-color:   color.adjust($link-alternate-color, $lightness: -15%);
 
 $yiq-contrasted-threshold: 160;
 

@@ -1,3 +1,6 @@
+@use 'sass:color';
+@use 'sass:map';
+
 .all-documentations-menu {
     display: flex;
     align-items: center;
@@ -22,7 +25,7 @@
         background: white;
         box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
         overflow: visible;
-        width: map-get($container-max-widths, 'xl');
+        width: map.get($container-max-widths, 'xl');
         max-width: calc(100% - #{$grid-gutter-width});
         position-anchor: --all-docs-button;
         inset: auto;
@@ -31,7 +34,7 @@
         right: 0;
         margin-inline: auto;
         @include media-breakpoint-up(xxl) {
-            width: map-get($container-max-widths, 'xxl');
+            width: map.get($container-max-widths, 'xxl');
         }
 
         &:before {
@@ -133,7 +136,7 @@
             align-items: center;
 
             &:first-child {
-                background-color: lighten($primary, 40%);
+                background-color: color.adjust($primary, $lightness: 40%);
             }
         }
     }
