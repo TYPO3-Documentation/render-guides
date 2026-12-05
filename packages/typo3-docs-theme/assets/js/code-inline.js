@@ -96,7 +96,6 @@
       const content = generalModal.querySelector('#generalModalContent');
       setTitle(generalModalLabel, item.dataset.code);
 
-      handleCopyButtons(generalModal);
       content.innerHTML = '';
       if (item.dataset.shortdescription) {
         content.innerHTML += `<p><strong>Language info:</strong> ${htmlEscape(item.dataset.shortdescription)}</p>`;

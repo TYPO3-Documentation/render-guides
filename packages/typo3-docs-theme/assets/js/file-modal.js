@@ -69,7 +69,6 @@
       if (item.dataset.scope) {
         generalModalLabel.innerText += ' (' + item.dataset.scope + ')';
       }
-      handleCopyButtons(generalModal);
       content.innerHTML = '';
       if (item.dataset.shortdescription) {
         content.innerHTML += `<p>${htmlEscape(item.dataset.shortdescription)}</p>`;
