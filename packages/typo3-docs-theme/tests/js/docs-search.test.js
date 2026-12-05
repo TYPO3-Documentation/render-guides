@@ -225,6 +225,14 @@ describe('suggestions', () => {
         expect(new URL(fetch.mock.calls[0][0]).searchParams.get('q')).toBe('route');
     });
 
+    // t3docs-search-indexer knows the option filter as "optionaggs" only.
+    it('an option filter from the URL narrows the suggestions', () => {
+        setLocation('https://docs.typo3.org/search/search?filters%5Boptionaggs%5D%5Bcore%5D=true&q=route');
+        openSearch();
+        expect(modal().querySelector('.search-modal__scope').textContent).toBe('option:core');
+        expect(new URL(fetch.mock.calls[0][0]).searchParams.get('filters[optionaggs][core]')).toBe('true');
+    });
+
     it('a click on a scope suggestion turns it into a filter', async () => {
         fetch.mockResolvedValueOnce({
             ok: true,

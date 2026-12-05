@@ -116,7 +116,7 @@ export const scopesFromUrl = (href) => {
         } else if (key.startsWith('filters[')) {
             const [, type, title] = key.match(/filters\[(.*?)]\[(.*?)]/) ?? [];
             if (type) {
-                scopes.push({ type: type === 'optionsaggs' ? 'option' : type, title });
+                scopes.push({ type: type === 'optionaggs' ? 'option' : type, title });
             }
         }
     });
@@ -159,7 +159,7 @@ const suggestUrl = (scopes, query) => {
         } else if (scope.type === 'vendor') {
             url.searchParams.append('filters[vendor]', scope.title);
         } else if (scope.type === 'option') {
-            url.searchParams.append(`filters[optionsaggs][${scope.title}]`, 'true');
+            url.searchParams.append(`filters[optionaggs][${scope.title}]`, 'true');
         } else {
             url.searchParams.append(`filters[${scope.type}][${scope.title}]`, 'true');
         }
