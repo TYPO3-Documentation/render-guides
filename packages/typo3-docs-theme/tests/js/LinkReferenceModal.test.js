@@ -95,4 +95,19 @@ describe('link reference modal', () => {
 
         expect(isHidden('permalink-rst')).toBe(true);
     });
+
+    it('copies once per click however often the modal was opened', async () => {
+        setupDom('Tutorials/Index');
+        document.getElementById('permalink-uri').insertAdjacentHTML(
+            'afterend', '<button class="copy-button" data-target="permalink-uri"></button>');
+        const writeText = vi.spyOn(navigator.clipboard, 'writeText');
+        await import('../../assets/js/link-reference-modal.js');
+
+        openModalFor('h1');
+        openModalFor('h1');
+        document.querySelector('.copy-button').click();
+
+        expect(writeText).toHaveBeenCalledTimes(1);
+        writeText.mockRestore();
+    });
 });
