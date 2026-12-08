@@ -110,6 +110,8 @@
 
   const linkReferenceModal = document.querySelector(SELECTOR_MODAL);
   if (linkReferenceModal) {
+    // The copy buttons are static in the template: bind them once, not on every open.
+    handleCopyButtons(linkReferenceModal);
     linkReferenceModal.addEventListener('show.bs.modal', function (event) {
       const item = event.relatedTarget;
       const section = item.closest('section');
@@ -132,8 +134,6 @@
 
       updateInputsAndTextareas(linkReferenceModal, header, headerText, uri, rstLink, shortUri || uri);
 
-
-      handleCopyButtons(linkReferenceModal);
     });
   }
 })();

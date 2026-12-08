@@ -65,7 +65,6 @@
       const generalModalLabel = generalModal.querySelector('#generalModalLabel');
       const content = generalModal.querySelector('#generalModalContent');
       generalModalLabel.innerText = item.dataset.composername;
-      handleCopyButtons(generalModal);
       content.innerHTML = `
         <p>${htmlEscape(item.dataset.description)}</p>
         <p>Install the package using Composer: </p>
