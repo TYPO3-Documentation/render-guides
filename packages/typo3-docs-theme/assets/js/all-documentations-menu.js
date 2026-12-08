@@ -45,21 +45,6 @@ class AllDocumentationsMenu extends AllDocumentationsMenuBase {
 
   /** Documentations popup */
 
-  createDocumentationCategoryHeader(text, href) {
-    let headerElement;
-    if (href) {
-      headerElement = document.createElement('a');
-      headerElement.setAttribute('href', href)
-    } else {
-      headerElement = document.createElement('div')
-    }
-
-    headerElement.classList.add(this.createClassName('category-header'))
-    headerElement.innerHTML = text;
-
-    return headerElement;
-  }
-
   createDocumentationVersionBadge(version) {
     const element = document.createElement('a');
     element.setAttribute('href', version.href)
@@ -96,6 +81,7 @@ class AllDocumentationsMenu extends AllDocumentationsMenuBase {
     section.classList.add('category');
 
     const header = this.createDocumentationCategoryHeader(category.name, category.href);
+    header.classList.add(this.createClassName('category-header'));
     section.appendChild(header);
 
     if (!category.children || !category.children.length) {
