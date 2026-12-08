@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 // SCSS for Glossary Navigation
 
 #indexNav {
@@ -18,7 +20,7 @@
         transition: color 0.2s ease, transform 0.2s ease;
 
         &:hover {
-            color: darken($secondary, 15%); // Darker shade on hover
+            color: color.adjust($secondary, $lightness: -15%); // Darker shade on hover
             transform: scale(1.1); // Slight zoom on hover
         }
 
