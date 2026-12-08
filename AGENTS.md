@@ -132,6 +132,12 @@ This repository holds code, not only documentation, so it has one more
 prefix: a change that touches only documentation — `Documentation/`, a README,
 or this file — gets `[DOCS]`, also when it corrects an error in it.
 
+A breaking change gets `[!!!]` in front of the prefix, as in the TYPO3 Core:
+`[!!!][TASK] Require PHP 8.4`. A change is breaking when a project that uses
+the Docker image, the GitHub Action, or a `t3docs/*` package has to change
+something on its side, for example its PHP version or a setting in
+`guides.xml`. Say in the body who is affected and what they have to do.
+
 Branch from a freshly fetched `origin/main` and name the branch `task/<what>`.
 
 Pull requests into `main` go through a merge queue — use **Merge when ready**
