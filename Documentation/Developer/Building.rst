@@ -41,29 +41,36 @@ For macOS you may need to specify the argument ``user``:
 Using PHP
 =========
 
-A phar_ binary is shipped with this repository. In short, a phar file is an
+The project can also be built into a phar_ file. In short, a phar file is an
 executable PHP file. You can run it like any other executable.
 
-To build the phar file we use Box_, with some wrapper script. To build the phar
-file yourself, you can run the following command.
+No phar file is committed to this repository. To build one yourself, we use
+Box_ with a wrapper script (:file:`tools/build-phar.sh`) and the settings in
+:file:`box.json`. Run the following command in the root of this repository:
 
 ..  code-block:: shell
 
     make build-phar
 
-This will create a file called :file:`guides.phar` in the build directory. You
-can execute the phar file like a PHP file using:
+On the first run, the script downloads Box into the :file:`tools` directory,
+so an internet connection and ``curl`` are needed. The build script is a Bash
+script. On Windows, run it from WSL or Git Bash.
+
+The build creates a file called :file:`render-guides.phar` in the
+:file:`.Build` directory. You can execute the phar file like a PHP file using:
 
 ..  code-block:: shell
 
-    php build/guides.phar
+    php .Build/render-guides.phar
 
 ..  warning::
 
     Currently, Box is not able to build a phar file for projects containing
-    Composer plugins as it will only install production dependencies. This
-    means that the :file:`composer.json` is modified during the build process.
-    You shall not commit this change to the repository.
+    Composer plugins as it will only install production dependencies. To work
+    around this, the build script removes the development dependencies
+    ``ergebnis/composer-normalize`` and ``phpstan/extension-installer`` with
+    ``composer remove``. This modifies :file:`composer.json`. You shall not
+    commit this change to the repository.
 
 ..  _building-github-workflow:
 
@@ -88,14 +95,23 @@ The Git `main` branch is protected, so only feature/bugfix/task-branches and for
 repositories can be merged into it. When a pull request (PR) is created, at least
 one team member needs to approve it, so that it can be merged.
 
-When a PR is created (and for every follow-up commit) the following GitHub Action
-are executed:
+When a PR is created (and for every follow-up commit) the following GitHub
+Workflows are executed:
 
 -   :file:`.github/workflows/main.yaml` runs code quality and integration checks
--   :file:`.github/workflows/docker-self.yaml` creates a test Docker container image
+-   :file:`.github/workflows/check-built-assets.yaml` checks that the committed
+    theme assets are the same as a fresh build.
+-   :file:`.github/workflows/docker-test.yaml` creates a test Docker container image
     (not uploaded anywhere), only if the PR modifies the main :file:`Dockerfile`.
 
-Once a PR is merged, nothing else happens.
+When a PR is merged into `main`, more workflows run:
+
+-   :file:`.github/workflows/main.yaml` and
+    :file:`.github/workflows/check-built-assets.yaml` run again on the new
+    commit.
+-   :file:`.github/workflows/split-repositories.yaml` runs when files below
+    :file:`packages/` have changed. It publishes each package to its own
+    read-only repository.
 
 ..  _building-github-workflow-release-strategy:
 
@@ -210,7 +226,7 @@ above, and then executes two composite steps:
 -   :file:`.github/actions/render-guides-step/action.yaml` is the actual
     rendering step, also using the same `latest` Docker container image.
 
-Note that we only have one central Docker container image entrypoint that can
+Note that we only have one central Docker container image entry point that can
 take arguments like `migrate` or `render` to trigger different actions.
 
 ..  _deploy-azure-assets:
@@ -268,7 +284,8 @@ GitHub workflow: docker
 =======================
 
 :file:`.github/workflows/docker.yaml` is triggered when a Git tag
-matching `*.*.*` is committed to the repository.
+matching `*.*.*` is committed to the repository, and also when a GitHub
+release is published.
 
 It does these steps:
 
@@ -331,7 +348,7 @@ pull request (PR).
 
 It performs basic code quality analysis and execution of unit/integration tests:
 
--   Tests:
+-   Tests, one job for each supported PHP version:
 
     -   `Run unit tests`
 
@@ -339,11 +356,22 @@ It performs basic code quality analysis and execution of unit/integration tests:
 
 -   Quality:
 
+    -   `Check for normalized composer.json`
+
     -   `CGL`
 
     -   `PHPSTAN`
 
     -   `Lint guides.xml configurations`
+
+    -   `'Documentation' renders without warning'` and
+        `'Documentation-rendertest' renders without warning'` render the
+        project's own documentation and fail on a warning.
+
+-   typo3-docs-theme JS tests: runs the JavaScript tests of the theme.
+
+-   api.typo3.org JSON: renders the API test classes and compares the JSON
+    with the expected output.
 
 -   Validate monorepo structure
 
