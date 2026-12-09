@@ -23,7 +23,7 @@ jobs:
 
       - name: "Prepare action (adjust configure-guides-step)"
         ##################################################################
-        # This is a workaround for the fact that the action.yml file
+        # This is a workaround for the fact that the action.yaml file
         # does not support templating. We replace the image with the
         # Dockerfile, so that we can use the Dockerfile from the current
         # branch.
