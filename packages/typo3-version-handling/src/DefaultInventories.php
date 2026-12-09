@@ -60,29 +60,14 @@ enum DefaultInventories: string
 
     public function getUrl(string $version): string
     {
-        if ($version === 'main') {
-            switch ($this) {
-                case DefaultInventories::t3tsconfig:
-                    return DefaultInventories::t3tsref->getUrl($version);
-                case DefaultInventories::t3ts45:
-                    return DefaultInventories::t3tsref->getUrl($version);
-            }
-        }
-        if ($version === '13.4') {
-            switch ($this) {
-                case DefaultInventories::t3tsconfig:
-                    return DefaultInventories::t3tsref->getUrl($version);
-                case DefaultInventories::t3ts45:
-                    return DefaultInventories::t3tsref->getUrl($version);
-            }
-        }
-        if ($version === '12.4') {
-            switch ($this) {
-                case DefaultInventories::t3tsconfig:
-                    return DefaultInventories::t3tsref->getUrl($version);
-                case DefaultInventories::t3ts45:
-                    return DefaultInventories::t3tsref->getUrl($version);
-            }
+        // The TSconfig reference and "TypoScript in 45 minutes" end with
+        // 11.5. Their content moved into the TypoScript reference, so every
+        // later version, including those released after this was written,
+        // links there.
+        if (($this === DefaultInventories::t3tsconfig || $this === DefaultInventories::t3ts45)
+            && ($version === 'main' || version_compare($version, '12.4', '>='))
+        ) {
+            return DefaultInventories::t3tsref->getUrl($version);
         }
         return match ($this) {
             // Main doc page, it is only deployed to main
