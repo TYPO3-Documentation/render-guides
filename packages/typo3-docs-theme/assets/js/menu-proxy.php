@@ -21,7 +21,6 @@ $response = curl_exec($ch);
 if (curl_errno($ch) || $response === false) {
     header('404 Not Found');
     echo 'cURL error: ' . curl_error($ch);
-    curl_close($ch);
     exit();
 }
 $response = (string)$response;
@@ -30,7 +29,6 @@ $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
 $header_size = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
 $headers = substr($response, 0, $header_size);
 $body = substr($response, $header_size);
-curl_close($ch);
 http_response_code($http_code);
 $headers_array = explode("\r\n", $headers);
 

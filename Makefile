@@ -3,7 +3,7 @@ PHP_ARGS ?= -d memory_limit=1024M -d date.timezone=UTC
 
 ## Docker wrapper, for raw php commands (so it's not required on the host)
 ## This container has no runtime for the `guides` project!
-PHP_BIN ?= docker run -i --rm --user $$(id -u):$$(id -g) -v${PWD}:/opt/project -w /opt/project php:8.2-cli php $(PHP_ARGS)
+PHP_BIN ?= docker run -i --rm --user $$(id -u):$$(id -g) -v${PWD}:/opt/project -w /opt/project php:8.4-cli php $(PHP_ARGS)
 
 ## Docker wrapper to use for a typo3-docs:local container.
 ## This container provides a runtime for the `guides` project
@@ -23,7 +23,7 @@ NPM_BIN ?= docker run -i --rm --user $$(id -u):$$(id -g) -e HOME=/tmp -v${PWD}/p
 ## These variables can be overriden by other tasks, i.e. by `make PHP_ARGS=-d memory_limit=2G pre-commit-tests`.
 ## The "--user" argument is required for macOS to pass along ownership of /project
 
-## NOTE: Dependencies listed here (PHP 8.1, composer 2) need to be kept
+## NOTE: Dependencies listed here (PHP 8.4, composer 2) need to be kept
 ##       in sync with those inside the Dockerfile and composer.json
 
 ## Parse the "make (target) ENV=(local|docker)" argument to set the environment. Defaults to docker.

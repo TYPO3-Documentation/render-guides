@@ -242,7 +242,6 @@ final class Typo3ApiService
         $jsonData = curl_exec($ch);
         $httpStatus = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $error = curl_errno($ch) !== 0 ? curl_error($ch) : '';
-        curl_close($ch);
 
         if ($error !== '') {
             return new FetchFailure('cURL error: ' . $error);

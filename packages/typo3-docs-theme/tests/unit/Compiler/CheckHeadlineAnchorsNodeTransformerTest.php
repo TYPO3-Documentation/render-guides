@@ -89,7 +89,7 @@ final class CheckHeadlineAnchorsNodeTransformerTest extends TestCase
         }
         $projectSettings = new ProjectSettings();
         $projectSettings->setInputFormat($inputFormat);
-        $context = (new CompilerContext(new ProjectNode()))->withDocumentShadowTree($document);
+        $context = new CompilerContext(new ProjectNode())->withDocumentShadowTree($document);
         $transformer = new CheckHeadlineAnchorsNodeTransformer(
             new Typo3DocsThemeSettings(['check_headline_anchors' => $manual]),
             new SettingsManager($projectSettings),

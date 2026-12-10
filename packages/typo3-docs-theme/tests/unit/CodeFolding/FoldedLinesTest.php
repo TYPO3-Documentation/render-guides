@@ -19,7 +19,7 @@ final class FoldedLinesTest extends TestCase
     #[DataProvider('phpHeaders')]
     public function testFoldsTheHeaderOfAPhpFile(string $code, array $expected): void
     {
-        self::assertSame($expected, (new FoldedLines())->of(new CodeNode(explode("\n", $code), 'php')));
+        self::assertSame($expected, new FoldedLines()->of(new CodeNode(explode("\n", $code), 'php')));
     }
 
     /** @return iterable<string, array{string, list<array{int, int}>}> */
@@ -63,7 +63,7 @@ final class FoldedLinesTest extends TestCase
     {
         $code = "use: something\nnamespace: other\n\nkey: value\n";
 
-        self::assertSame([], (new FoldedLines())->of(new CodeNode(explode("\n", $code), 'yaml')));
+        self::assertSame([], new FoldedLines()->of(new CodeNode(explode("\n", $code), 'yaml')));
     }
 
     /** @param list<array{int, int}> $expected */
@@ -71,10 +71,10 @@ final class FoldedLinesTest extends TestCase
     public function testFoldsWhatTheOptionLeavesOut(string $option, array $expected): void
     {
         $code = "<?php\n\ndeclare(strict_types=1);\n\nnamespace Vendor\\Ext;\n\nfinal class Baz\n{\n}\n";
-        $node = (new CodeNode(explode("\n", $code), 'php'))->withOptions([FoldedLines::OPTION => $option]);
+        $node = new CodeNode(explode("\n", $code), 'php')->withOptions([FoldedLines::OPTION => $option]);
         self::assertInstanceOf(CodeNode::class, $node);
 
-        self::assertSame($expected, (new FoldedLines())->of($node));
+        self::assertSame($expected, new FoldedLines()->of($node));
     }
 
     /** @return iterable<string, array{string, list<array{int, int}>}> */
@@ -95,16 +95,16 @@ final class FoldedLinesTest extends TestCase
 
         $header = new CodeNode(explode("\n", $code), 'php');
         $header->setEmphasizeLines('7');
-        self::assertSame([[1, 6]], (new FoldedLines())->of($header), 'the header fold ends before it');
+        self::assertSame([[1, 6]], new FoldedLines()->of($header), 'the header fold ends before it');
 
         $early = new CodeNode(explode("\n", $code), 'php');
         $early->setEmphasizeLines('2');
-        self::assertSame([], (new FoldedLines())->of($early), 'what is left before it is too short to fold');
+        self::assertSame([], new FoldedLines()->of($early), 'what is left before it is too short to fold');
 
-        $option = (new CodeNode(explode("\n", $code), 'php'))->withOptions([FoldedLines::OPTION => '9']);
+        $option = new CodeNode(explode("\n", $code), 'php')->withOptions([FoldedLines::OPTION => '9']);
         self::assertInstanceOf(CodeNode::class, $option);
         $option->setEmphasizeLines('3');
-        self::assertSame([[1, 2], [4, 8]], (new FoldedLines())->of($option), 'the option shows it as well');
+        self::assertSame([[1, 2], [4, 8]], new FoldedLines()->of($option), 'the option shows it as well');
     }
 
     #[DataProvider('optionValues')]

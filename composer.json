@@ -3,7 +3,7 @@
     "description": "phpDocumentor-based Documentation rendering for docs.typo3.org or custom extensions.",
     "license": "OPL-1.0",
     "require": {
-        "php": "^8.2",
+        "php": "^8.4",
         "ext-curl": "*",
         "ext-dom": "*",
         "ext-libxml": "*",
@@ -24,7 +24,6 @@
         "symfony/clock": "^6.4",
         "symfony/finder": "^6.4",
         "symfony/http-client": "^6.4",
-        "symfony/polyfill-php84": "^1.33",
         "symfony/yaml": "^6.4",
         "t3docs/console-command": "^0.2.1",
         "t3docs/guides-php-domain": "^1.2.4",
@@ -44,6 +43,8 @@
         "symfony/polyfill-php80": "*",
         "symfony/polyfill-php81": "*",
         "symfony/polyfill-php82": "*",
+        "symfony/polyfill-php83": "*",
+        "symfony/polyfill-php84": "*",
         "t3docs/typo3-api": "self.version",
         "t3docs/typo3-docs-theme": "self.version",
         "t3docs/typo3-docs-theme-md": "self.version",
@@ -73,7 +74,7 @@
             "phpstan/extension-installer": true
         },
         "platform": {
-            "php": "8.2.28"
+            "php": "8.4.0"
         },
         "sort-packages": true
     },

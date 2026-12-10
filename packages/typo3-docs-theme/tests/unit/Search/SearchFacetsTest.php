@@ -15,7 +15,7 @@ final class SearchFacetsTest extends TestCase
     #[DataProvider('values')]
     public function testFilesAValueUnderItsFacetOrAsOption(string $value, string $expected): void
     {
-        self::assertSame($expected, (new SearchFacets())->of($value));
+        self::assertSame($expected, new SearchFacets()->of($value));
     }
 
     /** @return iterable<string, array{string, string}> */
