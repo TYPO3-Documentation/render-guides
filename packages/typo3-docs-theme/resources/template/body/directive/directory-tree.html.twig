@@ -8,6 +8,7 @@
                        href="#{{ item.name }}-list"
                        aria-expanded="{% if expanded %}true{% else %}false{% endif %}"
                        aria-controls="{{ item.name }}-list"
+                       aria-labelledby="{{ item.name }}-label"
                        class="{% if not expanded %}collapsed{% endif %}"
                     >
                         <span class="icon"></span>
@@ -27,7 +28,7 @@
                     </div>
                 {% endif %}
             {% endif %}
-            <div class="label">
+            <div class="label" id="{{ item.name }}-label">
                 {% for part in item.value %}
                     {% if not part.isList %}
                         {{ renderNode(part) }}

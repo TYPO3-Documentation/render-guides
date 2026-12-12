@@ -56,6 +56,7 @@
                        href="#{{ entry.id }}-list"
                        aria-expanded="{% if expanded %}true{% else %}false{% endif %}"
                        aria-controls="{{ entry.id }}-list"
+                       aria-labelledby="{{ entry.id }}-label"
                        class="{% if not expanded %}collapsed{% endif %}"
                     >
                         <span class="icon"></span>
@@ -66,7 +67,7 @@
                 </div>
             {% endif %}
             <div class="label">
-                <a href="#{{ entry.anchor }}">{{ replaceLineBreakOpportunityTags(entry.plainContent) }}</a>
+                <a href="#{{ entry.anchor }}" id="{{ entry.id }}-label">{{ replaceLineBreakOpportunityTags(entry.plainContent) }}</a>
                 {% if node.fields %}<span class="confval-menu-meta">
                 {% for fieldName, field in node.fields %}
                     {% if fieldName=='type' %}

@@ -23,3 +23,12 @@
 .rubric {
     font-weight: 700;
 }
+
+// Like d-none d-md-inline, but a screen reader still reads the text on a
+// small screen: an icon button keeps its name at every width.
+
+.visually-hidden-below-md {
+    @include media-breakpoint-down(md) {
+        @include visually-hidden();
+    }
+}

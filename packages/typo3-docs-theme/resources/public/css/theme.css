@@ -27761,6 +27761,25 @@ section.confval-section {
   font-weight: 700;
 }
 
+@media (max-width: 767.98px) {
+  .visually-hidden-below-md {
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+  .visually-hidden-below-md:not(caption) {
+    position: absolute !important;
+  }
+  .visually-hidden-below-md * {
+    overflow: hidden !important;
+  }
+}
+
 /**
  * Print
  *
