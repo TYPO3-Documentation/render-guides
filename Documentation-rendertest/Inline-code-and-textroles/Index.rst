@@ -43,6 +43,7 @@ Role             Source                                            Output       
 (default)        ```result = (1 + x) * 32```                       `result = (1 + x) * 32`                      This works because in :file:`/Includes.rst.txt` we set the default role to ``:code:`...```
 
 aspect           ``:aspect:`Description:```                        :aspect:`Description:`                       For better optics
+composer         ``:composer:`typo3/cms-core```                    :composer:`typo3/cms-core`                   Links to the package on Packagist. Click it for the Composer modal.
 html             ``:html:`<a href="#">```                          :html:`<a href="#">`
 issue            ``:issue:`12345```                                :issue:`12345`                               To link to a TYPO3 issue.
 js               ``:js:`var f = function () {return 1;}```         :js:`var f = function () {return 1;}`
