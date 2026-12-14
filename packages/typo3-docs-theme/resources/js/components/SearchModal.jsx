@@ -245,6 +245,7 @@ const SearchModal = ({ isOpen, onClose }) => {
                         {(searchQuery || scopes.length > 0) && (
                             <button
                                 className="search-modal__clear"
+                                aria-label="Clear search"
                                 onClick={() => {
                                     setSearchQuery('');
                                     setScopes([]);

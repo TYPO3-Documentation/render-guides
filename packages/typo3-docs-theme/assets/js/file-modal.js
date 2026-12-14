@@ -78,7 +78,7 @@
           <label class="form-label" for="composer-path">Path in Composer-based TYPO3 Installations: </label>
           <div class="input-group">
               <textarea class="form-control code" id="composer-path" readonly>${htmlEscape(item.dataset.composerpath)}${htmlEscape(item.dataset.filename)}</textarea>
-              <button type="button" class="btn btn-outline-secondary copy-button" data-target="composer-path"><i class="fa-regular fa-clone"></i></button>
+              <button type="button" class="btn btn-outline-secondary copy-button" data-target="composer-path" aria-label="Copy Composer path"><i class="fa-regular fa-clone"></i></button>
           </div>
           <p>Example: <code>${htmlEscape(item.dataset.composerpathprefix)}${htmlEscape(item.dataset.composerpath)}${htmlEscape(item.dataset.filename)}</code></p>
         </div>
@@ -86,7 +86,7 @@
           <label class="form-label" for="classic-path">Path in Classic TYPO3 Installations: </label>
           <div class="input-group">
               <textarea class="form-control code" id="classic-path" readonly>${htmlEscape(item.dataset.classicpath)}${htmlEscape(item.dataset.filename)}</textarea>
-              <button type="button" class="btn btn-outline-secondary copy-button" data-target="classic-path"><i class="fa-regular fa-clone"></i></button>
+              <button type="button" class="btn btn-outline-secondary copy-button" data-target="classic-path" aria-label="Copy classic path"><i class="fa-regular fa-clone"></i></button>
           </div>
           <p>Example: <code>${htmlEscape(item.dataset.classicpathprefix)}${htmlEscape(item.dataset.classicpath)}${htmlEscape(item.dataset.filename)}</code></p>
         </div>
