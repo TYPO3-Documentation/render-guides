@@ -124,6 +124,18 @@ export const scopesFromUrl = (href) => {
 };
 
 /**
+ * The results page that search-proxy.php announced with its last answer, or
+ * docs.typo3.org's. A render not served by PHP never hears from the proxy,
+ * and its links keep working.
+ *
+ * @returns {URL}
+ */
+const resultsPageUrl = () => {
+    const announced = document.querySelector('docs-search')?.getAttribute('data-results-url');
+    return new URL(announced ?? '/search/search', PROXY_URL);
+};
+
+/**
  * Where a search for `query` within `scopes` is shown.
  *
  * @param {Scope[]} scopes
@@ -135,7 +147,7 @@ export const searchHref = (scopes, query) => {
     if (!query && scopes.length === 1 && scopes[0].type === 'manual') {
         return `${PROXY_URL}/${scopes[0].slug}`;
     }
-    const url = new URL('/search/search', PROXY_URL);
+    const url = resultsPageUrl();
     scopes.forEach((scope) => {
         if (scope.type === 'manual') {
             url.searchParams.append('scope', `/${scope.slug}/`);
@@ -151,8 +163,19 @@ export const searchHref = (scopes, query) => {
     return url.href;
 };
 
+/** Keeps the results page search-proxy.php names, if it is a web address. */
+const announceResultsPage = (value) => {
+    const element = document.querySelector('docs-search');
+    if (!element || !value || !/^https?:\/\//.test(value)) {
+        return;
+    }
+    element.setAttribute('data-results-url', value);
+};
+
 const suggestUrl = (scopes, query) => {
-    const url = new URL('/search/suggest', PROXY_URL);
+    // A render that is not deployed asks search-proxy.php beside its assets.
+    const proxyUrl = document.querySelector('docs-search')?.getAttribute('data-override-url');
+    const url = proxyUrl ? new URL(proxyUrl, document.baseURI) : new URL('/search/suggest', PROXY_URL);
     scopes.forEach((scope) => {
         if (scope.type === 'manual') {
             url.searchParams.append('filters[package]', scope.title);
@@ -342,6 +365,7 @@ export const openSearch = () => {
         try {
             const response = await fetch(suggestUrl(scopes, query), { signal: controller.signal });
             if (response.ok) {
+                announceResultsPage(response.headers.get('X-Search-Results-Url'));
                 suggestions = parseSuggestions(await response.json());
             } else {
                 console.error(`Search suggestions failed with HTTP ${response.status}`);

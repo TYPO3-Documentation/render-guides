@@ -36,7 +36,11 @@
                     <select id="searchscope" hidden aria-hidden="true">
                         <option value="">Search all</option>
                     </select>
-                    <docs-search></docs-search>
+                    {% if isRenderedForDeployment() -%}
+                        <docs-search></docs-search>
+                    {%- else -%}
+                        <docs-search data-override-url="{{ getRelativePath('_resources/js/search-proxy.php') }}"></docs-search>
+                    {% endif %}
                 </search>
                 {# The options concern a page; the single page of the whole manual has none. #}
                 {% if has_page_context %}

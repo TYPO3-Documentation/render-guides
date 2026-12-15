@@ -31,7 +31,7 @@ beforeEach(() => {
         this.open = false;
         this.dispatchEvent(new Event('close'));
     };
-    globalThis.fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => EMPTY });
+    globalThis.fetch = vi.fn().mockResolvedValue({ ok: true, headers: new Headers(), json: async () => EMPTY });
     setLocation('https://docs.typo3.org/p/brotkrueml/schema/3.11/en-us/Developer/Breadcrumb.html');
     window.__xss = undefined;
     document.body.innerHTML = `
@@ -155,6 +155,7 @@ describe('suggestions', () => {
     it('picking or removing a filter fetches the suggestions for the filters left', async () => {
         fetch.mockResolvedValue({
             ok: true,
+            headers: new Headers(),
             json: async () => ({ results: [], suggest: { suggestions: { manual_version: [{ title: '13.4' }] } } }),
         });
         openSearch();
@@ -173,6 +174,31 @@ describe('suggestions', () => {
         const last = new URL(fetch.mock.calls.at(-1)[0]).searchParams;
         expect(last.get('q')).toBe('php');
         expect(last.get('filters[version][13]')).toBeNull();
+    });
+
+    it.each([
+        ['the results page search-proxy.php names', 'https://t3docs-search-indexer.ddev.site/search', 'https://t3docs-search-indexer.ddev.site/search?q=news'],
+        ['docs.typo3.org without a proxy answer', null, 'https://docs.typo3.org/search/search?q=news'],
+        ['docs.typo3.org for a name that is no web address', 'javascript:alert(1)', 'https://docs.typo3.org/search/search?q=news'],
+    ])('"Search all" opens %s', async (_name, announced, expected) => {
+        fetch.mockResolvedValueOnce({
+            ok: true,
+            headers: new Headers(announced ? { 'X-Search-Results-Url': announced } : {}),
+            json: async () => EMPTY,
+        });
+        openSearch();
+        type('news');
+        await vi.advanceTimersByTimeAsync(300);
+        expect(searchHref([], 'news')).toBe(expected);
+    });
+
+    it('a render that is not deployed asks its own search-proxy.php', async () => {
+        document.querySelector('docs-search').setAttribute('data-override-url', '_resources/js/search-proxy.php');
+        openSearch();
+        type('route');
+        await vi.advanceTimersByTimeAsync(300);
+        const url = new URL(fetch.mock.calls.at(-1)[0]);
+        expect(url.href).toBe(new URL('_resources/js/search-proxy.php?q=route', document.baseURI).href);
     });
 
     it('closing while a request is pending aborts it without an error', async () => {
@@ -213,7 +239,7 @@ describe('suggestions', () => {
         type('routing');
         await vi.advanceTimersByTimeAsync(300);
         expect(fetch).toHaveBeenCalledTimes(2);
-        resolveFirst({ ok: true, json: async () => ({ results: [{ snippet_title: 'stale' }], suggest: {} }) });
+        resolveFirst({ ok: true, headers: new Headers(), json: async () => ({ results: [{ snippet_title: 'stale' }], suggest: {} }) });
         await vi.runAllTimersAsync();
         expect(modal().textContent).not.toContain('stale');
     });
@@ -236,6 +262,7 @@ describe('suggestions', () => {
     it('a click on a scope suggestion turns it into a filter', async () => {
         fetch.mockResolvedValueOnce({
             ok: true,
+            headers: new Headers(),
             json: async () => ({ results: [], suggest: { suggestions: { manual_version: [{ title: '13.4' }] } } }),
         });
         openSearch();
@@ -251,6 +278,7 @@ describe('suggestions', () => {
     it('a scope suggestion is a button, a page suggestion a link', async () => {
         fetch.mockResolvedValueOnce({
             ok: true,
+            headers: new Headers(),
             json: async () => ({
                 results: [{ snippet_title: 'Routing', manual_slug: 'm/typo3/x/main/en-us', relative_url: 'Routing.html', fragment: 'routing' }],
                 suggest: { suggestions: { manual_version: [{ title: '13.4' }] } },
@@ -289,6 +317,7 @@ describe('XSS (GHSA-m5h8-v326-qjw7)', () => {
     it('sanitizes the highlighting in page suggestions', async () => {
         fetch.mockResolvedValueOnce({
             ok: true,
+            headers: new Headers(),
             json: async () => ({ results: [{ snippet_title: `<em>Route</em>${IMG_PAYLOAD}`, manual_slug: 'm', relative_url: 'i', fragment: 'f' }] }),
         });
         openSearch();
@@ -340,6 +369,7 @@ describe('?scope= open-redirect hardening', () => {
     it('keeps the target same-origin for a manual slug the backend suggests', async () => {
         fetch.mockResolvedValueOnce({
             ok: true,
+            headers: new Headers(),
             json: async () => ({ results: [], suggest: { suggestions: { manual_package: [{ title: 'evil/x', slug: '//evil.example' }] } } }),
         });
         openSearch();
