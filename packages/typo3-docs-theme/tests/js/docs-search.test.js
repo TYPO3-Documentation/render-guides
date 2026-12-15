@@ -226,8 +226,34 @@ describe('suggestions', () => {
         await vi.advanceTimersByTimeAsync(300);
         expect(modal().querySelector('.search-modal__loading')).toBeNull();
         expect(rows().filter((row) => row.textContent.includes('Open this page'))).toHaveLength(0);
+        expect(modal().querySelector('.search-modal__unavailable[role="status"]').textContent)
+            .toBe('Search is currently unavailable. Please try again later.');
         expect(error).toHaveBeenCalledOnce();
         error.mockRestore();
+    });
+
+    it('the next answer takes the "unavailable" message back', async () => {
+        vi.spyOn(console, 'error').mockImplementation(() => {});
+        fetch.mockResolvedValueOnce({ ok: false, status: 503 });
+        openSearch();
+        type('route');
+        await vi.advanceTimersByTimeAsync(300);
+        // One live region whose text changes: screen readers miss one inserted with its text.
+        const status = modal().querySelector('.search-modal__unavailable[role="status"]');
+        expect(status.textContent).not.toBe('');
+        let answer;
+        fetch.mockImplementationOnce(() => new Promise((resolve) => { answer = resolve; }));
+        type('routing');
+        await vi.advanceTimersByTimeAsync(300);
+        // Still there while the next request loads, so a backend that stays down is announced once.
+        expect(modal().querySelector('.search-modal__loading')).not.toBeNull();
+        expect(modal().querySelector('.search-modal__unavailable')).toBe(status);
+        expect(status.textContent).not.toBe('');
+        answer({ ok: true, headers: new Headers(), json: async () => EMPTY });
+        await vi.advanceTimersByTimeAsync(0);
+        expect(modal().querySelector('.search-modal__unavailable')).toBe(status);
+        expect(status.textContent).toBe('');
+        vi.restoreAllMocks();
     });
 
     it('are fetched once typing pauses, and only the latest answer is shown', async () => {

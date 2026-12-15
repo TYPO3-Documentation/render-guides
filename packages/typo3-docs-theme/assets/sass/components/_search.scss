@@ -133,6 +133,17 @@
         margin: 0.5rem 1rem;
     }
 
+    &__unavailable {
+        margin: 0;
+        padding: 2rem 1rem;
+        text-align: center;
+        color: #6c757d;
+
+        &:empty {
+            display: none;
+        }
+    }
+
     &__loading {
         display: flex;
         flex-direction: column;

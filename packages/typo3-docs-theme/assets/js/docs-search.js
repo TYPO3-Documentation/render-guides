@@ -315,6 +315,8 @@ export const openSearch = () => {
     let files = [];
     let scopeSuggestions = [];
     let loading = false;
+    // The last answer was an error or never came: the backend is down, or "off" in a local render.
+    let unavailable = false;
     let activeIndex = -1;
     let timer;
     let request;
@@ -331,8 +333,11 @@ export const openSearch = () => {
     const wrapper = h('div', { class: 'search-modal__input-wrapper', onclick: () => setActive(-1) },
         icon('fa-solid fa-magnifying-glass search-modal__icon'), input);
     const body = h('ul', { class: 'search-modal__body' });
+    // Stays in the dialog while only its text changes: screen readers announce a change to a
+    // live region already on the page, not reliably one inserted with its text.
+    const status = h('p', { class: 'search-modal__unavailable', role: 'status' });
     const dialog = h('dialog', { id: 'search-modal', class: 'search-modal', closedby: 'any' },
-        h('div', { class: 'search-modal__content' }, h('div', { class: 'search-modal__header' }, wrapper), body));
+        h('div', { class: 'search-modal__content' }, h('div', { class: 'search-modal__header' }, wrapper), body, status));
 
     const rows = () => body.querySelectorAll('.suggest-row');
 
@@ -347,21 +352,25 @@ export const openSearch = () => {
         request?.abort();
         request = undefined;
         loading = false;
+        unavailable = false;
         files = [];
         scopeSuggestions = [];
     };
 
     // Only the answer to the latest request may replace the suggestions.
     const fetchSuggestions = async () => {
+        const wasUnavailable = unavailable;
         clearSuggestions();
         if (scopes.length === 0 && !query) {
             render();
             return;
         }
+        // Kept while the next request loads, so a backend that stays down is announced once.
+        unavailable = wasUnavailable;
         const controller = request = new AbortController();
         loading = true;
         render();
-        let suggestions = { files: [], scopes: [] };
+        let suggestions = null;
         try {
             const response = await fetch(suggestUrl(scopes, query), { signal: controller.signal });
             if (response.ok) {
@@ -379,7 +388,8 @@ export const openSearch = () => {
         if (request !== controller) {
             return;
         }
-        ({ files, scopes: scopeSuggestions } = suggestions);
+        unavailable = suggestions === null;
+        ({ files, scopes: scopeSuggestions } = suggestions ?? { files: [], scopes: [] });
         loading = false;
         render();
     };
@@ -439,6 +449,10 @@ export const openSearch = () => {
                         suggestRow({ ...file, html: true, tooltip: 'Open this page', rowIcon: 'file' }))) : null,
                 ]),
         ].filter(Boolean));
+        const message = unavailable ? 'Search is currently unavailable. Please try again later.' : '';
+        if (status.textContent !== message) {
+            status.textContent = message;
+        }
         setActive(Math.min(activeIndex, rows().length - 1));
     };
 
