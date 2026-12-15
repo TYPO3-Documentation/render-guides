@@ -243,40 +243,35 @@ const h = (tag, attributes = {}, ...children) => {
 
 const icon = (classes) => h('i', { class: classes, 'aria-hidden': 'true' });
 
+// Rows and chips hold only <span>s, which a <button> row may contain; the CSS lays them out.
 const scopeLabel = (type, title, titleClass) => [
-    h('p', { class: 'suggest-row__scope-type' }, type ? `${type}:` : ''),
-    title ? h('p', { class: titleClass }, title) : null,
+    h('span', { class: 'suggest-row__scope-type' }, type ? `${type}:` : ''),
+    title ? h('span', { class: titleClass }, title) : null,
 ];
 
 const suggestRow = ({ scopes = [], title, type, packageName, tooltip, href, html = false, rowIcon = 'search', onclick }) => {
     let content;
     if (scopes.length > 0) {
-        content = h('div', { class: 'suggest-row__scope' },
+        content = h('span', { class: 'suggest-row__scope' },
             scopes.map((scope) => scopeLabel(scope.type, scope.title, 'suggest-row__scope-name')),
-            h('p', { class: 'suggest-row__title' }, title));
+            h('span', { class: 'suggest-row__title' }, title));
     } else {
-        const titleElement = h('p', { class: 'suggest-row__title' });
+        const titleElement = h('span', { class: 'suggest-row__title' });
         if (html) {
             titleElement.innerHTML = sanitizeHighlight(title);
         } else {
             titleElement.textContent = title;
         }
-        content = h('div', { class: 'suggest-row__scope', title: `${titleElement.textContent}${packageName ? ` (${packageName})` : ''}` },
-            h('p', { class: 'suggest-row__scope-type' }, type ? `${type}:` : ''),
+        content = h('span', { class: 'suggest-row__scope', title: `${titleElement.textContent}${packageName ? ` (${packageName})` : ''}` },
+            h('span', { class: 'suggest-row__scope-type' }, type ? `${type}:` : ''),
             titleElement,
-            packageName ? h('p', { class: 'suggest-row__description' }, `(${packageName})`) : null);
+            packageName ? h('span', { class: 'suggest-row__description' }, `(${packageName})`) : null);
     }
-    return h('a', {
-        class: 'suggest-row',
-        href,
-        onclick: href ? null : (event) => {
-            event.preventDefault();
-            onclick();
-        },
-    },
-    h('div', { class: 'suggest-row__icon' }, icon(rowIcon === 'file' ? 'fa-regular fa-file-code' : 'fa-solid fa-magnifying-glass')),
-    h('div', { class: 'suggest-row__content' }, content),
-    tooltip ? h('p', { class: 'suggest-row__tooltip' }, tooltip) : null);
+    // A row with an href goes to a page; one without picks a filter.
+    return h(href ? 'a' : 'button', href ? { class: 'suggest-row', href } : { class: 'suggest-row', type: 'button', onclick },
+        h('span', { class: 'suggest-row__icon' }, icon(rowIcon === 'file' ? 'fa-regular fa-file-code' : 'fa-solid fa-magnifying-glass')),
+        h('span', { class: 'suggest-row__content' }, content),
+        tooltip ? h('span', { class: 'suggest-row__tooltip' }, tooltip) : null);
 };
 
 const section = (label, rows) => h('li', { class: 'search-modal__section' },

@@ -247,6 +247,25 @@ describe('suggestions', () => {
         key('Backspace');
         expect(modal().querySelector('.search-modal__scope')).toBeNull();
     });
+
+    it('a scope suggestion is a button, a page suggestion a link', async () => {
+        fetch.mockResolvedValueOnce({
+            ok: true,
+            json: async () => ({
+                results: [{ snippet_title: 'Routing', manual_slug: 'm/typo3/x/main/en-us', relative_url: 'Routing.html', fragment: 'routing' }],
+                suggest: { suggestions: { manual_version: [{ title: '13.4' }] } },
+            }),
+        });
+        openSearch();
+        type('route');
+        await vi.advanceTimersByTimeAsync(300);
+        const scopeRow = rows().find((row) => row.textContent.includes('Filter for this'));
+        expect(scopeRow.tagName).toBe('BUTTON');
+        expect(scopeRow.type).toBe('button');
+        const pageRow = rows().find((row) => row.textContent.includes('Open this page'));
+        expect(pageRow.tagName).toBe('A');
+        expect(pageRow.getAttribute('href')).toContain('Routing.html');
+    });
 });
 
 describe('XSS (GHSA-m5h8-v326-qjw7)', () => {
