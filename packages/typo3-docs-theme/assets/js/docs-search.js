@@ -11,157 +11,20 @@
  * search starts empty.
  */
 
-export const PROXY_URL = 'https://docs.typo3.org';
+import {
+    RESULTS_PAGE, parseSuggestions, sanitizeHighlight, scopesFromUrl, searchHref, searchRows, suggestUrl,
+} from './search-scopes.js';
 
 const DEBOUNCE_MILLISECONDS = 300;
-
-/**
- * A filter the search is narrowed to.
- *
- * @typedef {object} Scope
- * @property {string} type  "manual", "version", "vendor", "option", …
- * @property {string} title  what the chip shows, e.g. "typo3/cms-core"
- * @property {string|null} [slug]  a manual's path without outer slashes
- */
-
-/**
- * Build a scope slug that can never introduce a foreign origin. The slug ends
- * up in searchHref() as "/" + slug and is used for navigation. The URL parser
- * treats "\" as "/" and strips ASCII whitespace/control characters (tab, LF,
- * CR), so values like "\evil.example" or "\t//evil.example" would otherwise
- * resolve to "https://evil.example/". Drop ASCII control characters and
- * backslashes, then collapse slash runs and remove empty segments, leaving a
- * single-slash same-origin path.
- *
- * @param {string} value
- * @returns {string}
- */
-export const sanitizeScopeSlug = (value) => {
-    let cleaned = '';
-    for (const ch of value) {
-        const code = ch.codePointAt(0);
-        if (code <= 0x1f || code === 0x7f || code === 0x5c) {
-            continue;
-        }
-        cleaned += ch;
-    }
-    return cleaned.split('/').filter(Boolean).join('/');
-};
-
-/**
- * Sanitize backend-provided highlight markup before it is set as innerHTML.
- *
- * The /search/suggest endpoint returns snippet titles that may contain
- * highlight markup (e.g. <em>term</em>). That markup has to be preserved, but
- * everything else must be stripped: any other tag or attribute that reaches
- * innerHTML is an XSS vector (e.g. <img src=x onerror=...>).
- *
- * The input is parsed inside an inert <template> (no resource loads and no
- * script execution happen during parsing), then rebuilt from scratch keeping
- * only text nodes (re-escaped) and the allowed tags WITHOUT any attributes.
- * Because the output is reconstructed rather than filtered in place,
- * obfuscated or nested payloads cannot survive.
- */
-const ALLOWED_TAGS = new Set(['EM', 'MARK']);
-
-const escapeText = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-const serialize = (node) => {
-    let out = '';
-    node.childNodes.forEach((child) => {
-        if (child.nodeType === Node.TEXT_NODE) {
-            out += escapeText(child.nodeValue ?? '');
-        } else if (child.nodeType === Node.ELEMENT_NODE) {
-            const inner = serialize(child);
-            if (ALLOWED_TAGS.has(child.tagName)) {
-                const tag = child.tagName.toLowerCase();
-                out += `<${tag}>${inner}</${tag}>`;
-            } else {
-                // Drop the element and its attributes, keep its sanitized text.
-                out += inner;
-            }
-        }
-    });
-    return out;
-};
-
-/**
- * @param {unknown} input  the backend's highlighted snippet
- * @returns {string}
- */
-export const sanitizeHighlight = (input) => {
-    if (input == null) {
-        return '';
-    }
-    const template = document.createElement('template');
-    template.innerHTML = String(input);
-    return serialize(template.content);
-};
-
-/**
- * The scopes a search results URL carries in ?scope= and ?filters[…][…]=.
- *
- * @param {string} href
- * @returns {Scope[]}
- */
-export const scopesFromUrl = (href) => {
-    const scopes = [];
-    new URL(href).searchParams.forEach((value, key) => {
-        // searchParams has decoded the values already.
-        if (key === 'scope' && value) {
-            const slug = sanitizeScopeSlug(value);
-            scopes.push({ type: 'manual', title: slug.split('/').slice(1, 3).join('/'), slug });
-        } else if (key === 'vendor' && value) {
-            scopes.push({ type: 'vendor', title: value });
-        } else if (key.startsWith('filters[')) {
-            const [, type, title] = key.match(/filters\[(.*?)]\[(.*?)]/) ?? [];
-            if (type) {
-                scopes.push({ type: type === 'optionaggs' ? 'option' : type, title });
-            }
-        }
-    });
-    return scopes;
-};
 
 /**
  * The results page that search-proxy.php announced with its last answer, or
  * docs.typo3.org's. A render not served by PHP never hears from the proxy,
  * and its links keep working.
  *
- * @returns {URL}
- */
-const resultsPageUrl = () => {
-    const announced = document.querySelector('docs-search')?.getAttribute('data-results-url');
-    return new URL(announced ?? '/search/search', PROXY_URL);
-};
-
-/**
- * Where a search for `query` within `scopes` is shown.
- *
- * @param {Scope[]} scopes
- * @param {string} query
  * @returns {string}
  */
-export const searchHref = (scopes, query) => {
-    // A manual without a query opens the manual, on docs.typo3.org also from a local render.
-    if (!query && scopes.length === 1 && scopes[0].type === 'manual') {
-        return `${PROXY_URL}/${scopes[0].slug}`;
-    }
-    const url = resultsPageUrl();
-    scopes.forEach((scope) => {
-        if (scope.type === 'manual') {
-            url.searchParams.append('scope', `/${scope.slug}/`);
-        } else if (scope.type === 'vendor') {
-            url.searchParams.append('vendor', scope.title);
-        } else if (scope.type === 'option') {
-            url.searchParams.append(`filters[optionaggs][${scope.title}]`, 'true');
-        } else {
-            url.searchParams.append(`filters[${scope.type}][${scope.title}]`, 'true');
-        }
-    });
-    url.searchParams.append('q', query);
-    return url.href;
-};
+const resultsPage = () => document.querySelector('docs-search')?.getAttribute('data-results-url') ?? RESULTS_PAGE;
 
 /** Keeps the results page search-proxy.php names, if it is a web address. */
 const announceResultsPage = (value) => {
@@ -172,41 +35,11 @@ const announceResultsPage = (value) => {
     element.setAttribute('data-results-url', value);
 };
 
-const suggestUrl = (scopes, query) => {
-    // A render that is not deployed asks search-proxy.php beside its assets.
+/** search-proxy.php beside the assets of a render that is not deployed, or docs.typo3.org. */
+const suggestEndpoint = () => {
     const proxyUrl = document.querySelector('docs-search')?.getAttribute('data-override-url');
-    const url = proxyUrl ? new URL(proxyUrl, document.baseURI) : new URL('/search/suggest', PROXY_URL);
-    scopes.forEach((scope) => {
-        if (scope.type === 'manual') {
-            url.searchParams.append('filters[package]', scope.title);
-        } else if (scope.type === 'vendor') {
-            url.searchParams.append('filters[vendor]', scope.title);
-        } else if (scope.type === 'option') {
-            url.searchParams.append(`filters[optionaggs][${scope.title}]`, 'true');
-        } else {
-            url.searchParams.append(`filters[${scope.type}][${scope.title}]`, 'true');
-        }
-    });
-    url.searchParams.append('q', query);
-    return url.href;
+    return proxyUrl ? new URL(proxyUrl, document.baseURI).href : undefined;
 };
-
-const parseSuggestions = (data) => ({
-    files: (data?.results ?? []).map((result) => ({
-        title: result.snippet_title,
-        packageName: result.manual_package,
-        href: `${PROXY_URL}/${result.manual_slug}/${result.relative_url}#${result.fragment}`,
-    })),
-    scopes: Object.entries(data?.suggest?.suggestions ?? {}).flatMap(([key, suggestions]) => {
-        const name = key.replace('manual_', '');
-        const type = name === 'package' ? 'manual' : name;
-        return suggestions.map((suggestion) => ({
-            type,
-            title: type === 'version' ? suggestion.title.split('.')[0] : suggestion.title,
-            slug: suggestion.slug == null ? null : sanitizeScopeSlug(suggestion.slug),
-        }));
-    }),
-});
 
 /** The manual and version of the page being read, as search-form.js put it into #searchscope. */
 const currentManualScopes = () => {
@@ -219,28 +52,6 @@ const currentManualScopes = () => {
         { type: 'manual', title: segments.slice(1, 3).join('/'), slug: segments.join('/') },
         { type: 'version', title: segments[3]?.split('.')[0] },
     ];
-};
-
-/** The "search for this" rows above the suggestions, broadest last. */
-const searchRows = (scopes, query, current) => {
-    const rows = [];
-    for (let i = scopes.length; i > 0; i--) {
-        const tail = scopes.slice(-i);
-        if (tail.length === 1 && tail[0].type === 'manual') {
-            const vendor = [{ type: 'vendor', title: tail[0].title.split('/')[0] }];
-            rows.push({ scopes: tail, title: query, tooltip: 'Search in this manual', href: searchHref(tail, query) });
-            rows.push({ scopes: vendor, title: query, tooltip: 'Search in this vendor', href: searchHref(vendor, query) });
-        } else {
-            rows.push({ scopes: tail, title: query, tooltip: 'Search in this scope', href: searchHref(tail, query) });
-        }
-    }
-    if (query) {
-        rows.push({ scopes: [], title: query, tooltip: 'Search all', href: searchHref([], query) });
-        if (current.length > 0) {
-            rows.push({ scopes: current, title: query, tooltip: 'Search in current', href: searchHref(current, query) });
-        }
-    }
-    return rows;
 };
 
 /**
@@ -372,7 +183,7 @@ export const openSearch = () => {
         render();
         let suggestions = null;
         try {
-            const response = await fetch(suggestUrl(scopes, query), { signal: controller.signal });
+            const response = await fetch(suggestUrl(scopes, query, suggestEndpoint()), { signal: controller.signal });
             if (response.ok) {
                 announceResultsPage(response.headers.get('X-Search-Results-Url'));
                 suggestions = parseSuggestions(await response.json());
@@ -431,7 +242,7 @@ export const openSearch = () => {
                 `${/mac/i.test(navigator.platform) ? '⌘' : 'Ctrl'} K`));
         }
 
-        const queryRows = searchRows(scopes, query, current);
+        const queryRows = searchRows(scopes, query, current, resultsPage());
         const divider = () => (queryRows.length > 0 ? h('li', { class: 'search-modal__divider' }) : null);
         // replaceChildren() would add a null as the text "null".
         body.replaceChildren(...[
@@ -485,7 +296,7 @@ export const openSearch = () => {
                 if (activeIndex >= 0) {
                     rows()[activeIndex].click();
                 } else {
-                    window.location.href = searchHref(scopes, query);
+                    window.location.href = searchHref(scopes, query, resultsPage());
                 }
                 break;
         }
