@@ -11,11 +11,8 @@
  * search starts empty.
  */
 
-import {
-    RESULTS_PAGE, parseSuggestions, sanitizeHighlight, scopesFromUrl, searchHref, searchRows, suggestUrl,
-} from './search-scopes.js';
-
-const DEBOUNCE_MILLISECONDS = 300;
+import { RESULTS_PAGE, sanitizeHighlight, scopesFromUrl, searchHref, searchRows } from './search-scopes.js';
+import { createSuggestions } from './search-suggestions.js';
 
 /**
  * The results page that search-proxy.php announced with its last answer, or
@@ -123,14 +120,7 @@ export const openSearch = () => {
     const current = currentManualScopes();
     let query = new URL(window.location.href).searchParams.get('q') ?? '';
     let scopes = scopesFromUrl(window.location.href);
-    let files = [];
-    let scopeSuggestions = [];
-    let loading = false;
-    // The last answer was an error or never came: the backend is down, or "off" in a local render.
-    let unavailable = false;
     let activeIndex = -1;
-    let timer;
-    let request;
 
     const input = h('input', {
         autocomplete: 'off',
@@ -158,52 +148,11 @@ export const openSearch = () => {
         rows()[index]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
     };
 
-    const clearSuggestions = () => {
-        clearTimeout(timer);
-        request?.abort();
-        request = undefined;
-        loading = false;
-        unavailable = false;
-        files = [];
-        scopeSuggestions = [];
-    };
-
-    // Only the answer to the latest request may replace the suggestions.
-    const fetchSuggestions = async () => {
-        const wasUnavailable = unavailable;
-        clearSuggestions();
-        if (scopes.length === 0 && !query) {
-            render();
-            return;
-        }
-        // Kept while the next request loads, so a backend that stays down is announced once.
-        unavailable = wasUnavailable;
-        const controller = request = new AbortController();
-        loading = true;
-        render();
-        let suggestions = null;
-        try {
-            const response = await fetch(suggestUrl(scopes, query, suggestEndpoint()), { signal: controller.signal });
-            if (response.ok) {
-                announceResultsPage(response.headers.get('X-Search-Results-Url'));
-                suggestions = parseSuggestions(await response.json());
-            } else {
-                console.error(`Search suggestions failed with HTTP ${response.status}`);
-            }
-        } catch (error) {
-            // Aborting a superseded request lands here too; that is not an error.
-            if (request === controller) {
-                console.error(error);
-            }
-        }
-        if (request !== controller) {
-            return;
-        }
-        unavailable = suggestions === null;
-        ({ files, scopes: scopeSuggestions } = suggestions ?? { files: [], scopes: [] });
-        loading = false;
-        render();
-    };
+    const suggestions = createSuggestions({
+        onChange: () => render(),
+        endpoint: suggestEndpoint,
+        onResultsPage: announceResultsPage,
+    });
 
     const selectScope = ({ type, title, slug }) => {
         const index = scopes.findIndex((scope) => scope.type === type);
@@ -214,14 +163,14 @@ export const openSearch = () => {
         query = input.value = '';
         activeIndex = -1;
         // The suggestions were for the filters before; fetch those for the new ones.
-        fetchSuggestions();
+        suggestions.fetchNow(scopes, query);
         input.focus();
     };
 
     const clear = () => {
         query = input.value = '';
         scopes = [];
-        clearSuggestions();
+        suggestions.clear();
         activeIndex = -1;
         render();
         input.focus();
@@ -242,6 +191,7 @@ export const openSearch = () => {
                 `${/mac/i.test(navigator.platform) ? '⌘' : 'Ctrl'} K`));
         }
 
+        const { files, scopeSuggestions, loading, unavailable } = suggestions.state;
         const queryRows = searchRows(scopes, query, current, resultsPage());
         const divider = () => (queryRows.length > 0 ? h('li', { class: 'search-modal__divider' }) : null);
         // replaceChildren() would add a null as the text "null".
@@ -269,8 +219,7 @@ export const openSearch = () => {
 
     input.addEventListener('input', () => {
         query = input.value;
-        clearTimeout(timer);
-        timer = setTimeout(fetchSuggestions, DEBOUNCE_MILLISECONDS);
+        suggestions.fetchLater(scopes, query);
         render();
     });
 
@@ -280,7 +229,7 @@ export const openSearch = () => {
             case 'Backspace':
                 if (input.selectionEnd === 0 && scopes.length > 0) {
                     scopes = scopes.slice(0, -1);
-                    fetchSuggestions();
+                    suggestions.fetchNow(scopes, query);
                 }
                 break;
             case 'ArrowDown':
@@ -310,7 +259,7 @@ export const openSearch = () => {
         }
     });
     dialog.addEventListener('close', () => {
-        clearSuggestions();
+        suggestions.clear();
         dialog.remove();
     });
 
@@ -319,7 +268,7 @@ export const openSearch = () => {
     // Focus moves to the autofocus input here, and back to the trigger on close.
     dialog.showModal();
     if (query) {
-        fetchSuggestions();
+        suggestions.fetchNow(scopes, query);
     }
 };
 
