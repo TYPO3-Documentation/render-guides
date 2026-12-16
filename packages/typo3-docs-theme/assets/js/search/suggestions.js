@@ -4,14 +4,14 @@
  * when the backend fails. docs-search.js renders them.
  */
 
-import { parseSuggestions, suggestUrl } from './search-scopes.js';
+import { parseSuggestions, suggestUrl } from './scopes.js';
 
 const DEBOUNCE_MILLISECONDS = 300;
 
 /**
  * @typedef {object} SuggestionState
  * @property {object[]} files  pages to open
- * @property {import('./search-scopes.js').Scope[]} scopeSuggestions  filters to pick
+ * @property {import('./scopes.js').Scope[]} scopeSuggestions  filters to pick
  * @property {boolean} loading
  * @property {boolean} unavailable  the last answer was an error or never came:
  *     the backend is down, or "off" in a local render
@@ -44,7 +44,7 @@ export const createSuggestions = ({ onChange, endpoint = () => undefined, onResu
     /**
      * Only the answer to the latest request may replace the suggestions.
      *
-     * @param {import('./search-scopes.js').Scope[]} scopes
+     * @param {import('./scopes.js').Scope[]} scopes
      * @param {string} query
      */
     const fetchNow = async (scopes, query) => {

@@ -1,9 +1,9 @@
 /**
- * Fetching the suggestions (search-suggestions.js) without a modal: debouncing,
+ * Fetching the suggestions (search/suggestions.js) without a modal: debouncing,
  * stale answers and the "unavailable" state.
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { createSuggestions } from '../../assets/js/search-suggestions.js';
+import { createSuggestions } from '../../../assets/js/search/suggestions.js';
 
 const answer = (results) => ({ ok: true, headers: new Headers(), json: async () => ({ results, suggest: { suggestions: {} } }) });
 const page = (title) => ({ snippet_title: title, manual_slug: 'm', relative_url: 'i', fragment: 'f' });

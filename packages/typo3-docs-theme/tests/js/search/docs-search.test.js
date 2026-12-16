@@ -1,11 +1,11 @@
 /**
  * The search modal (docs-search.js): how it opens, the keyboard path into
  * "Search in current" (#120), and the hardening against XSS and open
- * redirects (GHSA-m5h8-v326-qjw7) on the page. search-scopes.test.js tests
+ * redirects (GHSA-m5h8-v326-qjw7) on the page. scopes.test.js tests
  * the rules beneath it.
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { mountSearchResultsTrigger, openSearch } from '../../assets/js/docs-search.js';
+import { mountSearchResultsTrigger, openSearch } from '../../../assets/js/search/docs-search.js';
 
 const IMG_PAYLOAD = '<img src=x onerror="window.__xss = true">';
 const EMPTY = { results: [], suggest: { suggestions: {} } };
@@ -63,7 +63,7 @@ describe('opening the search', () => {
     });
 
     it('mobile: #search-toggle opens the modal (#1391)', async () => {
-        await import('../../assets/js/menu-expandable.js');
+        await import('../../../assets/js/menu-expandable.js');
         document.getElementById('search-toggle').click();
         expect(modal()?.open).toBe(true);
     });

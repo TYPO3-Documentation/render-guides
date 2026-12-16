@@ -1,9 +1,9 @@
 /**
- * The rules of the search without the page (search-scopes.js), among them the
+ * The rules of the search without the page (search/scopes.js), among them the
  * hardening against XSS and open redirects (GHSA-m5h8-v326-qjw7).
  */
 import { describe, it, expect } from 'vitest';
-import { sanitizeHighlight, scopesFromUrl, searchHref, suggestUrl } from '../../assets/js/search-scopes.js';
+import { sanitizeHighlight, scopesFromUrl, searchHref, suggestUrl } from '../../../assets/js/search/scopes.js';
 
 const IMG_PAYLOAD = '<img src=x onerror="window.__xss = true">';
 

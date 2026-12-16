@@ -11,8 +11,8 @@
  * search starts empty.
  */
 
-import { RESULTS_PAGE, sanitizeHighlight, scopesFromUrl, searchHref, searchRows } from './search-scopes.js';
-import { createSuggestions } from './search-suggestions.js';
+import { RESULTS_PAGE, sanitizeHighlight, scopesFromUrl, searchHref, searchRows } from './scopes.js';
+import { createSuggestions } from './suggestions.js';
 
 /**
  * The results page that search-proxy.php announced with its last answer, or
@@ -38,7 +38,7 @@ const suggestEndpoint = () => {
     return proxyUrl ? new URL(proxyUrl, document.baseURI).href : undefined;
 };
 
-/** The manual and version of the page being read, as search-form.js put it into #searchscope. */
+/** The manual and version of the page being read, as form.js put it into #searchscope. */
 const currentManualScopes = () => {
     const value = document.getElementById('searchscope')?.children?.[1]?.value;
     if (!value) {
