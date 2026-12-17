@@ -63,6 +63,21 @@ $xl: 1200px;
     .form-select {
         width: auto;
         max-width: 100%;
+
+        // As in the menu of all manuals
+
+        &.is-current {
+            border-color: var(--tone-success-text);
+            background-color: var(--tone-success);
+            color: var(--tone-success-text);
+        }
+
+        &.is-old {
+            border-color: var(--tone-warning-text);
+            background-color: var(--tone-warning);
+            color: var(--tone-warning-text);
+            font-weight: var(--weight-bold);
+        }
     }
     @media (min-width: $lg) {
         margin-left: auto;

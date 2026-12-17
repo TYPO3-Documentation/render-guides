@@ -57,6 +57,17 @@
   width: auto;
   max-width: 100%;
 }
+.docs-manual-switch .form-select.is-current {
+  border-color: var(--tone-success-text);
+  background-color: var(--tone-success);
+  color: var(--tone-success-text);
+}
+.docs-manual-switch .form-select.is-old {
+  border-color: var(--tone-warning-text);
+  background-color: var(--tone-warning);
+  color: var(--tone-warning-text);
+  font-weight: var(--weight-bold);
+}
 @media (min-width: 992px) {
   .docs-manual-switch {
     margin-left: auto;

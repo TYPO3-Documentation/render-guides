@@ -106,6 +106,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const sortedData = [...versionData].sort((a, b) => compareVersionsDescending(a.version, b.version));
 
+    // "main" and "draft" are ahead of the releases, so neither current nor old
+    const isRelease = version => /^\d/.test(version);
+    const newestRelease = sortedData.find(item => isRelease(item.version))?.version;
+    const isCurrent = currentVersion === newestRelease;
+    const isOld = isRelease(currentVersion) && !isCurrent;
+    versionSelect.classList.toggle('is-current', isCurrent);
+    versionSelect.classList.toggle('is-old', isOld);
+
     sortedData.forEach(item => {
       if (!seen.has(item.version)) {
         const option = document.createElement('option');
@@ -113,6 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
         option.textContent = item.version;
         if (item.version === currentVersion) {
           option.selected = true;
+          if (isOld) option.label = `${item.version} (old)`;
         }
         versionSelect.appendChild(option);
         seen.add(item.version);
