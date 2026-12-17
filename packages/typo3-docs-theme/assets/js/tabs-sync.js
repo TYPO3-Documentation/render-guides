@@ -22,8 +22,7 @@
       })
 
     relatedTabs.forEach((tab) => {
-      const trigger = new bootstrap.Tab(tab)
-      trigger.show()
+      tab.click()
     })
   }
 

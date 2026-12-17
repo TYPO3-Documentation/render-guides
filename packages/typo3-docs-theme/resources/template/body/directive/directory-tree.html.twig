@@ -1,45 +1,30 @@
-{% macro renderListItem(item, namePrefix, level, maxLevel, showFileIcons) %}
-    {% set expanded = level < maxLevel %}
+{% macro renderListItem(item, level, maxLevel, showFileIcons) %}
     <li id="{{ item.name }}">
-        <div class="content">
+        <div class="file-tree-row">
             {% if item.subLists %}
-                <div class="toggle">
-                    <a data-bs-toggle="collapse"
-                       href="#{{ item.name }}-list"
-                       aria-expanded="{% if expanded %}true{% else %}false{% endif %}"
-                       aria-controls="{{ item.name }}-list"
-                       aria-labelledby="{{ item.name }}-label"
-                       class="{% if not expanded %}collapsed{% endif %}"
-                    >
-                        <span class="icon"></span>
-                    </a>
-                </div>
-                {% if showFileIcons %}
-                    <div class="fileItem">
-                        <i class="fa-regular fa-folder"></i>
-                    </div>
-                {% endif %}
-            {% else %}
-                <div class="no-toggle">
-                </div>
-                {% if showFileIcons %}
-                    <div class="fileItem">
-                        <i class="fa-regular fa-file"></i>
-                    </div>
-                {% endif %}
+                <button type="button" class="file-tree-toggle" aria-expanded="{{ level < maxLevel ? 'true' : 'false' }}" aria-labelledby="{{ item.name }}-label"><span class="icon"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M9.586 8 6.05 11.536l.707.707L11 8 6.757 3.757l-.707.707z"/></svg></span></button>
             {% endif %}
-            <div class="label" id="{{ item.name }}-label">
+            {% set label %}
                 {% for part in item.value %}
                     {% if not part.isList %}
                         {{ renderNode(part) }}
                     {% endif %}
                 {% endfor %}
+            {% endset %}
+            {# The roles :path: and :file: say what an entry is, the others need the option #}
+            {% set isPath = 'class="code-inline path"' in label %}
+            {% set isFile = 'class="code-inline file"' in label %}
+            {% if showFileIcons or isPath or isFile %}
+                <i class="icon fa-regular {{ isPath or (item.subLists and not isFile) ? 'fa-folder' : 'fa-file' }}" aria-hidden="true"></i>
+            {% endif %}
+            <div class="file-tree-label" id="{{ item.name }}-label">
+                {{ label }}
             </div>
         </div>
         {% for part in item.subLists %}
-            <ul class="collapse {%- if expanded %} show{% endif %}" id="{{ item.name }}-list">
-                {% for item2 in part.value %}
-                    {{  _self.renderListItem(item2, item2.name, level+1, maxLevel, showFileIcons) }}
+            <ul class="file-tree-list">
+                {% for child in part.value %}
+                    {{ _self.renderListItem(child, level+1, maxLevel, showFileIcons) }}
                 {% endfor %}
             </ul>
         {% endfor %}
@@ -48,11 +33,11 @@
 
 {% import _self as macros %}
 
-<div class="directory-tree">
+<div class="file-tree">
     {% for list in node.children %}
-        <ul id="{{ list.name }}">
+        <ul class="file-tree-list" id="{{ list.name }}">
             {% for item in list.children %}
-                {{ macros.renderListItem(item, list.name, 1, node.level, node.showFileIcons) }}
+                {{ macros.renderListItem(item, 1, node.level, node.showFileIcons) }}
             {% endfor %}
         </ul>
     {% endfor %}

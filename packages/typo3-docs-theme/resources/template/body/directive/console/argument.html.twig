@@ -1,28 +1,21 @@
 <section data-search-title="{{ node.plainContent }}"
          data-search-id="{{ node.anchor }}"
          data-search-facet="Console Command Argument"
-         class="confval-section"
+         class="reference-card"
+         {%- if not node.noindex %} id="{{ node.anchor }}"{% endif %}
 >
-    <dl class="argument">
-        <dt{% if not node.noindex %} id="{{ node.anchor }}"{% endif -%}>
-            {% include "body/directive/console/parts/argumentHeader.html.twig" %}
-        </dt>
-        <dd>
-            <dl class="field-list simple">
-                {% if node.type != null %}
-                    <dt class="field-even">Type</dt>
-                    <dd class="field-even">{{ renderNode(node.type) }}
-                    </dd>
-                {% endif -%}
+    <div class="reference-card-head">
+        <code class="reference-card-name">{{ node.plainContent }}{% if node.shortcut %} / {{ node.shortcut }}{% endif %}</code>
+    </div>
+    <div class="reference-card-body">
+        {% if node.type != null %}
+            <dl class="fact-list is-aligned">
+                <div><dt>Type</dt><dd>{{ renderNode(node.type) }}</dd></div>
             </dl>
-            <div class="argument-description">
-                {{ node.description }}
-            </div>
-            {% if node.value %}
-                <div class="command-description-extended">
-                    {{ renderNode(node.value) }}
-                </div>
-            {% endif %}
-        </dd>
-    </dl>
+        {% endif -%}
+        <p>{{ node.description }}</p>
+        {% if node.value %}
+            {{ renderNode(node.value) }}
+        {% endif %}
+    </div>
 </section>

@@ -1,37 +1,27 @@
 <section data-search-title="{{ node.plainContent }}"
          data-search-id="{{ node.anchor }}"
          data-search-facet="Console Command"
-         class="confval-section"
+         class="reference-card"
+         {%- if not node.noindex %} id="{{ node.anchor }}"{% endif %}
 >
-    <dl class="option">
-        <dt{% if not node.noindex %} id="{{ node.anchor }}"{% endif -%}>
-            {% include "body/directive/console/parts/optionHeader.html.twig" %}
-        </dt>
-        <dd>
-            <div class="argument-description">
-                {{ node.description }}
-            </div>
-            <dl class="field-list simple">
-                <dt class="field-even">Value</dt>
-                <dd class="field-even">
-                    {%- if node.isValueRequired %}Required
-                    {%- elseif node.acceptValue %}Optional
-                    {%- else %}None allowed{% endif %}
-                    {%- if node.isMultipe %} (multiple){% endif %}
-                </dd>
-                {% if node.default != null %}
-                    <dt class="field-even">Default value</dt>
-                    <dd class="field-even">
-                        {{ node.default }}
-                    </dd>
-                {% endif -%}
-            </dl>
-            {% if node.value %}
-                <div class="command-description-extended">
-                    {{ renderNode(node.value) }}
-                </div>
-            {% endif %}
-        </dd>
-    </dl>
-
+    <div class="reference-card-head">
+        <code class="reference-card-name">{{ node.plainContent }}{% if node.shortcut %} / {{ node.shortcut }}{% endif %}</code>
+    </div>
+    <div class="reference-card-body">
+        <p>{{ node.description }}</p>
+        <dl class="fact-list is-aligned">
+            <div><dt>Value</dt><dd>
+                {%- if node.isValueRequired %}Required
+                {%- elseif node.acceptValue %}Optional
+                {%- else %}None allowed{% endif %}
+                {%- if node.isMultipe %} (multiple){% endif -%}
+            </dd></div>
+            {% if node.default != null %}
+                <div><dt>Default value</dt><dd>{{ node.default }}</dd></div>
+            {% endif -%}
+        </dl>
+        {% if node.value %}
+            {{ renderNode(node.value) }}
+        {% endif %}
+    </div>
 </section>

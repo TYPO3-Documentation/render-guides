@@ -1,48 +1,41 @@
-<section data-search-title="{{ node.plainContent }}" data-search-id="{{ node.anchor }}" data-search-facet="Console Command">
-    <h3 class="sr-only">{{ node.plainContent }}</h3>
-<dl class="command">
-    <dt{% if not node.noindex %} id="{{ node.anchor }}"{% endif -%}>
-        {% include "body/directive/console/parts/commandHeader.html.twig" %}
-    </dt>
-    <dd>
-        <div class="command-description">
-            {{ node.description }}
+<section data-search-title="{{ node.plainContent }}" data-search-id="{{ node.anchor }}" data-search-facet="Console Command" class="reference-card"
+         {%- if not node.noindex %} id="{{ node.anchor }}"{% endif %}>
+    <h3 class="visually-hidden">{{ node.plainContent }}</h3>
+    <div class="reference-card-head">
+        <code class="reference-card-name">{{ node.plainContent }}</code>
+        {% include "body/directive/partials/anchor-link.html.twig" with {anchor: node.anchor, noindex: node.noindex, rstCode: getRstCodeForLink(node), title: 'Reference this configuration value'} only %}
+        {% if backAnchor|default %}
+        <div class="reference-card-actions">
+            {% include "body/directive/partials/back-link.html.twig" with {backAnchor: backAnchor} only %}
         </div>
+        {% endif %}
+    </div>
+    <div class="reference-card-body">
+        <p>{{ node.description }}</p>
         {% if node.usage %}
-            <div class="command-usage">
-                <div class="h4">Usage</div>
-                {% for item in node.usage %}
-                    {{ renderNode(item) }}
-                {% endfor %}
-            </div>
+            <p class="h4">Usage</p>
+            {% for item in node.usage %}
+                {{ renderNode(item) }}
+            {% endfor %}
         {% endif %}
         {% if node.argumentList %}
-            <div class="command-arguments">
-                <div class="h4">Arguments</div>
-                {% for item in node.argumentList %}
-                    {{ renderNode(item) }}
-                {% endfor %}
-            </div>
+            <p class="h4">Arguments</p>
+            {% for item in node.argumentList %}
+                {{ renderNode(item) }}
+            {% endfor %}
         {% endif %}
         {% if node.optionList %}
-            <div class="command-options">
-                <div class="h4">Options</div>
-                {% for item in node.optionList %}
-                    {{ renderNode(item) }}
-                {% endfor %}
-            </div>
+            <p class="h4">Options</p>
+            {% for item in node.optionList %}
+                {{ renderNode(item) }}
+            {% endfor %}
         {% endif %}
         {% if node.help %}
-            <div class="command-description-help">
-                <div class="h4">Help</div>
-                {{ renderNode(node.help) }}
-            </div>
+            <p class="h4">Help</p>
+            {{ renderNode(node.help) }}
         {% endif %}
         {% if node.value %}
-        <div class="command-description-extended">
             {{ renderNode(node.value) }}
-        </div>
         {% endif %}
-    </dd>
-</dl>
+    </div>
 </section>

@@ -1,18 +1,15 @@
-<div class="versionchange {{ node.type }}">
-    <p class="versionmodified">
-        <span class="versionicon">
-        {%- if node.type=="deprecated" -%}
-            <i class="fa-solid fa-ban"></i>
-        {%- elseif node.type=="versionadded" -%}
-            <i class="fa-solid fa-rocket"></i>
-        {%- elseif node.type=="versionchanged" -%}
-            <i class="fa-solid fa-arrows-rotate"></i>
-        {%- endif -%}
-        </span>
-        {{ node.versionLabel }}
-        {%- if node.changelogReference %} <span class="versionchange-changelog-line">{{ renderNode(node.changelogReference) }}</span>{% endif -%}
+{%- set kinds = {
+    versionadded: ['success', 'fa-rocket'],
+    versionchanged: ['info', 'fa-arrows-rotate'],
+    deprecated: ['danger', 'fa-ban'],
+} -%}
+{%- set kind = kinds[node.type] ?? ['neutral', 'fa-circle-info'] -%}
+<div class="notice notice-{{ kind[0] }}" role="note">
+    <span class="notice-icon" aria-hidden="true"><i class="fa-solid {{ kind[1] }}"></i></span>
+    <div class="notice-body">
+        <p class="notice-title">{{ node.versionLabel }}
+            {%- if node.changelogReference %} <span class="text-muted">{{ renderNode(node.changelogReference) }}</span>{% endif -%}
         </p>
-    <article>
         {{ renderNode(node.value) }}
-    </article>
+    </div>
 </div>

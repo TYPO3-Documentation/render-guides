@@ -1,5 +1,5 @@
 
-let menuRequest; // shared by the header and sidebar menus
+let menuRequest; // shared by every copy of the menu
 
 export class AllDocumentationsMenuBase extends HTMLElement {
   MAINMENU_JSON_URL = 'https://docs.typo3.org/h/typo3/docs-homepage/main/en-us/mainmenu.json';

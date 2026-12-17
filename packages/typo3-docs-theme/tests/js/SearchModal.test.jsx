@@ -17,7 +17,7 @@
  */
 import React from 'react';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { render, screen, fireEvent, act } from '@testing-library/react';
+import { render, screen, fireEvent, act, within } from '@testing-library/react';
 import SearchModal from '../../resources/js/components/SearchModal';
 
 beforeEach(() => {
@@ -128,5 +128,32 @@ describe('SearchModal keyboard navigation — issue #120', () => {
         } finally {
             document.removeEventListener('click', captureClick, { capture: true });
         }
+    });
+});
+
+describe('SearchModal for screen readers', () => {
+    it('announces the number of suggestions and the one the arrow keys reach', async () => {
+        render(<SearchModal isOpen={true} onClose={() => {}} />, {
+            container: document.getElementById('modal-root'),
+        });
+        const input = screen.getByRole('combobox', { name: 'Search documentation' });
+        expect(input.getAttribute('aria-expanded')).toBe('false');
+
+        await act(async () => {
+            fireEvent.change(input, { target: { value: 'xmlns' } });
+        });
+        expect(input.getAttribute('aria-expanded')).toBe('true');
+        expect(screen.getByRole('status').textContent).toBe('2 suggestions');
+
+        await act(async () => {
+            fireEvent.keyDown(input, { key: 'ArrowDown' });
+        });
+        const selected = within(document.getElementById('search-modal')).getByRole('option', { selected: true });
+        expect(input.getAttribute('aria-activedescendant')).toBe(selected.id);
+
+        await act(async () => {
+            fireEvent.change(input, { target: { value: 'xmlns:f' } });
+        });
+        expect(input.hasAttribute('aria-activedescendant')).toBe(false);
     });
 });

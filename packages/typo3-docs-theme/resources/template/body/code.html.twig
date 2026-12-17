@@ -1,35 +1,16 @@
-{% if node.caption %}
-    <div class="code-block-caption">
-        <span class="caption-text">{{ renderNode(node.caption) }}</span>
-    </div>
-{%- endif -%}
 {%- set foldedLines = foldedLines(node) -%}
-<div class="code-block-wrapper{% if foldedLines %} code-block-foldable{% endif %}" translate="no">
-    {% set showLineNumbers = false %}
-    {% set startWithLineNumber = 1 %}
-    {% if node.startingLineNumber %}
-        {% set showLineNumbers = true %}
-        {% set startWithLineNumber = node.startingLineNumber %}
-    {% endif %}
-
-    {{ node.value | codehighlight(language=node.language ?? '', showLineNumbers=showLineNumbers, startWithLineNumber=startWithLineNumber, emphasizeLines=node.emphasizeLines, classes=node.classesString) | fold_lines(foldedLines) }}
-    <div class="code-block-actions">
+{%- set gitHubLink = getEditOnGitHubLinkFromPath(node.options.path) -%}
+<figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">{% if node.caption %}{{ renderNode(node.caption) }}{% else %}{{ node.language in [null, '', 'none', 'text', 'plaintext'] ? 'Code' : node.language }}{% endif %}</span>
         {%- if foldedLines %}
-            <button type="button" class="code-block-unfold" title="Show all lines" aria-pressed="false" hidden>
-                <i class="icon fa-solid fa-up-right-and-down-left-from-center"></i>
-            </button>
+            <button type="button" class="code-block-action" data-code-unfold hidden><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></button>
         {%- endif %}
-
-        {%- set gitHubLink = getEditOnGitHubLinkFromPath(node.options.path) -%}
         {%- if (gitHubLink)  %}
-            <a href="{{ gitHubLink }}" class="code-block-edit" title="Edit on GitHub">
-                <i class="icon fa-brands fa-github"></i>
-            </a>
+            <a href="{{ gitHubLink }}" class="code-block-action" title="Edit on GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
         {%- endif %}
-        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+    {% set showLineNumbers = node.startingLineNumber ? true : false %}
+    {{ node.value | codehighlight(language=node.language ?? '', showLineNumbers=showLineNumbers, startWithLineNumber=node.startingLineNumber ?: 1, emphasizeLines=node.emphasizeLines, classes=node.classesString) | fold_lines(foldedLines) | replace({'<pre': '<pre tabindex="0"'}) | raw }}
+</figure>

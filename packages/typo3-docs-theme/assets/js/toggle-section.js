@@ -11,7 +11,7 @@ class ToggleSection {
 
 
   constructor() {
-    this.sectionHeadings = document.querySelectorAll('section > :is(h2,h3,h4,h5,h6)');
+    this.sectionHeadings = document.querySelectorAll('section > :is(h2,h3,h4,h5,h6):not(.visually-hidden)');
     this.sectionHeadings.forEach(heading => {
       const toggleSectionButton = this.createToggleSectionButton()
       const headerLink = heading.querySelector('a.headerlink');
@@ -52,7 +52,7 @@ class ToggleSection {
 
   createToggleSectionButton() {
     const toggleButton = document.createElement('a')
-    toggleButton.classList.add(this.TOGGLE_CLASS);
+    toggleButton.classList.add(this.TOGGLE_CLASS, 'heading-anchor');
     toggleButton.setAttribute('href', '#');
     toggleButton.setAttribute('title', this.TOGGLE_TITLE_HIDE);
     const icon = document.createElement('i');
@@ -76,6 +76,9 @@ class ToggleSection {
     section.querySelectorAll(':scope > *').forEach(sectionEl => {
       if (headings.includes(sectionEl.nodeName)) {
         const toggle = sectionEl.querySelector('.' + this.TOGGLE_CLASS);
+        if (!toggle) {
+          return;
+        }
         const icon = toggle.querySelector(':scope > i');
         toggle.setAttribute('title', hide ? this.TOGGLE_TITLE_SHOW : this.TOGGLE_TITLE_HIDE);
         icon.classList.remove(...icon.classList);

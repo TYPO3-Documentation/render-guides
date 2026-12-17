@@ -1,6 +1,6 @@
 <!-- content start -->
-                <section class="section" id="document-title">
-            <h1>Document Title<a class="headerlink" href="#document-title" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h1>
+                <section id="document-title">
+            <h1>Document Title<a class="headerlink heading-anchor" href="#document-title" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h1>
 
     <p>Learn more about how to <a href="https://docs.typo3.org/m/typo3/docs-how-to-document/main/en-us/Index.html#start">write documentation</a> or have
 a look at <a href="https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/Index.html#start">TYPO3 Explained</a>.</p>
@@ -8,15 +8,11 @@ a look at <a href="https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/I
 
     <p>Here is some PHP code:</p>
 
-            <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code class="hljs php">$lorem = <span class="hljs-string">"ipsum dolor\n"</span>;</code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">php</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs php">$lorem = <span class="hljs-string">"ipsum dolor\n"</span>;</code></pre>
+</figure>
     </section>
         <!-- content end -->

@@ -2,18 +2,21 @@
     {% if display=='tags' and node.docTags %}
         {% for key, docTag in node.docTags  %}
             {% if key == '@deprecated' %}
-                <div class="versionchange deprecated">
-                    <p class="versionmodified">
-                        <span class="versionicon"><i class="fa-solid fa-ban"></i></span> Deprecated </p>
-                    <article>
-                        {{ docTag }}
-                    </article>
+                <div class="notice notice-danger" role="note">
+                    <span class="notice-icon" aria-hidden="true"><i class="fa-solid fa-ban"></i></span>
+                    <div class="notice-body">
+                        <p class="notice-title">Deprecated</p>
+                        <p>{{ docTag }}</p>
+                    </div>
                 </div>
             {% elseif key == '@internal' %}
-                <div class="admonition warning" role="alert">
-                    <p class="admonition-title">Internal</p>
-                    <p>This ViewHelper is marked as internal. It is subject to be
-                        changed without notice. Use at your own risk.</p>
+                <div class="notice notice-warning" role="note">
+                    <span class="notice-icon" aria-hidden="true"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                    <div class="notice-body">
+                        <p class="notice-title">Internal</p>
+                        <p>This ViewHelper is marked as internal. It is subject to be
+                            changed without notice. Use at your own risk.</p>
+                    </div>
                 </div>
             {% elseif key == '@see' or key == '@api' or key == '@todo' %}
             {% else %}
@@ -45,11 +48,14 @@
             <h2>Arguments</h2>
 
             {% if node.allowsArbitraryArguments %}
-                <div class="admonition info" role="alert">
-                    <p class="admonition-title">Allows arbitrary arguments</p>
-                    <p>This ViewHelper allows you to pass arbitrary arguments not defined below directly
-                        to the HTML tag created. This includes custom
-                        <code class="code-inline" translate="no">data-</code> arguments.</p>
+                <div class="notice notice-info" role="note">
+                    <span class="notice-icon" aria-hidden="true"><i class="fa-solid fa-circle-info"></i></span>
+                    <div class="notice-body">
+                        <p class="notice-title">Allows arbitrary arguments</p>
+                        <p>This ViewHelper allows you to pass arbitrary arguments not defined below directly
+                            to the HTML tag created. This includes custom
+                            <code class="code-inline" translate="no">data-</code> arguments.</p>
+                    </div>
                 </div>
             {% endif %}
             <p>The following arguments are available for the {{ node.tagName }} ViewHelper: </p>

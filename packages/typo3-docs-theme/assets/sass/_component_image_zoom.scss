@@ -122,7 +122,7 @@
     }
 
     &:focus-visible {
-        outline: 3px solid var(--color-primary, #ff8700);
+        outline: 3px solid var(--bs-primary);
         outline-offset: 2px;
     }
 }
@@ -309,7 +309,7 @@
 
 .zoom-lens {
     position: absolute;
-    border: 2px solid var(--color-primary, #ff8700);
+    border: 2px solid var(--bs-primary);
     width: 100px;
     height: 100px;
     pointer-events: none;
@@ -327,8 +327,8 @@
     position: fixed;  // Use fixed positioning for viewport-aware placement
     width: 300px;
     height: 300px;
-    border: 1px solid #dddddd;
-    background-color: #ffffff;  // Add white background
+    border: 1px solid var(--line);
+    background-color: var(--surface);  // Add white background
     background-repeat: no-repeat;
     display: none;
     border-radius: 4px;

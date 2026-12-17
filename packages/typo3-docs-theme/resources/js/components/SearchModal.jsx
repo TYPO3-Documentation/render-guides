@@ -136,14 +136,16 @@ const SearchModal = ({ isOpen, onClose }) => {
     const handleSearchChange = useCallback((e) => {
         const newQuery = e.target.value;
         setSearchQuery(newQuery);
+        setActiveIndex(-1);
         if (newQuery !== '') {
             fetchSuggestions(scopes, newQuery);
         }
     }, [scopes, fetchSuggestions]);
 
-    const handleKeyDown = useCallback((e) => {
-        const totalItems = [...decomposedScopes, ...scopeSuggestions, ...fileSuggestions].length;
+    const totalItems = decomposedScopes.length + (isLoading ? 0 : scopeSuggestions.length + fileSuggestions.length);
+    const optionId = index => `search-modal-option-${index}`;
 
+    const handleKeyDown = useCallback((e) => {
         switch (e.key) {
             case 'Backspace':
                 if (inputRef.current?.selectionEnd === 0) {
@@ -167,7 +169,7 @@ const SearchModal = ({ isOpen, onClose }) => {
                 }
                 break;
         }
-    }, [activeIndex, decomposedScopes, scopeSuggestions, fileSuggestions, scopes, searchQuery, buildHref]);
+    }, [activeIndex, totalItems, scopes, searchQuery, buildHref]);
 
     useEffect(() => {
         if (activeIndex >= 0) {
@@ -213,125 +215,109 @@ const SearchModal = ({ isOpen, onClose }) => {
     }, [onClose]);
 
     return (
-        <dialog ref={dialogRef} id="search-modal" className="search-modal" closedby="any">
-            <div className="search-modal__content">
-                <div className="search-modal__header">
-                    <div className="search-modal__input-wrapper"
-                        onClick={() => setActiveIndex(-1)}>
-                        <i className="fa-solid fa-magnifying-glass search-modal__icon"></i>
-                        {scopes.map((scope, index) => (
-                            <div key={`scope-${index}`} className="search-modal__scope">
-                                <p className="suggest-row__scope-type">{scope.type && `${scope.type}:`}</p>
-                                <p className="search-modal__scope-title">{scope.title}</p>
-                            </div>
+        <dialog ref={dialogRef} id="search-modal" className="search-dialog" closedby="any" aria-label="Search documentation">
+            <div className="search-dialog-form" onClick={() => setActiveIndex(-1)}>
+                <span className="search-dialog-icon" aria-hidden="true"><i className="fa-solid fa-magnifying-glass"></i></span>
+                {scopes.map((scope, index) => (
+                    <span key={`scope-${index}`} className="tag-label">
+                        {scope.type && `${scope.type}: `}{scope.title}
+                    </span>
+                ))}
+                <input
+                    ref={inputRef}
+                    autoComplete='off'
+                    name='q'
+                    autoFocus
+                    type="text"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded={totalItems > 0}
+                    aria-controls="search-modal-options"
+                    aria-activedescendant={activeIndex >= 0 && activeIndex < totalItems ? optionId(activeIndex) : undefined}
+                    className="search-dialog-input"
+                    aria-label="Search documentation"
+                    placeholder={scopes?.length > 0 ? 'search in this scope...' : 'Search documentation...'}
+                    value={searchQuery}
+                    onChange={handleSearchChange}
+                    onKeyDown={handleKeyDown}
+                />
+                {!searchQuery && scopes.length === 0 && (
+                    <kbd className="search-dialog-hint d-none d-md-block" aria-hidden="true">
+                        {/mac/i.test(navigator.platform) ? '⌘' : 'Ctrl'} K
+                    </kbd>
+                )}
+                {(searchQuery || scopes.length > 0) && (
+                    <button
+                        type="button"
+                        className="code-block-action"
+                        aria-label="Clear search"
+                        onClick={() => {
+                            setSearchQuery('');
+                            setScopes([]);
+                            setActiveIndex(-1);
+                            inputRef.current?.focus();
+                        }}
+                    >
+                        <i className="fa-solid fa-circle-xmark"></i>
+                    </button>
+                )}
+            </div>
+            <p className="visually-hidden" role="status">
+                {searchQuery && (isLoading ? 'Searching...' : `${totalItems} ${totalItems === 1 ? 'suggestion' : 'suggestions'}`)}
+            </p>
+            {isLoading && <p className="search-dialog-message" aria-hidden="true">Searching...</p>}
+            {totalItems > 0 && (
+                <div className="search-dialog-results" id="search-modal-options" role="listbox" aria-label="Suggestions">
+                    {decomposedScopes.length > 0 && <div role="group" aria-label="Search in">
+                        {decomposedScopes.map((item, index) => (
+                            <SuggestRow
+                                key={`decomposed-${index}`}
+                                id={optionId(index)}
+                                scopes={item.scopes}
+                                title={item.title}
+                                tooltip={item.tooltip}
+                                isActive={activeIndex === index}
+                                ref={el => suggestionsRef.current[index] = el}
+                                href={item.href}
+                            />
                         ))}
-                        <input
-                            ref={inputRef}
-                            autoComplete='off'
-                            name='q'
-                            autoFocus
-                            type="text"
-                            className="search-modal__input"
-                            placeholder={scopes?.length > 0 ? 'search in this scope...' : 'Search documentation...'}
-                            value={searchQuery}
-                            onChange={handleSearchChange}
-                            onKeyDown={handleKeyDown}
-                        />
-                        {!searchQuery && scopes.length === 0 && (
-                            <kbd className="search-modal__shortcut d-none d-md-block" aria-hidden="true">
-                                {/mac/i.test(navigator.platform) ? '⌘' : 'Ctrl'} K
-                            </kbd>
-                        )}
-                        {(searchQuery || scopes.length > 0) && (
-                            <button
-                                className="search-modal__clear"
-                                aria-label="Clear search"
-                                onClick={() => {
-                                    setSearchQuery('');
-                                    setScopes([]);
-                                    setActiveIndex(-1);
-                                    inputRef.current?.focus();
-                                }}
-                            >
-                                <i className="fa-solid fa-circle-xmark"></i>
-                            </button>
-                        )}
-                    </div>
-                </div>
-
-                <ul className="search-modal__body">
-                    {decomposedScopes?.length > 0 && (
-                        <li className="search-modal__section">
-                            <div className="search-modal__items" role="group" aria-label="Decomposed scopes">
-                                {decomposedScopes.map((item, index) => (
+                    </div>}
+                    {!isLoading && (
+                        <>
+                            {scopeSuggestions.length > 0 && <div role="group" aria-label="Filters">
+                                {scopeSuggestions.map(({ title, type, slug }, index) => (
                                     <SuggestRow
-                                        key={`decomposed-${index}`}
-                                        scopes={item.scopes}
-                                        title={item.title}
-                                        tooltip={item.tooltip}
-                                        isActive={activeIndex === index}
-                                        ref={el => suggestionsRef.current[index] = el}
-                                        href={item.href}
+                                        key={`scope-${index}`}
+                                        id={optionId(index + decomposedScopes.length)}
+                                        title={title}
+                                        type={type}
+                                        isActive={activeIndex === (index + decomposedScopes.length)}
+                                        ref={el => suggestionsRef.current[index + decomposedScopes.length] = el}
+                                        tooltip="Filter for this"
+                                        onClick={() => handleScopeSelect(title, type, slug)}
                                     />
                                 ))}
-                            </div>
-                        </li>
-                    )}
-                    {isLoading ? (
-                        <div className="search-modal__loading">
-                            <div className="search-modal__spinner">
-                                <i className="fa-solid fa-spinner fa-spin"></i>
-                            </div>
-                            <p>Searching...</p>
-                        </div>
-                    ) : (
-                        <>
-                            {decomposedScopes?.length > 0 && scopeSuggestions?.length > 0 && (
-                                <li className="search-modal__divider"></li>
-                            )}
-                            {scopeSuggestions?.length > 0 && (
-                                <li className="search-modal__section">
-                                    <div className="search-modal__items" role="group" aria-label="Scope suggestions">
-                                        {scopeSuggestions.map(({ title, type, slug }, index) => (
-                                            <SuggestRow
-                                                key={`scope-${index}`}
-                                                title={title}
-                                                type={type}
-                                                isActive={activeIndex === (index + decomposedScopes.length)}
-                                                ref={el => suggestionsRef.current[index + decomposedScopes.length] = el}
-                                                tooltip="Filter for this"
-                                                onClick={() => handleScopeSelect(title, type, slug)}
-                                            />
-                                        ))}
-                                    </div>
-                                </li>
-                            )}
-                            {decomposedScopes?.length > 0 && fileSuggestions?.length > 0 && (
-                                <li className="search-modal__divider"></li>
-                            )}
-                            {fileSuggestions?.length > 0 && (
-                                <li className="search-modal__section">
-                                    <div className="search-modal__items" role="group" aria-label="File suggestions">
-                                        {fileSuggestions.map(({ title, packageName, href }, index) => (
-                                            <SuggestRow
-                                                key={`file-${index}`}
-                                                title={title}
-                                                packageName={packageName}
-                                                titleIsHtml
-                                                isActive={activeIndex === (index + decomposedScopes.length + scopeSuggestions.length)}
-                                                href={href}
-                                                ref={el => suggestionsRef.current[index + decomposedScopes.length + scopeSuggestions.length] = el}
-                                                tooltip="Open this page"
-                                                icon="file"
-                                            />
-                                        ))}
-                                    </div>
-                                </li>
-                            )}
+                            </div>}
+                            {fileSuggestions.length > 0 && <div role="group" aria-label="Pages">
+                                {fileSuggestions.map(({ title, packageName, href }, index) => (
+                                    <SuggestRow
+                                        key={`file-${index}`}
+                                        id={optionId(index + decomposedScopes.length + scopeSuggestions.length)}
+                                        title={title}
+                                        packageName={packageName}
+                                        titleIsHtml
+                                        isActive={activeIndex === (index + decomposedScopes.length + scopeSuggestions.length)}
+                                        href={href}
+                                        ref={el => suggestionsRef.current[index + decomposedScopes.length + scopeSuggestions.length] = el}
+                                        tooltip="Open this page"
+                                        icon="file"
+                                    />
+                                ))}
+                            </div>}
                         </>
                     )}
-                </ul>
-            </div>
+                </div>
+            )}
         </dialog>
     );
 };

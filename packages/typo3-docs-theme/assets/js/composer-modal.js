@@ -69,8 +69,8 @@
         <p>${htmlEscape(item.dataset.description)}</p>
         <p>Install the package using Composer: </p>
         <div class="input-group">
-            <textarea class="form-control code" id="composer-command" readonly>${htmlEscape(item.dataset.composercommand)}</textarea>
-            <button type="button" class="btn btn-outline-secondary copy-button" data-target="composer-command" aria-label="Copy Composer command"><i class="fa-regular fa-clone"></i></button>
+            <textarea class="form-control font-monospace" id="composer-command" readonly>${htmlEscape(item.dataset.composercommand)}</textarea>
+            <button type="button" class="btn btn-default copy-button" data-target="composer-command" aria-label="Copy Composer command"><i class="fa-regular fa-clone"></i></button>
         </div>
   `;
       var links = '';
@@ -84,13 +84,13 @@
           if (url.hostname === 'gitlab.com') {
             srcString = 'GitLab';
           }
-          links += `<a class="btn btn-light" href="${attrEscape(url.href)}">${srcString}</a>`;
+          links += `<a class="btn btn-default" href="${attrEscape(url.href)}">${srcString}</a>`;
         }
       }
       if (item.dataset.issues) {
         const url = safeUrl(item.dataset.issues);
         if (url) {
-          links += `<a class="btn btn-light" href="${attrEscape(url.href)}">Report issue</a>`;
+          links += `<a class="btn btn-default" href="${attrEscape(url.href)}">Report issue</a>`;
         }
       }
       if (links) {

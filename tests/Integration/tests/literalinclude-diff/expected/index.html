@@ -1,14 +1,14 @@
 <!-- content start -->
-                <section class="section" id="literal-include-with-a-diff">
-            <h1>Literal include with a diff<a class="headerlink" href="#literal-include-with-a-diff" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h1>
+                <section id="literal-include-with-a-diff">
+            <h1>Literal include with a diff<a class="headerlink heading-anchor" href="#literal-include-with-a-diff" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h1>
 
     <p>The changes from one file to the other:</p>
 
-                <div class="code-block-caption">
-        <span class="caption-text">config/sites/my-site/config.yaml</span>
-    </div><div class="code-block-wrapper code-block-foldable" translate="no">
-
-    <pre class="code-block"><code class="hljs diff"><button type="button" class="code-fold-toggle" data-fold-label="5 lines" aria-label="Show 5 lines"></button><span class="code-fold"><span class="hljs-comment">--- _Snippets/Before.yaml</span>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">config/sites/my-site/config.yaml</span>            <button type="button" class="code-block-action" data-code-unfold hidden><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></button>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs diff"><button type="button" class="code-fold-toggle" data-fold-label="5 lines" aria-label="Show 5 lines"></button><span class="code-fold"><span class="hljs-comment">--- _Snippets/Before.yaml</span>
 <span class="hljs-comment">+++ _Snippets/After.yaml</span>
 <span class="hljs-meta">@@ -5,3 +5,8 @@</span>
      languageId: 0
@@ -19,21 +19,15 @@
 <span class="hljs-addition">+    languageId: 1</span>
 <span class="hljs-addition">+    base: /de/</span>
 <span class="hljs-addition">+    locale: de_DE.UTF-8</span></code></pre>
-    <div class="code-block-actions">            <button type="button" class="code-block-unfold" title="Show all lines" aria-pressed="false" hidden>
-                <i class="icon fa-solid fa-up-right-and-down-left-from-center"></i>
-            </button>        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+</figure>
 
     <p>With <code class="code-inline" translate="no">:visible-<wbr>lines: all</code> the whole diff is shown, nothing folded:</p>
 
-            <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code class="hljs diff"><span class="hljs-comment">--- _Snippets/Before.yaml</span>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">diff</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs diff"><span class="hljs-comment">--- _Snippets/Before.yaml</span>
 <span class="hljs-comment">+++ _Snippets/After.yaml</span>
 <span class="hljs-meta">@@ -5,3 +5,8 @@</span>
      languageId: 0
@@ -44,19 +38,15 @@
 <span class="hljs-addition">+    languageId: 1</span>
 <span class="hljs-addition">+    base: /de/</span>
 <span class="hljs-addition">+    locale: de_DE.UTF-8</span></code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+</figure>
 
     <p>Two files that are the same show the file itself:</p>
 
-            <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code class="hljs yaml"><span class="hljs-attr">base:</span> <span class="hljs-string">'https://example.org/'</span>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">yaml</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs yaml"><span class="hljs-attr">base:</span> <span class="hljs-string">'https://example.org/'</span>
 <span class="hljs-attr">languages:</span>
   <span class="hljs-bullet">-</span>
     <span class="hljs-attr">title:</span> <span class="hljs-string">English</span>
@@ -69,13 +59,7 @@
     <span class="hljs-attr">base:</span> <span class="hljs-string">/de/</span>
     <span class="hljs-attr">locale:</span> <span class="hljs-string">de_DE.UTF-8</span>
 </code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+</figure>
 
     <p>A file to compare with that does not exist is an error:</p>
 

@@ -1,8 +1,8 @@
 {%- set reportIssueLink = getReportIssueLink() -%}
 {%- if (reportIssueLink) %}
-    <a class="dropdown-item d-flex align-items-center gap-2" href="{{ reportIssueLink }}" id="btnReportIssue" rel="nofollow noopener" target="_blank">
-        <i class="fa-solid fa-comment-dots"></i>
-        Give feedback
+    <a class="dropdown-item" href="{{ reportIssueLink }}" id="btnReportIssue" rel="nofollow noopener" target="_blank">
+        <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
+        <span class="nav-item-label">Give feedback</span>
     </a>
 {% endif -%}
 
@@ -13,16 +13,16 @@
     configured. -#}
 {%- set copySources = getSettings('copy_sources') -%}
 {%- if (copySources) %}
-    <a class="dropdown-item d-flex align-items-center gap-2" href="{{ copyDownload(sourceFilename(), '_sources/' ~ sourceFilename() ~ '.txt') }}" id="btnViewSource" rel="nofollow noopener" target="_blank">
-        <i class="fa-solid fa-code"></i>
-        View source
+    <a class="dropdown-item" href="{{ copyDownload(sourceFilename(), '_sources/' ~ sourceFilename() ~ '.txt') }}" id="btnViewSource" rel="nofollow noopener" target="_blank">
+        <i class="fa-solid fa-code" aria-hidden="true"></i>
+        <span class="nav-item-label">View source</span>
     </a>
 {% else -%}
 {%- set viewSourceLink = getViewSourceLink() -%}
 {%- if (viewSourceLink) %}
-    <a class="dropdown-item d-flex align-items-center gap-2" href="{{ viewSourceLink }}" id="btnViewSource" rel="nofollow noopener" target="_blank">
-        <i class="fa-solid fa-code"></i>
-        View source
+    <a class="dropdown-item" href="{{ viewSourceLink }}" id="btnViewSource" rel="nofollow noopener" target="_blank">
+        <i class="fa-solid fa-code" aria-hidden="true"></i>
+        <span class="nav-item-label">View source</span>
     </a>
 {% endif -%}
 {% endif -%}
@@ -31,24 +31,24 @@
     a button of its own next to the breadcrumb. -#}
 {%- set markdownLink = markdownAlternate() -%}
 {%- if (markdownLink) %}
-    <a class="dropdown-item d-flex align-items-center gap-2" href="{{ markdownLink }}" id="btnViewMarkdown" rel="nofollow noopener" target="_blank">
-        <i class="fa-solid fa-file-lines"></i>
-        View as Markdown
+    <a class="dropdown-item" href="{{ markdownLink }}" id="btnViewMarkdown" rel="nofollow noopener" target="_blank">
+        <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+        <span class="nav-item-label">View as Markdown</span>
     </a>
 {% endif -%}
 
 {%- set howtoEditButton = getSettings('how_to_edit') -%}
 {%- if (howtoEditButton) %}
-    <a class="dropdown-item d-flex align-items-center gap-2" href="{{ howtoEditButton }}" id="btnHowToEdit" rel="nofollow noopener" target="_blank">
-        <i class="fa-solid fa-circle-info"></i>
-        How to edit
+    <a class="dropdown-item" href="{{ howtoEditButton }}" id="btnHowToEdit" rel="nofollow noopener" target="_blank">
+        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        <span class="nav-item-label">How to edit</span>
     </a>
 {% endif -%}
 
 {%- set gitHubLink = getEditOnGitHubLink() -%}
 {%- if (gitHubLink) %}
-    <a class="dropdown-item d-flex align-items-center gap-2" href="{{ gitHubLink }}" id="btnEditOnGitHub" rel="nofollow noopener" target="_blank">
-        <i class="fa-brands fa-github"></i>
-        Edit on GitHub
+    <a class="dropdown-item" href="{{ gitHubLink }}" id="btnEditOnGitHub" rel="nofollow noopener" target="_blank">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+        <span class="nav-item-label">Edit on GitHub</span>
     </a>
 {% endif -%}

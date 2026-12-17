@@ -9,8 +9,7 @@ export default defineConfig({
         // classic script, so the bundle has to be an IIFE (Immediately Invoked
         // Function Expression) rather than a module.
         outDir: 'resources/public/js',
-        // `npm run clean` empties this directory, and `npm run copy` puts
-        // bootstrap.min.js in it, so vite must leave what it finds alone.
+        // `npm run clean` empties this directory.
         emptyOutDir: false,
         rolldownOptions: {
             input: 'assets/js/theme.js',

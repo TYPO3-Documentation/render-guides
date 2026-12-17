@@ -17,7 +17,9 @@
 <meta content="2023-01-01T12:00:00+00:00" property="article:modified_time">
 <meta name="x-typo3-indexer" content="noindex">
     <meta name="robots" content="noindex">    <link href="http://purl.org/dc/elements/1.1/" rel="schema.dc">
+<link href="_resources/hottie-ui/app.css" rel="stylesheet">
 <link href="_resources/css/theme.css" rel="stylesheet">
+<script defer src="_resources/hottie-ui/app.js"></script>
 <link href="https://docs.typo3.org/search/" rel="search" title="Search">
 <link href="https://docs.typo3.org/permalink/changelog:sitemap" rel="canonical">
 <link href="Sitemap.md" rel="alternate" title="Markdown" type="text/markdown">
@@ -27,173 +29,166 @@
             <link href="Index.html" rel="top" title="TYPO3 Core"/>
     </head>
 <body>
-<div class="page">
-    <header>
-    <div class="page-topbar">
-        <div class="page-topbar-inner">
-            <typo3-universe active="documentation">
-                <div style="display: block; height: 44px; background-color: #313131;"></div>
-            </typo3-universe>
-        </div>
-    </div>
-    <div class="page-header">
-        <div class="page-header-inner">
-            <a class="navbar-brand" href="https://docs.typo3.org/" title="TYPO3 Documentation">
+<nav class="skip-links" aria-label="Skip links">
+    <p class="skip-links-label">Skip to</p>
+    <ul class="skip-links-list">
+        <li><a class="skip-links-link" href="#docs-content">Content</a></li>
+        <li class="d-none d-lg-block"><a class="skip-links-link" href="#docs-navigation">Navigation</a></li>
+        <li><a class="skip-links-link" href="https://docs.typo3.org/search/" data-open-search>Search</a></li>
+        <li><a class="skip-links-link" href="#docs-footer">Footer</a></li>
+    </ul>
+</nav>
+<div class="page-wrapper">
+    <header class="page-header">
+    <typo3-universe active="documentation">
+        <div style="display: block; height: 44px; background-color: #313131;"></div>
+    </typo3-universe>
+    <nav class="navbar navbar-mainnavigation navbar-flyout navbar-light bg-white navbar-breakpoint-lg" aria-label="Main navigation">
+        <div class="container">
+            <a class="navbar-brand" href="https://docs.typo3.org/">
                 <span class="navbar-brand-text">
-                    <img src="_resources/img/typo3-soul.svg" alt="TYPO3" class="navbar-brand-logo" width="29" height="29">
-                    <span class="navbar-brand-name">Documentation</span>
+                    <img src="_resources/img/typo3-soul.svg" alt="TYPO3" class="navbar-brand-logo"> <span class="navbar-brand-name">Documentation</span>
                 </span>
             </a>
-            <div class="header-nav">
-                
-<div class="toc-header">
-    <div class="toc-title">
-                            <a class="toc-title-project" href="Index.html">TYPO3 Core</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainnavigation" aria-controls="mainnavigation" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainnavigation">
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown nav-flyout">
+                        <a class="nav-link dropdown-toggle" href="https://docs.typo3.org/Home/Overview.html">
+                            <span class="nav-item-label">All documentation</span>
+                        </a>
+                        <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-label="Show all documentation">
+                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m4 6 4 4 4-4"></path></svg>
+                        </button>
+                        <div class="dropdown-menu flyout-menu">
+                            <div class="container">
+                                <all-documentations-menu data-override-url="_resources/js/menu-proxy.php"></all-documentations-menu>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                                        <li class="nav-item docs-search" id="global-search-root">
+                        <a class="nav-link" href="https://docs.typo3.org/search/">
+                            <span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg class="icon-color" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g fill="currentColor"><path d="M13.92 15c-.29 0-.56-.12-.76-.32l-2.89-2.88c-.98.68-2.16 1.04-3.36 1.04C3.65 12.85 1 10.2 1 6.92 1 3.65 3.65 1 6.92 1s5.92 2.65 5.92 5.92c0 1.19-.36 2.37-1.04 3.36l2.89 2.89c.19.19.31.47.31.76 0 .58-.49 1.07-1.08 1.07m-7-12.58c-2.48 0-4.5 2.02-4.5 4.5s2.02 4.5 4.5 4.5 4.5-2.02 4.5-4.5-2.02-4.5-4.5-4.5"/></g></svg></span></span>
+                            <span class="nav-item-label">Search</span>
+                        </a>
+                    </li>
+                                                            <li class="nav-item dropdown dropdown-hover">
+                        <a class="nav-link dropdown-toggle" href="#" aria-expanded="false">
+                            <span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg class="icon-color" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g fill="currentColor"><path d="m14.413 9.393-.865-.5c.046-.291.077-.588.077-.893s-.031-.602-.078-.893l.865-.5a1 1 0 0 0 .366-1.366l-1-1.732a1 1 0 0 0-1.366-.366l-.86.497A5.6 5.6 0 0 0 10 2.748V2a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v.748a5.6 5.6 0 0 0-1.552.892l-.861-.497a1 1 0 0 0-1.366.366l-1 1.732a1 1 0 0 0 .366 1.366l.865.5c-.046.291-.077.588-.077.893s.031.602.078.893l-.865.5a1 1 0 0 0-.366 1.366l1 1.732a1 1 0 0 0 1.366.366l.861-.497c.461.376.985.676 1.551.892V14a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-.748a5.6 5.6 0 0 0 1.552-.892l.861.497a1 1 0 0 0 1.366-.366l1-1.732a1 1 0 0 0-.366-1.366m-1.5 2.598-1.515-.875A4.6 4.6 0 0 1 9 12.51V14H7v-1.49a4.6 4.6 0 0 1-2.398-1.394l-1.515.875-1-1.732 1.521-.878C3.47 8.942 3.375 8.484 3.375 8s.095-.942.233-1.381l-1.521-.878 1-1.732 1.515.875A4.6 4.6 0 0 1 7 3.49V2h2v1.49a4.6 4.6 0 0 1 2.398 1.394l1.515-.875 1 1.732-1.521.878c.138.439.233.897.233 1.381s-.095.942-.233 1.381l1.521.878z"/><path d="M8 5.875c1.172 0 2.125.953 2.125 2.125S9.172 10.125 8 10.125 5.875 9.172 5.875 8 6.828 5.875 8 5.875m0-1a3.125 3.125 0 1 0 0 6.25 3.125 3.125 0 0 0 0-6.25"/></g></svg></span></span>
+                            <span class="nav-item-label">Options</span>
+                        </a>
+                        <div class="dropdown-menu">
+                                <a class="dropdown-item" href="https://forge.typo3.org/projects/typo3cms-core/issues/new?issue[category_id]=1004&amp;issue[subject]=Problem+on+https%3A%2F%2Fdocs.typo3.org%2Fc%2Ftypo3%2Fcms-core%2Fmain%2Fen-us%2FSitemap.html&amp;issue[custom_field_values][4]=15" id="btnReportIssue" rel="nofollow noopener" target="_blank">
+        <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
+        <span class="nav-item-label">Give feedback</span>
+    </a>
+    <a class="dropdown-item" href="_sources/Sitemap.rst.txt" id="btnViewSource" rel="nofollow noopener" target="_blank">
+        <i class="fa-solid fa-code" aria-hidden="true"></i>
+        <span class="nav-item-label">View source</span>
+    </a>
+    <a class="dropdown-item" href="Sitemap.md" id="btnViewMarkdown" rel="nofollow noopener" target="_blank">
+        <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+        <span class="nav-item-label">View as Markdown</span>
+    </a>
+    <a class="dropdown-item" href="https://docs.typo3.org/m/typo3/docs-how-to-document/main/en-us/WritingDocsOfficial/GithubMethod.html" id="btnHowToEdit" rel="nofollow noopener" target="_blank">
+        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        <span class="nav-item-label">How to edit</span>
+    </a>
+    <a class="dropdown-item" href="https://github.com/typo3/typo3/edit/main/typo3/sysext/core/Documentation/Sitemap.rst" id="btnEditOnGitHub" rel="nofollow noopener" target="_blank">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+        <span class="nav-item-label">Edit on GitHub</span>
+    </a>
+                        </div>
+                    </li>
+                                    </ul>
             </div>
-    <label for="languageSelect" class="visually-hidden">Select language</label>
-        <select id="languageSelect" class="form-select d-none">
-        </select>
+        </div>
+    </nav>
+    <script src="_resources/hottie-ui/navbar.js"></script>
+        <select id="searchscope" hidden aria-hidden="true">
+        <option value="">Search all</option>
+    </select>
+</header>    <div class="page-main"><div class="frame frame-layout-default frame-size-small frame-height-auto frame-background-lighter frame-no-backgroundimage frame-ruler-after frame-space-before-none frame-space-after-none">
+            <div class="frame-group-container frame-group-container-default">
+                <div class="frame-group-inner">
+                    <div class="frame-container frame-container-default">
+                        <div class="frame-inner docs-manual">
+                                <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <ol class="breadcrumb breadcrumb-trail">
+        <li class="breadcrumb-item"><a href="Index.html">TYPO3 Core</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Sitemap</li>
+                </ol>
+</nav>
 
-                                  
-        <label for="versionSelect" class="visually-hidden">Select version</label>
-        <select id="versionSelect" class="form-select"
+                            <div class="docs-manual-switch">
+    <button class="btn btn-sm btn-default d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#docs-navigation" aria-controls="docs-navigation">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        Contents
+    </button>
+    <label for="languageSelect" class="visually-hidden">Select language</label>
+        <select id="languageSelect" class="form-select form-select-sm d-none">
+        </select>
+                                          <label for="versionSelect" class="visually-hidden">Select version</label>
+        <select id="versionSelect" class="form-select form-select-sm"
                 data-current-version="main (development)"
             data-override-url-proxy="_resources/js/versions-proxy.php?url=" data-override-url-self="https://docs.typo3.org/m/typo3/tutorial-getting-started/12.4/en-us/Concepts/Index.html"
         >
             <option disabled selected>Loading versions...</option>
         </select>
-    </div>            </div>
-            <div class="header-actions">
-                <button id="search-toggle" class="btn btn-light d-lg-none" type="button"
-                        aria-label="Search" aria-keyshortcuts="Control+K Meta+K">
-                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                </button>
-                <button id="toc-toggle" class="btn btn-light d-lg-none" type="button"
-                        aria-label="Menu" aria-expanded="false" aria-controls="toc-collapse">
-                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
-                </button>
-                <all-documentations-menu data-override-url="_resources/js/menu-proxy.php"></all-documentations-menu>
-                                <search role="search" aria-label="Site search">
-                                        <select id="searchscope" hidden aria-hidden="true">
-                        <option value="">Search all</option>
-                    </select>
-                    <div id="global-search-root"></div>
-                </search>
-                                                <button id="options-toggle" class="btn btn-light" type="button"
-                        aria-controls="options-panel" aria-expanded="false" popovertarget="options-panel">
-                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
-                    <span class="visually-hidden">Options</span>
-                </button>
-                <div id="options-panel" class="shadow p-3" popover>
-                    <h6 class="dropdown-header text-muted text-uppercase small mb-2">Options</h6>
-                        <a class="dropdown-item d-flex align-items-center gap-2" href="https://forge.typo3.org/projects/typo3cms-core/issues/new?issue[category_id]=1004&amp;issue[subject]=Problem+on+https%3A%2F%2Fdocs.typo3.org%2Fc%2Ftypo3%2Fcms-core%2Fmain%2Fen-us%2FSitemap.html&amp;issue[custom_field_values][4]=15" id="btnReportIssue" rel="nofollow noopener" target="_blank">
-        <i class="fa-solid fa-comment-dots"></i>
-        Give feedback
-    </a>
-    <a class="dropdown-item d-flex align-items-center gap-2" href="_sources/Sitemap.rst.txt" id="btnViewSource" rel="nofollow noopener" target="_blank">
-        <i class="fa-solid fa-code"></i>
-        View source
-    </a>
-    <a class="dropdown-item d-flex align-items-center gap-2" href="Sitemap.md" id="btnViewMarkdown" rel="nofollow noopener" target="_blank">
-        <i class="fa-solid fa-file-lines"></i>
-        View as Markdown
-    </a>
-    <a class="dropdown-item d-flex align-items-center gap-2" href="https://docs.typo3.org/m/typo3/docs-how-to-document/main/en-us/WritingDocsOfficial/GithubMethod.html" id="btnHowToEdit" rel="nofollow noopener" target="_blank">
-        <i class="fa-solid fa-circle-info"></i>
-        How to edit
-    </a>
-    <a class="dropdown-item d-flex align-items-center gap-2" href="https://github.com/typo3/typo3/edit/main/typo3/sysext/core/Documentation/Sitemap.rst" id="btnEditOnGitHub" rel="nofollow noopener" target="_blank">
-        <i class="fa-brands fa-github"></i>
-        Edit on GitHub
-    </a>
+    </div>                        </div>
+                    </div>
                 </div>
-                            </div>
+            </div>
         </div>
-    </div>
-</header>    <main class="page-main">
-        <div class="page-main-inner">
-            <div class="page-main-navigation">
-                <nav>
-
-                    <div id="toc-collapse">
-                                                <div aria-label="main navigation" class="toc"
-                             role="navigation">
-                                <all-documentations-menu-mobile
-        data-override-url="_resources/js/menu-proxy.php"></all-documentations-menu-mobile>
-    <div aria-label="Main navigation" class="main_menu" role="navigation">
-                <p class="caption">TYPO3 Core</p>
-            <ul class="menu-level-1" role="menubar">
-    <li class="" role="menuitem">
-    <a href="Changelog-12.html">
-        Change<wbr>Log v12
-    </a>        <ul class="menu-level-1"><li class="" role="menuitem">
-    <a href="Changelog/12.0/Index.html">
-        12.<wbr>0 Changes
-    </a></li></ul></li>    </ul>    <ul class="menu-level-1" role="menubar">
-    <li class=" current active" role="menuitem">
-    <a href="#" aria-current="page">
-        Sitemap
-    </a></li>    </ul>
-    </div>
-                        </div>
-                                                <div class="toc-options d-lg-none">
-                            <p class="caption">Options</p>
-                                <a class="dropdown-item d-flex align-items-center gap-2" href="https://forge.typo3.org/projects/typo3cms-core/issues/new?issue[category_id]=1004&amp;issue[subject]=Problem+on+https%3A%2F%2Fdocs.typo3.org%2Fc%2Ftypo3%2Fcms-core%2Fmain%2Fen-us%2FSitemap.html&amp;issue[custom_field_values][4]=15" id="btnReportIssue" rel="nofollow noopener" target="_blank">
-        <i class="fa-solid fa-comment-dots"></i>
-        Give feedback
-    </a>
-    <a class="dropdown-item d-flex align-items-center gap-2" href="_sources/Sitemap.rst.txt" id="btnViewSource" rel="nofollow noopener" target="_blank">
-        <i class="fa-solid fa-code"></i>
-        View source
-    </a>
-    <a class="dropdown-item d-flex align-items-center gap-2" href="Sitemap.md" id="btnViewMarkdown" rel="nofollow noopener" target="_blank">
-        <i class="fa-solid fa-file-lines"></i>
-        View as Markdown
-    </a>
-    <a class="dropdown-item d-flex align-items-center gap-2" href="https://docs.typo3.org/m/typo3/docs-how-to-document/main/en-us/WritingDocsOfficial/GithubMethod.html" id="btnHowToEdit" rel="nofollow noopener" target="_blank">
-        <i class="fa-solid fa-circle-info"></i>
-        How to edit
-    </a>
-    <a class="dropdown-item d-flex align-items-center gap-2" href="https://github.com/typo3/typo3/edit/main/typo3/sysext/core/Documentation/Sitemap.rst" id="btnEditOnGitHub" rel="nofollow noopener" target="_blank">
-        <i class="fa-brands fa-github"></i>
-        Edit on GitHub
-    </a>
-                        </div>
-                                            </div>
-                </nav>
-            </div>
-            <div class="page-main-content">
-                <div class="rst-content">                        <nav aria-label="breadcrumbs navigation" class="breadcrumb-bar" role="navigation">
-        
-<ol class="breadcrumb">
-    <li class="breadcrumb-item"><a href="Index.html">TYPO3 Core</a></li>
-                    <li aria-current="page"  class="breadcrumb-item  active">Sitemap</li>
-        </ol>
-
-        <div class="breadcrumb-additions">                <a class="btn btn-sm btn-light" href="https://forge.typo3.org/projects/typo3cms-core/issues/new?issue[category_id]=1004&amp;issue[subject]=Problem+on+https%3A%2F%2Fdocs.typo3.org%2Fc%2Ftypo3%2Fcms-core%2Fmain%2Fen-us%2FSitemap.html&amp;issue[custom_field_values][4]=15" id="btnReportIssue" rel="nofollow noopener" target="_blank">
-                    <span class="btn-icon"><i class="fa-solid fa-comment-dots"></i></span>
-                    <span class="btn-text">Give feedback</span>
-                </a>
-                            <a class="btn btn-sm btn-light" href="Sitemap.md" id="btnDownloadMarkdown" rel="nofollow noopener" download="changelog-sitemap.md">
-                    <span class="btn-icon"><i class="fa-solid fa-download"></i></span>
-                    <span class="btn-text">Markdown</span>
-                </a>
-                            <a class="btn btn-sm btn-secondary" href="https://github.com/typo3/typo3/edit/main/typo3/sysext/core/Documentation/Sitemap.rst" id="btnEditOnGitHub" rel="nofollow noopener" target="_blank">
-                    <span class="btn-icon"><span class="fa-brands fa-github"></span></span>
-                    <span class="btn-text">Edit on GitHub</span>
-                </a>
-            </div>
+        <div class="page-main-container">
+            <div class="page-main-sidebar docs-sidebar offcanvas-lg offcanvas-start" id="docs-navigation" tabindex="-1" aria-label="Contents">
+                <div class="offcanvas-header d-lg-none">
+                    <p class="offcanvas-title h5">Contents</p>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docs-navigation" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body docs-sidebar-body">
+                                            <nav class="nav-tree" aria-label="Contents of the manual">
+                <p class="nav-tree-heading">TYPO3 Core</p>
+            <ul class="nav-tree-list">
+    <li>
+    <div class="nav-tree-row">
+        <a class="nav-tree-link" href="Changelog-12.html">Change<wbr>Log v12</a>            <button type="button" class="nav-tree-toggle" aria-expanded="false" aria-label="Pages below ChangeLog v12"><span class="icon"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M9.586 8 6.05 11.536l.707.707L11 8 6.757 3.757l-.707.707z"/></svg></span></button></div>        <ul class="nav-tree-list"><li>
+    <div class="nav-tree-row">
+        <a class="nav-tree-link" href="Changelog/12.0/Index.html">12.<wbr>0 Changes</a></div></li></ul></li>    </ul>    <ul class="nav-tree-list">
+    <li>
+    <div class="nav-tree-row">
+        <a class="nav-tree-link is-active" href="#" aria-current="page">Sitemap</a></div></li>    </ul>
     </nav>
+                </div>
+            </div>
+            <main class="page-main-content" id="docs-content" tabindex="-1">
+                <div class="rst-content">                        <div class="docs-page-actions">            <a class="btn btn-sm btn-default" href="https://forge.typo3.org/projects/typo3cms-core/issues/new?issue[category_id]=1004&amp;issue[subject]=Problem+on+https%3A%2F%2Fdocs.typo3.org%2Fc%2Ftypo3%2Fcms-core%2Fmain%2Fen-us%2FSitemap.html&amp;issue[custom_field_values][4]=15" id="btnReportIssue" rel="nofollow noopener" target="_blank">
+                <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
+                Give feedback
+            </a>
+                    <a class="btn btn-sm btn-default" href="Sitemap.md" id="btnDownloadMarkdown" rel="nofollow noopener" download="changelog-sitemap.md">
+                <i class="fa-solid fa-download" aria-hidden="true"></i>
+                Markdown
+            </a>
+                    <a class="btn btn-sm btn-default" href="https://github.com/typo3/typo3/edit/main/typo3/sysext/core/Documentation/Sitemap.rst" id="btnEditOnGitHub" rel="nofollow noopener" target="_blank">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                Edit on GitHub
+            </a>
+        </div>
                     
-<article class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+<article class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
     <div itemprop="articleBody">
         <!-- content start -->
                     
 
-<section class="section" id="sitemap">
-            <h1>Sitemap<a class="headerlink" href="#sitemap" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h1>
+<section id="sitemap">
+            <h1>Sitemap<a class="headerlink heading-anchor" href="#sitemap" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h1>
     </section>
-<div class="section">
+<div>
         <div class="sitemap">
     <ul>
         <li class="toctree-l0">
@@ -227,9 +222,9 @@
                     </ul>
         </nav>
                     </div>
-            </div>
+            </main>
         </div>
-    </main>
+    </div>
 
     <div class="modal fade" id="linkReferenceModal" tabindex="-1" aria-labelledby="linkReferenceModalLabel"
     aria-hidden="true" data-current-filename="Sitemap" data-interlink-shortcode="changelog">
@@ -245,15 +240,15 @@
                     <div class="permalink-short-wrapper">
                         <label for="permalink-short" class="col-form-label">Permalink (Shortlink)</label>
                         <div class="input-group">
-                            <input class="form-control code" id="permalink-short" readonly>
-                            <button type="button" class="btn btn-outline-secondary copy-button" data-target="permalink-short" aria-label="Copy permalink (shortlink)"><i class="fa-regular fa-clone"></i></button>
+                            <input class="form-control font-monospace" id="permalink-short" readonly>
+                            <button type="button" class="btn btn-default copy-button" data-target="permalink-short" aria-label="Copy permalink (shortlink)"><i class="fa-regular fa-clone"></i></button>
                         </div>
                         <p><em>Copy and freely share the link</em></p>
                     </div>
                     <label for="permalink-uri" class="col-form-label">URL</label>
                     <div class="input-group">
-                        <input class="form-control code" id="permalink-uri" readonly>
-                        <button type="button" class="btn btn-outline-secondary copy-button" data-target="permalink-uri" aria-label="Copy URL"><i class="fa-regular fa-clone"></i></button>
+                        <input class="form-control font-monospace" id="permalink-uri" readonly>
+                        <button type="button" class="btn btn-default copy-button" data-target="permalink-uri" aria-label="Copy URL"><i class="fa-regular fa-clone"></i></button>
                     </div>
                 </div>
                 <div class="mb-3">
@@ -262,28 +257,28 @@
                     </div>
                     <label for="permalink-rst" class="col-form-label">Link in reStructuredText (reST)</label>
                     <div class="input-group">
-                        <textarea class="form-control code" id="permalink-rst" readonly></textarea>
-                        <button type="button" class="btn btn-outline-secondary copy-button" data-target="permalink-rst" aria-label="Copy reStructuredText link"><i class="fa-regular fa-clone"></i></button>
+                        <textarea class="form-control font-monospace" id="permalink-rst" readonly></textarea>
+                        <button type="button" class="btn btn-default copy-button" data-target="permalink-rst" aria-label="Copy reStructuredText link"><i class="fa-regular fa-clone"></i></button>
                     </div>
                     <p><em>Copy this link into your TYPO3 manual.</em></p>
                 </div>
                 <div class="mb-3">
                     <label for="permalink-md" class="col-form-label">Link in Markdown</label>
                     <div class="input-group">
-                        <textarea class="form-control code" id="permalink-md" readonly></textarea>
-                        <button type="button" class="btn btn-outline-secondary copy-button" data-target="permalink-md" aria-label="Copy Markdown link"><i class="fa-regular fa-clone"></i></button>
+                        <textarea class="form-control font-monospace" id="permalink-md" readonly></textarea>
+                        <button type="button" class="btn btn-default copy-button" data-target="permalink-md" aria-label="Copy Markdown link"><i class="fa-regular fa-clone"></i></button>
                     </div>
                 </div>
                 <div class="mb-3">
                     <label for="permalink-html" class="col-form-label">Link in HTML</label>
                                         <div class="input-group">
-                        <textarea class="form-control code" id="permalink-html" readonly></textarea>
-                        <button type="button" class="btn btn-outline-secondary copy-button" data-target="permalink-html" aria-label="Copy HTML link"><i class="fa-regular fa-clone"></i></button>
+                        <textarea class="form-control font-monospace" id="permalink-html" readonly></textarea>
+                        <button type="button" class="btn btn-default copy-button" data-target="permalink-html" aria-label="Copy HTML link"><i class="fa-regular fa-clone"></i></button>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-default" data-bs-dismiss="modal">Close</button>
             </div>
         </div>
     </div>
@@ -303,31 +298,76 @@
             </div>
             <div class="modal-footer justify-content-between">
                 <div id="generalModalCustomButtons"></div>
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"><i class="fa-regular fa-circle-xmark"></i>&nbsp;Close</button>
+                <button type="button" class="btn btn-default" data-bs-dismiss="modal"><i class="fa-regular fa-circle-xmark"></i>&nbsp;Close</button>
             </div>
         </div>
     </div>
-</div>    
-<footer class="page-footer">
-    <div class="frame frame-ruler-before frame-background-dark">
-        <div class="frame-container">
-            <div class="frame-inner">
-                <ul class="footer-simplemenu">
-                        <li><a href="https://extensions.typo3.org/extension/core/" title="Home" rel="nofollow noopener"><span>Home</span></a></li>
-                                                <li><a href="https://typo3.slack.com/archives/C025BQLFA" title="Contact" rel="nofollow noopener"><span>Contact</span></a></li>
-                                                <li><a href="https://forge.typo3.org/projects/typo3cms-core/issues" rel="nofollow noopener" title="Issues"><span>Issues</span></a></li>
-                                                <li><a href="https://github.com/typo3/typo3" rel="nofollow noopener" title="Repository"><span>Repository</span></a></li>
-                                            </ul>                <div class="footer-additional">
-                    <p class="text-center">Last rendered: Jan 01, 2023 12:00</p>
-                </div>
-                <div class="footer-meta">
-                                        <div class="footer-meta-copyright">
-                        &copy; since 1997 by the TYPO3 contributors
+</div>    <footer class="page-footer" id="docs-footer" tabindex="-1"><div class="frame frame-layout-default frame-size-small frame-height-auto frame-background-lighter frame-no-backgroundimage frame-ruler-before frame-space-before-none frame-space-after-none">
+        <div class="frame-group-container frame-group-container-default">
+            <div class="frame-group-inner">
+                <div class="frame-container frame-container-default">
+                    <div class="frame-inner">
+                        <ul class="docs-footer-links">
+                                <li><a href="https://extensions.typo3.org/extension/core/" rel="nofollow noopener">Home</a></li>
+                                                                <li><a href="https://typo3.slack.com/archives/C025BQLFA" rel="nofollow noopener">Contact</a></li>
+                                                                <li><a href="https://forge.typo3.org/projects/typo3cms-core/issues" rel="nofollow noopener">Issues</a></li>
+                                                                <li><a href="https://github.com/typo3/typo3" rel="nofollow noopener">Repository</a></li>
+                                                                                                                            </ul>                        <p class="docs-footer-note">
+                            Last rendered: Jan 01, 2023 12:00</p>
                     </div>
-                    <ul class="footer-meta-navigation">
-                        <li><a href="https://typo3.org/legal-notice" rel="nofollow" target="_blank" title="Legal Notice">Legal Notice</a></li>
-                        <li><a href="https://typo3.org/privacy-policy" rel="nofollow" target="_blank" title="Privacy Policy">Privacy Policy</a></li>
-                    </ul>
+                </div>
+            </div>
+        </div>
+    </div><div class="frame frame-layout-default frame-size-default frame-height-auto frame-background-darker frame-no-backgroundimage frame-space-before-none frame-space-after-none">
+        <div class="frame-group-container frame-group-container-default">
+            <div class="frame-group-inner">
+                <div class="frame-container frame-container-default">
+                    <div class="frame-inner">
+                        <ul class="page-footer-social">
+                            <li>
+                                <a class="page-footer-social-link" href="https://www.facebook.com/typo3" title="Follow us on Facebook">
+                                    <span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg class="icon-color" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g fill="currentColor"><path d="M15 8c0-3.9-3.1-7-7-7S1 4.1 1 8c0 3.5 2.6 6.4 5.9 6.9V10H5.1V8h1.8V6.5c0-1.8 1-2.7 2.6-2.7.8 0 1.6.1 1.6.1v1.7h-.9c-.9 0-1.1.5-1.1 1.1V8H11l-.3 2H9.1v4.9c3.3-.5 5.9-3.4 5.9-6.9"/></g></svg></span></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="page-footer-social-link" href="https://www.instagram.com/typo3_official" title="Follow us on Instagram">
+                                    <span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg class="icon-color" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g fill="currentColor"><path d="M8 2.261c1.869 0 2.09.007 2.829.041.682.031 1.053.145 1.3.241.327.127.56.279.805.524s.397.478.524.805c.096.247.21.617.241 1.3.033.738.04.959.04 2.828s-.007 2.09-.041 2.829c-.031.682-.145 1.053-.241 1.3-.127.327-.279.56-.524.805a2.2 2.2 0 0 1-.805.524c-.247.096-.617.21-1.3.241-.737.033-.959.04-2.828.04s-2.091-.007-2.829-.041c-.682-.031-1.053-.145-1.3-.241a2.2 2.2 0 0 1-.805-.524 2.2 2.2 0 0 1-.524-.805c-.096-.247-.21-.617-.241-1.3-.033-.738-.04-.959-.04-2.828s.007-2.09.041-2.829c.031-.682.145-1.053.241-1.3.127-.327.279-.56.524-.805.245-.244.478-.396.805-.523.247-.096.617-.21 1.3-.241.738-.034.959-.041 2.828-.041M8 1c-1.901 0-2.139.008-2.886.042-.745.034-1.254.152-1.699.325-.46.179-.851.418-1.24.807s-.629.78-.807 1.24c-.174.446-.292.955-.326 1.7C1.008 5.861 1 6.099 1 8s.008 2.139.042 2.886c.034.745.152 1.254.325 1.699.179.46.418.851.807 1.24s.78.629 1.24.807c.445.173.954.291 1.699.325.748.035.986.043 2.887.043s2.139-.008 2.886-.042c.745-.034 1.254-.152 1.699-.325.46-.179.851-.418 1.24-.807s.629-.78.807-1.24c.173-.445.291-.954.325-1.699.035-.748.043-.986.043-2.887s-.008-2.139-.042-2.886c-.034-.745-.152-1.254-.325-1.699a3.4 3.4 0 0 0-.807-1.24 3.4 3.4 0 0 0-1.24-.807c-.445-.173-.954-.291-1.699-.325C10.139 1.008 9.901 1 8 1"/><path d="M8 4.405a3.596 3.596 0 1 0 .001 7.191A3.596 3.596 0 0 0 8 4.405m0 5.928a2.333 2.333 0 1 1 0-4.666 2.333 2.333 0 0 1 0 4.666"/><circle cx="11.737" cy="4.263" r=".84"/></g></svg></span></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="page-footer-social-link" href="https://www.linkedin.com/company/typo3-gmbh" title="Follow us on LinkedIn">
+                                    <span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg class="icon-color" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g fill="currentColor"><path d="M15 2v12c0 .6-.5 1-1 1H2c-.6 0-1-.5-1-1V2c0-.6.5-1 1-1h12c.5 0 1 .5 1 1M5.1 6.4h-2V13h2.1V6.4zm.2-2.3c0-.7-.5-1.2-1.2-1.2s-1.2.5-1.2 1.2.5 1.2 1.2 1.2c.6 0 1.2-.5 1.2-1.2m7.6 4.8c0-2-1.3-2.8-2.5-2.8-.8 0-1.6.4-2.1 1.1v-.8H6.4V13h2.1V9.4C8.3 8.7 8.9 8 9.6 8h.1c.7 0 1.1.4 1.1 1.4v3.5h2.1z"/></g></svg></span></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="page-footer-social-link" href="https://youtube.com/typo3" title="Follow us on YouTube">
+                                    <span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg class="icon-color" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g fill="currentColor"><path d="M14.7 4.6c-.2-.6-.6-1.1-1.2-1.2-1.1-.3-5.5-.3-5.5-.3s-4.4 0-5.5.3q-.9.3-1.2 1.2C1 5.7 1 8 1 8s0 2.3.3 3.4c.2.6.6 1.1 1.2 1.2 1.1.3 5.5.3 5.5.3s4.4 0 5.5-.3c.6-.2 1.1-.6 1.2-1.2.3-1.1.3-3.4.3-3.4s0-2.3-.3-3.4m-8.1 5.5V5.9L10.2 8z"/></g></svg></span></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="page-footer-social-link" href="https://bsky.app/profile/typo3.com" title="Follow us on BlueSky">
+                                    <span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg class="icon-color" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g fill="currentColor"><path d="M4.034 2.67C5.64 3.874 7.367 6.316 8 7.628c.633-1.309 2.36-3.751 3.966-4.956C13.124 1.8 15 1.13 15 3.27c0 .426-.245 3.589-.388 4.103-.5 1.782-2.321 2.239-3.941 1.961 2.83.482 3.55 2.077 1.994 3.672-2.954 3.031-4.244-.759-4.574-1.73-.047-.135-.072-.214-.091-.214s-.044.082-.09.214c-.33.971-1.624 4.761-4.575 1.73-1.554-1.595-.836-3.19 1.994-3.672-1.62.278-3.44-.179-3.938-1.964C1.245 6.857 1 3.694 1 3.268c0-2.14 1.876-1.47 3.034-.6z"/></g></svg></span></span>
+                                </a>
+                            </li>
+                            <li>
+                                <a class="page-footer-social-link" href="https://typo3.social/@typo3" title="Follow us on Mastodon">
+                                    <span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg class="icon-color" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g fill="currentColor"><path d="M14.587 4.1c-.204-1.505-1.53-2.69-3.1-2.92C11.22 1.141 10.216 1 7.89 1h-.018c-2.327 0-2.826.141-3.091.18-1.528.223-2.922 1.289-3.26 2.81-.164.75-.181 1.581-.15 2.344.042 1.093.05 2.184.151 3.273q.105 1.086.362 2.147c.322 1.304 1.624 2.39 2.9 2.832a7.86 7.86 0 0 0 4.242.222q.232-.054.46-.124c.341-.108.742-.228 1.037-.44a.03.03 0 0 0 .013-.025v-1.055a.03.03 0 0 0-.024-.03h-.014a12 12 0 0 1-2.753.319c-1.596 0-2.025-.75-2.148-1.061a3.3 3.3 0 0 1-.186-.836.03.03 0 0 1 .024-.032h.014c.887.212 1.796.319 2.708.319q.329.002.658-.006c.917-.025 1.884-.072 2.787-.246l.064-.014c1.424-.27 2.779-1.12 2.917-3.269.005-.085.018-.886.018-.974 0-.299.097-2.117-.015-3.235m-2.19 5.363h-1.498V5.836c0-.764-.322-1.153-.976-1.153-.72 0-1.08.46-1.08 1.37V8.04H7.355V6.054c0-.91-.36-1.371-1.08-1.371-.65 0-.975.39-.976 1.153v3.627H3.803V5.726q0-1.146.591-1.82c.407-.449.94-.679 1.602-.679q1.152 0 1.732.874l.372.618.373-.618q.58-.873 1.73-.874c.662 0 1.195.23 1.603.679q.591.675.591 1.82z"/></g></svg></span></span>
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="page-footer-meta">
+                            <div class="page-footer-copyright">
+                                <span>&copy; since 1997 by the TYPO3 contributors</span>
+                            </div>
+                            <div class="page-footer-menu">
+                                <ul class="navbar-nav">
+                                    <li class="nav-item"><a href="https://typo3.org/privacy-policy" class="nav-link"><span class="nav-item-label">Privacy Policy</span></a></li>
+                                    <li class="nav-item"><a href="https://typo3.org/legal-notice" class="nav-link"><span class="nav-item-label">Legal Notice</span></a></li>
+                                    <li class="nav-item"><a href="https://typo3.org/help" class="nav-link"><span class="nav-item-label">Feedback</span></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -335,7 +375,6 @@
 </footer></div>
 
 
-<script src="_resources/js/bootstrap.min.js"></script>
 <script src="_resources/js/theme.min.js"></script>
 
 <!--
