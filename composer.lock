@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "01dcf3ac529d0e8ae213cc861f686fd4",
+    "content-hash": "14083c12996939c1a623fb627052d8f8",
     "packages": [
         {
             "name": "brotkrueml/twig-codehighlight",
@@ -8621,16 +8621,16 @@
         },
         {
             "name": "t3g/hottie-ui",
-            "version": "0.2.15",
+            "version": "0.2.16",
             "source": {
                 "type": "git",
                 "url": "https://github.com/TYPO3GmbH/hottie-ui.git",
-                "reference": "3093797da0f94142704e6999f1051fe280d26ca2"
+                "reference": "19d3e2298784b142910b1d8b279f2d51875108ba"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/TYPO3GmbH/hottie-ui/zipball/3093797da0f94142704e6999f1051fe280d26ca2",
-                "reference": "3093797da0f94142704e6999f1051fe280d26ca2",
+                "url": "https://api.github.com/repos/TYPO3GmbH/hottie-ui/zipball/19d3e2298784b142910b1d8b279f2d51875108ba",
+                "reference": "19d3e2298784b142910b1d8b279f2d51875108ba",
                 "shasum": ""
             },
             "type": "library",
@@ -8641,9 +8641,9 @@
             "description": "The TYPO3 GmbH look as one build: the Unified UI of t3g/symfony-template-bundle, plus what Hottie needs on top. Consumers serve its dist/.",
             "support": {
                 "issues": "https://github.com/TYPO3GmbH/hottie-ui/issues",
-                "source": "https://github.com/TYPO3GmbH/hottie-ui/tree/0.2.15"
+                "source": "https://github.com/TYPO3GmbH/hottie-ui/tree/0.2.16"
             },
-            "time": "2026-12-17T08:46:12+00:00"
+            "time": "2026-12-17T11:31:31+00:00"
         },
         {
             "name": "theseer/tokenizer",
