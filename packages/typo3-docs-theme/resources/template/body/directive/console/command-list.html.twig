@@ -19,7 +19,7 @@
                     {# Only display namespace name if there are multiple namespaces #}
                     <tr>
                         <td>
-                            <pre class="command-namespace-label">{{ namespaceName is empty ? 'global' : namespaceName }}</pre>
+                            <strong class="reference-name">{{ namespaceName is empty ? 'global' : namespaceName }}</strong>
                         </td>
                         <td>&nbsp;</td>
                         {%- if node.showHidden %}
@@ -30,7 +30,7 @@
                 {% for command in namespace %}
                     <tr>
                         <td>
-                            <pre class="command-label {{ command.hidden ? 'command-hidden' : '' }} {% if namespaceCount > 1 %}ps-2{% endif %}"><a href="#{{ command.anchor }}">{{ command.plainContent }}</a></pre>
+                            <a class="reference-name" href="#{{ command.anchor }}"{% if namespaceCount > 1 %} style="--reference-level: 1"{% endif %}>{{ command.plainContent }}</a>
                         </td>
                         <td>{{ command.description }}</td>
                         {%- if node.showHidden %}

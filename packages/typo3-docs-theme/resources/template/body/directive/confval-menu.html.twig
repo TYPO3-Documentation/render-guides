@@ -1,39 +1,12 @@
 {% macro renderConfvalListItem(entry, node) %}
+    {% set relevant_children = entry.value|filter(child => child.linkType == 'std:confval') %}
     <li id="{{ entry.id }}-tree">
-
-        {% set relevant_children = [] %}
-        {% for child in entry.value %}
-            {% if child.linkType == 'std:confval' %}
-                {% set relevant_children = relevant_children|merge([child]) %}
-            {% endif %}
-        {% endfor %}
-        <div class="label">
-            <a href="#{{ entry.anchor }}">{{ replaceLineBreakOpportunityTags(entry.plainContent) }}</a>
-            {% if node.fields %}<span class="confval-menu-meta">
-            {% for fieldName, field in node.fields %}
-                {% if fieldName=='type' %}
-                    , Type: {{ renderNode(entry.type) }}
-                {% elseif fieldName=='default' %}
-                    , Default: {{ renderNode(entry.default) }}
-                {% elseif fieldName=='required' %}
-                    {%- if entry.required -%}
-                        , Required
-                    {%- endif  %}
-                {% else %}
-                    {%- for key, option in entry.additionalOptions -%}
-                        {%- if fieldName==key %}
-                            , {{ key }}: {{  renderNode(option) }}
-                        {% endif -%}
-                    {% endfor -%}
-                {% endif %}
-            {% endfor %}
-            </span>{% endif %}
-        </div>
-
+        <a href="#{{ entry.anchor }}">{{ replaceLineBreakOpportunityTags(entry.plainContent) }}</a>
+        {%- if node.fields %}<span class="text-muted">{{ _self.renderFields(entry, node)|trim(', ', side='left')|raw }}</span>{% endif %}
         {% if relevant_children %}
             <ul>
                 {% for child in relevant_children %}
-                    {{ _self.renderConfvalItem(child, node) }}
+                    {{ _self.renderConfvalListItem(child, node) }}
                 {% endfor %}
             </ul>
         {% endif %}
@@ -41,57 +14,17 @@
 {% endmacro %}
 
 {% macro renderConfvalItem(entry, node) %}
+    {% set relevant_children = entry.value|filter(child => child.linkType == 'std:confval') %}
     <li id="{{ entry.id }}-tree">
-        <div class="content">
-            {% set expanded = true %}
-            {% set relevant_children = [] %}
-            {% for child in entry.value %}
-                {% if child.linkType == 'std:confval' %}
-                    {% set relevant_children = relevant_children|merge([child]) %}
-                {% endif %}
-            {% endfor %}
-            {% if relevant_children %}
-                <div class="toggle">
-                    <a data-bs-toggle="collapse"
-                       href="#{{ entry.id }}-list"
-                       aria-expanded="{% if expanded %}true{% else %}false{% endif %}"
-                       aria-controls="{{ entry.id }}-list"
-                       aria-labelledby="{{ entry.id }}-label"
-                       class="{% if not expanded %}collapsed{% endif %}"
-                    >
-                        <span class="icon"></span>
-                    </a>
-                </div>
-            {% else %}
-                <div class="no-toggle">
-                </div>
-            {% endif %}
-            <div class="label">
-                <a href="#{{ entry.anchor }}" id="{{ entry.id }}-label">{{ replaceLineBreakOpportunityTags(entry.plainContent) }}</a>
-                {% if node.fields %}<span class="confval-menu-meta">
-                {% for fieldName, field in node.fields %}
-                    {% if fieldName=='type' %}
-                        , Type: {{ renderNode(entry.type) }}
-                    {% elseif fieldName=='default' %}
-                        , Default: {{ renderNode(entry.default) }}
-                    {% elseif fieldName=='required' %}
-                        {%- if entry.required -%}
-                            , Required
-                        {%- endif  %}
-                    {% else %}
-                        {%- for key, option in entry.additionalOptions -%}
-                            {%- if fieldName==key %}
-                                , {{ key }}: {{  renderNode(option) }}
-                            {% endif -%}
-                        {% endfor -%}
-                    {% endif %}
-                {% endfor %}
-                </span>{% endif %}
-            </div>
+        <div class="file-tree-row">
+            {%- if relevant_children %}
+            <button type="button" class="file-tree-toggle" aria-expanded="true" aria-label="Entries of {{ entry.plainContent }}"><span class="icon"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M9.586 8 6.05 11.536l.707.707L11 8 6.757 3.757l-.707.707z"/></svg></span></button>
+            {%- endif %}
+            <a class="file-tree-name" href="#{{ entry.anchor }}">{{ replaceLineBreakOpportunityTags(entry.plainContent) }}</a>
+            {% if node.fields %}<span class="file-tree-note">{{ _self.renderFields(entry, node)|trim(', ', side='left')|raw }}</span>{% endif %}
         </div>
-
         {% if relevant_children %}
-            <ul class="collapse {%- if expanded %} show{% endif %}" id="{{ entry.id }}-list">
+            <ul class="file-tree-list">
                 {% for child in relevant_children %}
                     {{ _self.renderConfvalItem(child, node) }}
                 {% endfor %}
@@ -100,9 +33,23 @@
     </li>
 {% endmacro %}
 
+{% macro renderFields(entry, node) %}
+    {%- for fieldName, field in node.fields %}
+        {%- if fieldName=='type' %}, Type: {{ renderNode(entry.type) }}
+        {%- elseif fieldName=='default' %}, Default: {{ renderNode(entry.default) }}
+        {%- elseif fieldName=='required' %}
+            {%- if entry.required %}, Required{% endif %}
+        {%- else %}
+            {%- for key, option in entry.additionalOptions %}
+                {%- if fieldName==key %}, {{ key }}: {{ renderNode(option) }}{% endif %}
+            {%- endfor %}
+        {%- endif %}
+    {%- endfor %}
+{% endmacro %}
+
 {% macro renderConfvalRow(entry, node, level) %}
     <tr>
-        <td><div class="confval-label" style="--confval-level: {{ level }}"><a href="#{{ entry.anchor }}">{{ replaceLineBreakOpportunityTags(entry.plainContent) }}</a></div></td>
+        <td><a class="reference-name" style="--reference-level: {{ level }}" href="#{{ entry.anchor }}">{{ replaceLineBreakOpportunityTags(entry.plainContent) }}</a></td>
         {% for fieldName, field in node.fields %}
             <td>
             {% if fieldName=='type' %}
@@ -156,13 +103,13 @@
 
 {% macro renderCaption(node) %}
     {% if node.caption -%}
-        <div class="caption">{{ node.caption }}</div>
+        <p class="toc-title">{{ node.caption }}</p>
     {%- endif %}
 {% endmacro %}
 <a id="{{ node.anchor }}"></a>
 {% import _self as macros %}
 {% if node.display=='list' %}
-<div class="confval-menu-list mb-4">
+<div class="mb-4">
     {{ macros.renderCaption(node) }}
     <ul>
         {% for entry in node.confvals %}
@@ -171,16 +118,16 @@
     </ul>
 </div>
 {% elseif node.display=='tree' %}
-    <div class="directory-tree confval-menu-tree mb-4">
+    <div class="file-tree">
         {{ macros.renderCaption(node) }}
-        <ul>
+        <ul class="file-tree-list">
         {% for entry in node.confvals %}
             {{ macros.renderConfvalItem(entry, node) }}
         {% endfor %}
         </ul>
     </div>
 {% else %}
-<div class="table-responsive confval-table">
+<div class="table-responsive">
     <table class="table table-hover caption-top">
         {%- if node.caption %}<caption>{{ node.caption }}</caption>{% endif %}
         <thead>

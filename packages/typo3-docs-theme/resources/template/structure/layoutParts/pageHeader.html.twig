@@ -1,56 +1,63 @@
-<header>
-    <div class="page-topbar">
-        <div class="page-topbar-inner">
-            <typo3-universe active="documentation">
-                <div style="display: block; height: 44px; background-color: #313131;"></div>
-            </typo3-universe>
-        </div>
-    </div>
-    <div class="page-header">
-        <div class="page-header-inner">
-            <a class="navbar-brand" href="https://docs.typo3.org/" title="TYPO3 Documentation">
+{#- The header every TYPO3 site with hottie-ui has: same markup, same classes as
+    the layout of t3g/symfony-template-bundle. Only the menu items are ours. -#}
+<header class="page-header">
+    <typo3-universe active="documentation">
+        <div style="display: block; height: 44px; background-color: #313131;"></div>
+    </typo3-universe>
+    <nav class="navbar navbar-mainnavigation navbar-flyout navbar-light bg-white navbar-breakpoint-lg" aria-label="Main navigation">
+        <div class="container">
+            <a class="navbar-brand" href="https://docs.typo3.org/">
                 <span class="navbar-brand-text">
-                    <img src="{{ getRelativePath('_resources/img/typo3-soul.svg') }}" alt="TYPO3" class="navbar-brand-logo" width="29" height="29">
-                    <span class="navbar-brand-name">Documentation</span>
+                    <img src="{{ getRelativePath('_resources/img/typo3-soul.svg') }}" alt="TYPO3" class="navbar-brand-logo"> <span class="navbar-brand-name">Documentation</span>
                 </span>
             </a>
-            <div class="header-nav">
-                {% include "structure/navigation/navigationHeader.html.twig" %}
-            </div>
-            <div class="header-actions">
-                <button id="search-toggle" class="btn btn-light d-lg-none" type="button"
-                        aria-label="Search" aria-keyshortcuts="Control+K Meta+K">
-                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                </button>
-                <button id="toc-toggle" class="btn btn-light d-lg-none" type="button"
-                        aria-label="Menu" aria-expanded="false" aria-controls="toc-collapse">
-                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
-                </button>
-                {% if isRenderedForDeployment() -%}
-                    <all-documentations-menu></all-documentations-menu>
-                {%- else -%}
-                    <all-documentations-menu data-override-url="{{ getRelativePath('_resources/js/menu-proxy.php')}}"></all-documentations-menu>
-                {% endif %}
-                <search role="search" aria-label="Site search">
-                    {# Populated by search-form.js with the current manual's path; read by SearchModal.jsx to seed the "search in current manual" scope. #}
-                    <select id="searchscope" hidden aria-hidden="true">
-                        <option value="">Search all</option>
-                    </select>
-                    <div id="global-search-root"></div>
-                </search>
-                {# The options concern a page; the single page of the whole manual has none. #}
-                {% if has_page_context %}
-                <button id="options-toggle" class="btn btn-light" type="button"
-                        aria-controls="options-panel" aria-expanded="false" popovertarget="options-panel">
-                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
-                    <span class="visually-hidden">Options</span>
-                </button>
-                <div id="options-panel" class="shadow p-3" popover>
-                    <h6 class="dropdown-header text-muted text-uppercase small mb-2">Options</h6>
-                    {% include "structure/layoutParts/optionsMenu.html.twig" %}
-                </div>
-                {% endif %}
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainnavigation" aria-controls="mainnavigation" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainnavigation">
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown nav-flyout">
+                        <a class="nav-link dropdown-toggle" href="https://docs.typo3.org/Home/Overview.html">
+                            <span class="nav-item-label">All documentation</span>
+                        </a>
+                        <button type="button" class="nav-dropdown-toggle" aria-expanded="false" aria-label="Show all documentation">
+                            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m4 6 4 4 4-4"></path></svg>
+                        </button>
+                        <div class="dropdown-menu flyout-menu">
+                            <div class="container">
+                                <all-documentations-menu
+                                    {%- if not isRenderedForDeployment() %} data-override-url="{{ getRelativePath('_resources/js/menu-proxy.php') }}"{% endif %}></all-documentations-menu>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    {# search.jsx takes over this item #}
+                    <li class="nav-item docs-search" id="global-search-root">
+                        <a class="nav-link" href="https://docs.typo3.org/search/">
+                            <span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg class="icon-color" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g fill="currentColor"><path d="M13.92 15c-.29 0-.56-.12-.76-.32l-2.89-2.88c-.98.68-2.16 1.04-3.36 1.04C3.65 12.85 1 10.2 1 6.92 1 3.65 3.65 1 6.92 1s5.92 2.65 5.92 5.92c0 1.19-.36 2.37-1.04 3.36l2.89 2.89c.19.19.31.47.31.76 0 .58-.49 1.07-1.08 1.07m-7-12.58c-2.48 0-4.5 2.02-4.5 4.5s2.02 4.5 4.5 4.5 4.5-2.02 4.5-4.5-2.02-4.5-4.5-4.5"/></g></svg></span></span>
+                            <span class="nav-item-label">Search</span>
+                        </a>
+                    </li>
+                    {# The options concern a page; the single page of the whole manual has none. #}
+                    {% if has_page_context %}
+                    <li class="nav-item dropdown dropdown-hover">
+                        <a class="nav-link dropdown-toggle" href="#" aria-expanded="false">
+                            <span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg class="icon-color" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g fill="currentColor"><path d="m14.413 9.393-.865-.5c.046-.291.077-.588.077-.893s-.031-.602-.078-.893l.865-.5a1 1 0 0 0 .366-1.366l-1-1.732a1 1 0 0 0-1.366-.366l-.86.497A5.6 5.6 0 0 0 10 2.748V2a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v.748a5.6 5.6 0 0 0-1.552.892l-.861-.497a1 1 0 0 0-1.366.366l-1 1.732a1 1 0 0 0 .366 1.366l.865.5c-.046.291-.077.588-.077.893s.031.602.078.893l-.865.5a1 1 0 0 0-.366 1.366l1 1.732a1 1 0 0 0 1.366.366l.861-.497c.461.376.985.676 1.551.892V14a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-.748a5.6 5.6 0 0 0 1.552-.892l.861.497a1 1 0 0 0 1.366-.366l1-1.732a1 1 0 0 0-.366-1.366m-1.5 2.598-1.515-.875A4.6 4.6 0 0 1 9 12.51V14H7v-1.49a4.6 4.6 0 0 1-2.398-1.394l-1.515.875-1-1.732 1.521-.878C3.47 8.942 3.375 8.484 3.375 8s.095-.942.233-1.381l-1.521-.878 1-1.732 1.515.875A4.6 4.6 0 0 1 7 3.49V2h2v1.49a4.6 4.6 0 0 1 2.398 1.394l1.515-.875 1 1.732-1.521.878c.138.439.233.897.233 1.381s-.095.942-.233 1.381l1.521.878z"/><path d="M8 5.875c1.172 0 2.125.953 2.125 2.125S9.172 10.125 8 10.125 5.875 9.172 5.875 8 6.828 5.875 8 5.875m0-1a3.125 3.125 0 1 0 0 6.25 3.125 3.125 0 0 0 0-6.25"/></g></svg></span></span>
+                            <span class="nav-item-label">Options</span>
+                        </a>
+                        <div class="dropdown-menu">
+                            {% include "structure/layoutParts/optionsMenu.html.twig" %}
+                        </div>
+                    </li>
+                    {% endif %}
+                </ul>
             </div>
         </div>
-    </div>
+    </nav>
+    <script src="{{ getRelativePath('_resources/hottie-ui/navbar.js') }}"></script>
+    {# Filled by search-form.js with the manual's path, read by SearchModal.jsx #}
+    <select id="searchscope" hidden aria-hidden="true">
+        <option value="">Search all</option>
+    </select>
 </header>

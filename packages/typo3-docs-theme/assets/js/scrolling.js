@@ -1,16 +1,4 @@
 document.addEventListener("DOMContentLoaded", function () {
-  // Cache header and scroll targets once — querying the DOM on every
-  // resize event would be expensive on pages with many elements
-  const header = document.querySelector("header");
-  const scrollTargets = document.querySelectorAll("[id]");
-  function adjustScrollMargin() {
-    const headerHeight = header ? header.offsetHeight : 80; // Default fallback
-    const value = `${headerHeight + 10}px`;
-    scrollTargets.forEach(el => {
-      el.style.scrollMarginTop = value;
-    });
-  }
-
   function scrollToAnchor(behavior = "smooth") {
     const hash = window.location.hash.substring(1); // Get anchor without #
     if (!hash) {
@@ -28,11 +16,11 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  adjustScrollMargin();
   setTimeout(() => scrollToAnchor("auto"), 100); // Slight delay for rendering
 
-  // A bare "#" is left to the browser, which jumps to the top of the page
-  document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(anchor => {
+  // A bare "#" is left to the browser, which jumps to the top of the page, and
+  // so are the skip links, as only the browser moves the focus along
+  document.querySelectorAll('a[href^="#"]:not([href="#"], .skip-links-link)').forEach(anchor => {
     anchor.addEventListener("click", function (e) {
       e.preventDefault();
       const targetId = this.getAttribute("href").substring(1);
@@ -42,20 +30,13 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   function scrollActiveMenuItemIntoView() {
-    const menuContainer = document.querySelector(".page-main-navigation nav");
-    const activeItem = menuContainer?.querySelector(".main_menu .active");
+    const menuContainer = document.querySelector(".docs-sidebar");
+    const activeItem = menuContainer?.querySelector('.nav-tree-link[aria-current="page"]');
     if (menuContainer && activeItem) {
-      menuContainer.scrollTop = activeItem.offsetTop - menuContainer.clientHeight / 2 + activeItem.clientHeight / 2;
+      const offset = activeItem.getBoundingClientRect().top - menuContainer.getBoundingClientRect().top;
+      menuContainer.scrollTop += offset - menuContainer.clientHeight / 2;
     }
   }
 
   scrollActiveMenuItemIntoView();
-
-  // Debounce resize to avoid running adjustScrollMargin on every
-  // pixel change while the user drags the window
-  let resizeTimer;
-  window.addEventListener("resize", () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(adjustScrollMargin, 100);
-  }, { passive: true });
 });

@@ -125,6 +125,20 @@ describe('version switcher', () => {
     expect(order).toEqual(['main', '14.0', '13.4.21', '13.4', '13.3']);
   });
 
+  it.each([
+    ['8.7', 'is-old', '8.7 (old)'],
+    ['14.3', 'is-current', '14.3'],
+    ['main', '', 'main'],
+  ])('shows whether %s is an old version', async (version, state, label) => {
+    const versions = versionList(['8.7', '13.4', '14.3', 'main']);
+    const count = setup(`https://docs.typo3.org/m/typo3/reference-typoscript/${version}/en-us/Index.html`, version, versions);
+
+    const selected = (await runAndWait(count)).find(option => option.selected);
+
+    expect(document.getElementById('versionSelect').className).toBe(state);
+    expect(selected.label).toBe(label);
+  });
+
   it('does not throw on pages without the version switcher (e.g. search results)', () => {
     // No #versionSelect / #languageSelect present. Before the guard, the first
     // versionSelect.getAttribute() call threw "Cannot read properties of null".

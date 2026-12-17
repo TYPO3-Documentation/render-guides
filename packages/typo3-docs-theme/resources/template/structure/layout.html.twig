@@ -16,62 +16,67 @@
     {% endblock %}
 </head>
 <body>
-<div class="page">
+<nav class="skip-links" aria-label="Skip links">
+    <p class="skip-links-label">Skip to</p>
+    <ul class="skip-links-list">
+        <li><a class="skip-links-link" href="#docs-content">Content</a></li>
+        {# A drawer on small screens, so there is nothing to skip to -#}
+        <li class="d-none d-lg-block"><a class="skip-links-link" href="#docs-navigation">Navigation</a></li>
+        <li><a class="skip-links-link" href="https://docs.typo3.org/search/" data-open-search>Search</a></li>
+        <li><a class="skip-links-link" href="#docs-footer">Footer</a></li>
+    </ul>
+</nav>
+<div class="page-wrapper">
     {% include "structure/layoutParts/pageHeader.html.twig" %}
-    <main class="page-main">
-        <div class="page-main-inner">
-            <div class="page-main-navigation">
-                <nav>
-
-                    <div id="toc-collapse">
-                        {% if env.projectNode.searchLink -%}
-                            <div class="toc-search" id="searchbox"
-                                 role="search">
-                                <form
-                                    action="{{ env.projectNode.genindexLink }}"
-                                    autocomplete="off" id="search-form"
-                                    method="get">
-                                    <input aria-label="Search this project"
-                                           class="form-control" id="searchinput"
-                                           name="q"
-                                           placeholder="Search this project"
-                                           type="text">
-                                    <input name="check_keywords" type="hidden"
-                                           value="yes">
-                                    <input name="area" type="hidden"
-                                           value="default">
-                                </form>
-                            </div>
-                        {% endif %}
-                        <div aria-label="main navigation" class="toc"
-                             role="navigation">
-                            {% block menu_doc %}
+    <div class="page-main">
+        {#- The band below the header, as on every site with hottie-ui: the trail of
+            the page, and the language and version of the manual. -#}
+        <div class="frame frame-layout-default frame-size-small frame-height-auto frame-background-lighter frame-no-backgroundimage frame-ruler-after frame-space-before-none frame-space-after-none">
+            <div class="frame-group-container frame-group-container-default">
+                <div class="frame-group-inner">
+                    <div class="frame-container frame-container-default">
+                        <div class="frame-inner docs-manual">
+                            {% block breadcrumb %}
                             {% endblock %}
+                            {% include "structure/navigation/navigationHeader.html.twig" %}
                         </div>
-                        {% if has_page_context %}
-                        <div class="toc-options d-lg-none">
-                            <p class="caption">Options</p>
-                            {% include "structure/layoutParts/optionsMenu.html.twig" %}
-                        </div>
-                        {% endif %}
                     </div>
-                </nav>
+                </div>
             </div>
-            <div class="page-main-content">
+        </div>
+        <div class="page-main-container">
+            <div class="page-main-sidebar docs-sidebar offcanvas-lg offcanvas-start" id="docs-navigation" tabindex="-1" aria-label="Contents">
+                <div class="offcanvas-header d-lg-none">
+                    <p class="offcanvas-title h5">Contents</p>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docs-navigation" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body docs-sidebar-body">
+                    {% if env.projectNode.searchLink -%}
+                        <form action="{{ env.projectNode.genindexLink }}" autocomplete="off" class="mb-4" id="search-form" method="get" role="search">
+                            <input aria-label="Search this project" class="form-control" id="searchinput" name="q" placeholder="Search this project" type="text">
+                            <input name="check_keywords" type="hidden" value="yes">
+                            <input name="area" type="hidden" value="default">
+                        </form>
+                    {% endif %}
+                    {% block menu_doc %}
+                    {% endblock %}
+                </div>
+            </div>
+            <main class="page-main-content" id="docs-content" tabindex="-1">
                 <div class="rst-content">
                     {%- if env.projectNode.nextLink %}
-                    <a accesskey="n" class="no-focus" href="{{ env.projectNode.nextLink }}" tabindex="-1"></a>
+                    <a accesskey="n" href="{{ env.projectNode.nextLink }}" tabindex="-1"></a>
                     {%- endif  %}
-                    {% block breadcrumb %}
+                    {% block page_actions %}
                     {% endblock %}
                     {% block body %}
                     {% endblock %}
                     {% block pager %}
                     {% endblock %}
                 </div>
-            </div>
+            </main>
         </div>
-    </main>
+    </div>
 
     {% include "structure/layoutParts/linkReferenceModal.html.twig" %}
     {% include "structure/layoutParts/generalModal.html.twig" %}

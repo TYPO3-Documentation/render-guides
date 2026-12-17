@@ -1,0 +1,15 @@
+{%- if node.name.namespaceNode %}{%- set fqn = '\\' ~ node.name.namespaceNode.name ~ '\\' ~ node.name.name -%}{% endif -%}
+<section class="reference-card"{% if not node.noindex %} id="{{ node.id }}"{% endif %}>
+    <div class="reference-card-head">
+        <code class="reference-card-name">{%- for modifier in node.modifiers -%}{{- renderNode(modifier) }}{{ ' ' -}}{%- endfor -%}<span class="text-muted">{{ node.type }}</span> {% include "body/directive/php/partials/fullyQualifiedName.html.twig" with {'className': node.name, 'fqn': fqn|default} %}{% if node.type == 'enum' and node.phpType %}: {{ node.phpType }}{% endif %}</code>
+        {% include "body/directive/php/partials/linkToSnippet.html.twig" %}
+    </div>
+    <div class="reference-card-body">
+        {% if node.name.namespaceNode %}
+            <dl class="fact-list is-aligned">
+                <div><dt>Fully qualified name</dt><dd>{% include "body/directive/php/partials/codeStyle.html.twig" with {'code': fqn} %}</dd></div>
+            </dl>
+        {% endif -%}
+        {{ renderNode(node.value) }}
+    </div>
+</section>

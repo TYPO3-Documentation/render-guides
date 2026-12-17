@@ -1,0 +1,9 @@
+<section class="reference-card"{% if not node.noindex %} id="{{ node.id }}"{% endif %}>
+    <div class="reference-card-head">
+        <code class="reference-card-name"><span class="text-muted">case</span> {{ renderNode(node.memberName) }}{% if node.backedValue %}: {{ node.backedValue }}{% endif %}</code>
+        {% include "body/directive/php/partials/linkToSnippet.html.twig" %}
+    </div>
+    <div class="reference-card-body">
+        {{ renderNode(node.value) }}
+    </div>
+</section>

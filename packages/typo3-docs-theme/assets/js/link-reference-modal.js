@@ -116,8 +116,8 @@
       const item = event.relatedTarget;
       const section = item.closest('section');
       const rstAnchor = item.dataset.id ? item.dataset.id : (section ? section.dataset.rstAnchor : null);
-      const headerElement = item.closest('h1, h2, h3, h4, h5, h6, dt');
-      const headerText = headerElement ? headerElement.innerText.replace(/^\s+|\s+$/ug, '') : '';
+      const headerElement = item.closest('h1, h2, h3, h4, h5, h6, .reference-card-head');
+      const headerText = headerElement ? (headerElement.querySelector('.reference-card-name') ?? headerElement).innerText.replace(/^\s+|\s+$/ug, '') : '';
       const rstLinkData = item.dataset.rstcode;
       const header = item.title;
 

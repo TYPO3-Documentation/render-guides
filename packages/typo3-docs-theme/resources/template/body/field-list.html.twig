@@ -1,15 +1,16 @@
-<dl class="field-list simple {{ node.classesString }}">
+<dl class="fact-list is-aligned {{ node.classesString }}">
     {% for item in node.children %}
-        <dt class="field-odd">{{ item.term }}</dt>
-
-        <dd class="field-odd">
-            {% if item.children %}
-                {%- for definition in item.children -%}
-                    {{ renderNode(definition) }}
-                {%- endfor -%}
-            {% else %}
-                &nbsp;
-            {% endif %}
-        </dd>
+        <div>
+            <dt>{{ item.term }}</dt>
+            <dd>
+                {% if item.children %}
+                    {%- for definition in item.children -%}
+                        {{ renderNode(definition) }}
+                    {%- endfor -%}
+                {% else %}
+                    &nbsp;
+                {% endif %}
+            </dd>
+        </div>
     {% endfor %}
 </dl>

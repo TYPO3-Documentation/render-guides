@@ -1,8 +1,5 @@
 /**
- * Print
- *
- * Removes the page chrome (sticky header, navigation, footer, interactive
- * controls) and lets the content span the full page width.
+ * Removes the page chrome and lets the content span the full page width.
  */
 @media print {
     @page {
@@ -10,31 +7,36 @@
         margin: 10mm;
     }
 
-    .page-topbar,
     .page-header,
+    .docs-sidebar,
+    .docs-manual-switch,
+    .docs-page-actions,
     .pagination,
     .page-footer,
-    .headerlink,
-    .contents-wrapper {
-        display: none;
+    .heading-anchor,
+    .contents-wrapper,
+    .code-block-action,
+    .code-copy-button {
+        display: none !important;
+    }
+
+    .page-main-container {
+        display: block;
+        max-width: none;
+        padding: 0;
     }
 
     .page-main-content {
         padding: 0;
     }
 
-    .rst-content section:first-child {
-        margin-top: 0;
-    }
-
     // Paper cannot unfold: print every line of a folded code block.
 
-    .code-block-folded .code-fold:not(.is-open) {
+    .code-block.is-folded .code-fold:not(.is-open) {
         display: inline;
     }
 
-    .code-block-folded .code-fold-toggle,
-    .code-block-unfold {
+    .code-block.is-folded .code-fold-toggle {
         display: none !important;
     }
 }

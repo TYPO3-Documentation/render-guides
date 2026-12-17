@@ -1,0 +1,14 @@
+<section class="reference-card"{% if not node.noindex %} id="{{ node.id }}"{% endif %}>
+    <div class="reference-card-head">
+        <code class="reference-card-name">{%- for modifier in node.modifiers -%}{{- renderNode(modifier) }}{{ ' ' -}}{%- endfor -%}{% include "body/directive/php/partials/method/methodName.html.twig" with {'methodName': node.methodName} %}</code>
+        {% include "body/directive/php/partials/linkToSnippet.html.twig" %}
+    </div>
+    <div class="reference-card-body">
+        {{ renderNode(node.value) }}
+        {%- if node.returnsDescription %}
+            <dl class="fact-list is-aligned">
+                <div><dt>Returns</dt><dd>{{ renderNode(node.returnsDescription) }}</dd></div>
+            </dl>
+        {% endif -%}
+    </div>
+</section>

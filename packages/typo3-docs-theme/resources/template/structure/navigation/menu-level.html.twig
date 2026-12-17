@@ -1,11 +1,16 @@
-<li class="{%- if menu.currentPath == entry.url %} current {%- endif -%}{% if entry.url in menu.rootlinePaths %} active {%- endif -%}" role="menuitem">
-    <a href="{{ renderLink(menuEntry.url) }}"
-       {%- if menu.currentPath == entry.url %} aria-current="page" {%- endif -%}>
-        {{ replaceLineBreakOpportunityTags(renderPlainText(menuEntry.value)) }}
-    </a>
-
+{%- set isOpen = entry.url in menu.rootlinePaths -%}
+<li>
+    <div class="nav-tree-row">
+        <a class="nav-tree-link{% if isOpen %} is-active{% endif %}" href="{{ renderLink(menuEntry.url) }}"
+           {%- if menu.currentPath == entry.url %} aria-current="page" {%- endif -%}>
+            {{- replaceLineBreakOpportunityTags(renderPlainText(menuEntry.value)) -}}
+        </a>
+        {%- if menuEntry.children|length %}
+            <button type="button" class="nav-tree-toggle" aria-expanded="{{ isOpen ? 'true' : 'false' }}" aria-label="Pages below {{ renderPlainText(menuEntry.value) }}"><span class="icon"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M9.586 8 6.05 11.536l.707.707L11 8 6.757 3.757l-.707.707z"/></svg></span></button>
+        {%- endif -%}
+    </div>
     {%- if menuEntry.children|length %}
-        <ul class="menu-level-{{ menuEntry.level }}">
+        <ul class="nav-tree-list">
             {%- for entry in menuEntry.children -%}
                 {% include "structure/navigation/menu-level.html.twig" with {
                     menu: node,

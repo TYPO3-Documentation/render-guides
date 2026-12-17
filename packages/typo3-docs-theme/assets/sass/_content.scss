@@ -1,0 +1,236 @@
+// What the directives and text roles of reStructuredText bring along
+
+.rst-content {
+    // Headings and lists are full of class names, longer than a phone is wide
+    overflow-wrap: break-word;
+
+    section {
+        margin-top: var(--space-8);
+
+        &:first-child {
+            margin-top: 0;
+        }
+    }
+
+    .reference-card {
+        margin-top: 0;
+    }
+
+    // Several paragraphs, lists or code in one notice, table cell or fact
+
+    :is(.notice-body, .docs-sidebox) > * + * {
+        margin-top: var(--space-2);
+    }
+
+    :is(.notice-body, .docs-sidebox, td, th, dd, li, figcaption, blockquote > div, .accordion-body, .tab-pane, .card-text) > :last-child {
+        margin-bottom: 0;
+    }
+
+    .file-tree-label {
+        min-width: 0;
+
+        p {
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .code-inline:is(.file, .path) {
+            padding: 0;
+            background: none;
+        }
+    }
+
+    // A long class name in a cell breaks instead of widening the page
+
+    :is(td, dd, p, li) > a {
+        overflow-wrap: anywhere;
+    }
+
+    // hottie-ui marks links in paragraphs only, RST puts them anywhere
+
+    :is(td, dd, dt, li, figcaption) a:not([class]),
+    .line > a:not([class]),
+    section > div:not([class]) > a:not([class]),
+    section > :is(h1, h2, h3, h4, h5, h6) > a:not([class]) {
+        font-weight: var(--weight-medium);
+        text-decoration: underline 2px var(--bs-primary);
+        text-underline-offset: 2px;
+
+        &:hover {
+            text-decoration-color: currentcolor;
+        }
+    }
+
+    section > :is(h1, h2, h3, h4, h5, h6) > a:not([class]) {
+        font-weight: inherit;
+    }
+
+    [id] {
+        scroll-margin-top: var(--space-3);
+    }
+
+    //
+    // Images
+    //
+
+    img,
+    object {
+        max-width: 100%;
+        height: auto;
+    }
+
+    figure:not(.code-block) {
+        margin: 0 0 var(--space-5);
+    }
+
+    figcaption:not(.code-block-head) {
+        margin-top: var(--space-2);
+        color: var(--text-muted);
+        font-size: var(--text-sm);
+    }
+
+    figure:is(.float-start, .float-left, .float-end, .float-right) {
+        max-width: 50%;
+    }
+
+    :is(img, figure) {
+
+        &.float-start,
+        &.float-left {
+            float: left;
+            margin: 0 var(--space-4) var(--space-4) 0;
+        }
+
+        &.float-end,
+        &.float-right {
+            float: right;
+            margin: 0 0 var(--space-4) var(--space-4);
+        }
+
+        &.align-center {
+            display: block;
+            margin-inline: auto;
+        }
+        @media (max-width: 575.98px) {
+
+            // !important: the utilities of Bootstrap carry it
+
+            &:is(.float-start, .float-left, .float-end, .float-right) {
+                float: none !important;
+                max-width: 100%;
+                margin-inline: 0;
+            }
+        }
+    }
+
+    .card-header + .card-img-top {
+        border-radius: 0;
+    }
+
+    figure.uml-diagram {
+        overflow: auto;
+    }
+
+    //
+    // Text
+    //
+
+    blockquote {
+        margin: 0 0 var(--space-4);
+        padding: var(--space-1) var(--space-5);
+        border-left: 3px solid var(--line-strong);
+        color: var(--text-muted);
+
+        .attribution {
+            font-size: var(--text-sm);
+        }
+    }
+
+    dl:not(.fact-list) dd {
+        margin-left: var(--space-6);
+    }
+
+    .line-block > .line-block {
+        margin-left: var(--space-6);
+    }
+
+    .guilabel {
+        padding: 0.1em 0.4em;
+        border: 1px solid var(--line-strong);
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        font-size: 0.875em;
+        font-weight: var(--weight-semibold);
+    }
+
+    .composer-link {
+        text-decoration: underline dotted;
+    }
+
+    .invalid-link {
+        background: var(--surface-2);
+        text-decoration: underline dotted;
+    }
+
+    .rubric {
+        font-weight: var(--weight-bold);
+    }
+
+    .collapsed-section-content {
+        display: none !important;
+    }
+
+    //
+    // Tables
+    //
+
+    .table-responsive {
+        // Holds what is positioned in a cell, which would widen the page
+        position: relative;
+        margin-bottom: var(--space-4);
+
+        > .table {
+            margin-bottom: 0;
+        }
+    }
+
+    .table.break-none :is(td, th) {
+        white-space: nowrap;
+    }
+
+    .table.break-word :is(td, th) {
+        overflow-wrap: anywhere;
+    }
+}
+
+.tab-content {
+    margin-bottom: var(--space-4);
+    padding: var(--space-4) 0 0;
+}
+
+// Beside the text, below it on a phone
+
+.docs-sidebox {
+    margin-bottom: var(--space-4);
+    padding: var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--bs-lighter);
+    font-size: var(--text-sm);
+    @media (min-width: 576px) {
+        float: right;
+        width: 18rem;
+        margin-left: var(--space-4);
+    }
+}
+
+.docs-glossary-index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin-bottom: var(--space-6);
+}
+
+.file-tree-row > .icon {
+    align-items: center;
+}

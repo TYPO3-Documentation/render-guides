@@ -12,32 +12,30 @@ const Icon = ({ type }) => {
 const ScopeContent = ({ scopes, title, type, packageName, titleIsHtml }) => {
     if (scopes?.length > 0) {
         return (
-            <>
-                <div className='suggest-row__scope'>
-                    {scopes.map(({ title: scopeName, type }) => (
-                        <>
-                            <p className="suggest-row__scope-type">{type && `${type}:`}</p>
-                            {scopeName && <p className="suggest-row__scope-name">{scopeName}</p>}
-                        </>
-                    ))}
-                    <p className="suggest-row__title">{title}</p>
-                </div>
-            </>
+            <span className="search-field-label">
+                {scopes.map(({ title: scopeName, type }, index) => (
+                    <React.Fragment key={index}>
+                        <span className="search-field-key">{type && `${type}: `}</span>
+                        {scopeName}{' '}
+                    </React.Fragment>
+                ))}
+                <span className="suggest-row__title">{title}</span>
+            </span>
         );
     }
 
     return (
-        <div className='suggest-row__scope' title={`${title}${packageName ? ` (${packageName})` : ''}`}>
-            <p className="suggest-row__scope-type">{type && `${type}:`}</p>
+        <span className="search-field-label" title={`${title}${packageName ? ` (${packageName})` : ''}`}>
+            {type && <span className="search-field-key">{type}: </span>}
             {titleIsHtml
-                ? <p className="suggest-row__title" dangerouslySetInnerHTML={{ __html: sanitizeHighlight(title) }} />
-                : <p className="suggest-row__title">{title}</p>}
-            {packageName && <p className="suggest-row__description">({packageName})</p>}
-        </div>
+                ? <span className="suggest-row__title" dangerouslySetInnerHTML={{ __html: sanitizeHighlight(title) }} />
+                : <span className="suggest-row__title">{title}</span>}
+        </span>
     );
 };
 
 const SuggestRow = forwardRef(({
+    id,
     title,
     packageName,
     scopes,
@@ -58,15 +56,18 @@ const SuggestRow = forwardRef(({
 
     return (
         <a
+            id={id}
+            role="option"
+            aria-selected={isActive}
             onClick={handleOnClick}
             ref={ref}
             href={href}
-            className={`suggest-row ${isActive ? 'suggest-row--active' : ''}`}
+            className={`search-field-option ${isActive ? 'is-active' : ''}`}
         >
-            <div className="suggest-row__icon">
+            <span className="search-field-option-icon" aria-hidden="true">
                 <Icon type={icon} />
-            </div>
-            <div className="suggest-row__content">
+            </span>
+            <span className="search-field-option-body">
                 <ScopeContent
                     scopes={scopes}
                     title={title}
@@ -74,8 +75,9 @@ const SuggestRow = forwardRef(({
                     packageName={packageName}
                     titleIsHtml={titleIsHtml}
                 />
-            </div>
-            {tooltip && <p className="suggest-row__tooltip">{tooltip}</p>}
+                {packageName && <span className="search-field-meta">{packageName}</span>}
+            </span>
+            {tooltip && <span className="docs-search-tooltip">{tooltip}</span>}
         </a>
     );
 });

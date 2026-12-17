@@ -450,7 +450,6 @@ return static function (ContainerConfigurator $container): void {
             ['typoscript', __DIR__ . '/../languages/typoscript.json'],
             ['rst', __DIR__ . '/../languages/rst.json'],
         ])
-        ->arg('$classes', 'code-block')
         ->tag('twig.extension')
         ->autowire()
 

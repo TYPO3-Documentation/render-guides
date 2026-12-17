@@ -9,7 +9,7 @@
     entries and references are built from it, and moving the section's name must
     not take a name off the page. -#}
 {%- set anchorId = getAnchorIdOfSection(node) -%}
-<section class="section{% if node.classes %} {{ node.classesString }}{% endif %}" id="{{ anchorId ?: node.title.id }}"
+<section{% if node.classes %} class="{{ node.classesString }}"{% endif %} id="{{ anchorId ?: node.title.id }}"
          {%- if anchorId %} data-rst-anchor="{{ anchorId }}"{% endif %}
 >{{ (anchorId and anchorId != node.title.id ? '<a id="' ~ node.title.id ~ '"></a>' : '')|raw }}
     {% for childNode in node.children %}

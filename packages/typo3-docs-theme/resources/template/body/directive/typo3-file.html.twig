@@ -1,58 +1,34 @@
 <section data-search-title="{{ node.composerPath }}{{ node.plainContent }}"
          data-search-id="{{ node.anchor }}"
          data-search-facet="file"
-         class="confval-section"
+         class="reference-card"
+         {%- if not node.noindex %} id="{{ node.anchor }}"{% endif %}
 >
-    <h3 class="sr-only">{{ node.composerPath }}{{ node.plainContent }}</h3>
-    <dl class="confval">
-        <dt{% if not node.noindex %} id="{{ node.anchor }}"{% endif %}
-            class="d-flex justify-content-between">
-            <div class="confval-header">
-                <code class="sig-name descname"><span
-                        class="pre">{{ replaceLineBreakOpportunityTags(node.plainContent) }}</span></code>
-                {% if not node.noindex %}
-                    <a class="headerlink" href="#{{ node.anchor }}"
-                       data-bs-toggle="modal"
-                       data-bs-target="#linkReferenceModal"
-                       data-id="{{ node.anchor }}"
-                       data-rstCode="{{ getRstCodeForLink(node) }}"
-                       title="Reference this file definition"><i
-                            class="fa-solid fa-paragraph"></i></a>
-                {% else %}
-                    <span class="headerNoindex"
-                          title="This file definition cannot be linked directly. Consider to link to the section above."><i
-                            class="fa-solid fa-link-slash"></i></span>
-                {% endif -%}
-            </div>
-        </dt>
-        <dd>
-            <dl class="field-list simple">
-                {% if node.scope %}
-                    <dt class="field-even">Scope</dt>
-                    <dd class="field-even">{{ node.scope }}</dd>
-                {% endif -%}
-                {% if node.composerPathPrefix or node.composerPath %}
-                    <dt class="field-even">Path (Composer)</dt>
-                    <dd class="field-even">{{ node.composerPathPrefix }}{{ node.composerPath }}{{ node.plainContent }}</dd>
-                {% endif -%}
-                {%- if node.classicPathPrefix or node.classicPath %}
-                    <dt class="field-odd">Path (Classic)</dt>
-                    <dd class="field-odd">{{ node.classicPathPrefix }}{{ node.classicPath }}{{ node.plainContent }}</dd>
-                {% endif -%}
-                {% if node.configuration %}
-                    <dt class="field-odd">Configuration</dt>
-                    <dd class="field-odd">{{ renderNode(node.configuration) }}</dd>
-                {% endif -%}
-                {% if node.command %}
-                    <dt class="field-odd">Command</dt>
-                    <dd class="field-odd">{{ renderNode(node.command) }}</dd>
-                {% endif -%}
-            </dl>
-            {% if node.description %}
-            <div class="confval-description">
-                {{ renderNode(node.description) }}
-            </div>
+    <h3 class="visually-hidden">{{ node.composerPath }}{{ node.plainContent }}</h3>
+    <div class="reference-card-head">
+        <code class="reference-card-name">{{ replaceLineBreakOpportunityTags(node.plainContent) }}</code>
+        {% include "body/directive/partials/anchor-link.html.twig" with {anchor: node.anchor, noindex: node.noindex, rstCode: getRstCodeForLink(node), title: 'Reference this file definition'} only %}
+    </div>
+    <div class="reference-card-body">
+        <dl class="fact-list is-aligned">
+            {% if node.scope %}
+                <div><dt>Scope</dt><dd>{{ node.scope }}</dd></div>
             {% endif -%}
-        </dd>
-    </dl>
+            {% if node.composerPathPrefix or node.composerPath %}
+                <div><dt>Path (Composer)</dt><dd>{{ node.composerPathPrefix }}{{ node.composerPath }}{{ node.plainContent }}</dd></div>
+            {% endif -%}
+            {%- if node.classicPathPrefix or node.classicPath %}
+                <div><dt>Path (Classic)</dt><dd>{{ node.classicPathPrefix }}{{ node.classicPath }}{{ node.plainContent }}</dd></div>
+            {% endif -%}
+            {% if node.configuration %}
+                <div><dt>Configuration</dt><dd>{{ renderNode(node.configuration) }}</dd></div>
+            {% endif -%}
+            {% if node.command %}
+                <div><dt>Command</dt><dd>{{ renderNode(node.command) }}</dd></div>
+            {% endif -%}
+        </dl>
+        {% if node.description %}
+            {{ renderNode(node.description) }}
+        {% endif -%}
+    </div>
 </section>

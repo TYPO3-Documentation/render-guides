@@ -1,7 +1,9 @@
 {%- set markdownAlternate = markdownAlternate() -%}
 {%- set canonical = pagePermalink() -%}
 <link href="http://purl.org/dc/elements/1.1/" rel="schema.dc">
+<link href="{{ getRelativePath('_resources/hottie-ui/app.css') }}" rel="stylesheet">
 <link href="{{ getRelativePath('_resources/css/theme.css') }}" rel="stylesheet">
+<script defer src="{{ getRelativePath('_resources/hottie-ui/app.js') }}"></script>
 <link href="https://docs.typo3.org/search/" rel="search" title="Search">
 {% if canonical %}<link href="{{ canonical }}" rel="canonical">
 {% endif %}{% if markdownAlternate %}<link href="{{ markdownAlternate }}" rel="alternate" title="Markdown" type="text/markdown">
