@@ -65,15 +65,6 @@
         font-weight: inherit;
     }
 
-    .contents-wrapper a:not([class]) {
-        font-weight: inherit;
-        text-decoration: none;
-
-        &:hover {
-            text-decoration: underline;
-        }
-    }
-
     [id] {
         scroll-margin-top: var(--space-3);
     }

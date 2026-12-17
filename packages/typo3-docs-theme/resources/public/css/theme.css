@@ -254,13 +254,6 @@ a.search-field-option:hover {
 .rst-content section > :is(h1, h2, h3, h4, h5, h6) > a:not([class]) {
   font-weight: inherit;
 }
-.rst-content .contents-wrapper a:not([class]) {
-  font-weight: inherit;
-  text-decoration: none;
-}
-.rst-content .contents-wrapper a:not([class]):hover {
-  text-decoration: underline;
-}
 .rst-content [id] {
   scroll-margin-top: var(--space-3);
 }
