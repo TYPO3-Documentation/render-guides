@@ -3,6 +3,12 @@
 # auto-merge for a patch or minor bump. check-built-assets.yaml is the actual
 # gate; this only saves the manual rebuild.
 #
+# GitHub blocks pull_request_target in public repositories by default since
+# 2026-12-02. The repository Actions policy "Allow pull_request_target for
+# Dependabot workflows" (Settings > Actions > Policies) allows the event for
+# this file and pr-auto-merge.yaml. Without it every run ends in
+# startup_failure. Renaming either file means updating the policy too.
+#
 # pull_request_target runs with the base repository's secrets, so:
 #   - only Dependabot's own pushes trigger a build, of the exact head SHA
 #   - the build refuses a PR that changes more than package(-lock).json

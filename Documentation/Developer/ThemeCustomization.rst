@@ -88,6 +88,13 @@ to the Dependabot branch if it changed anything, and then enables auto-merge for
 a patch or minor bump, so no manual rebuild is required there. A rebuild that
 fails leaves the pull request open without auto-merge.
 
+The ``dependabot-rebuild-assets`` and the Dependabot auto-merge workflow use
+the ``pull_request_target`` event. GitHub blocks this event in public
+repositories by default since 2 December 2026, so a repository Actions policy
+(Settings > Actions > Policies) allows it for these two workflow files. Without
+that policy every run of the two workflows ends in a startup failure, and
+Dependabot pull requests for the theme need a manual rebuild again.
+
 
 ..  _Bootstrap: https://getbootstrap.com/
 ..  _phpDocumentor/guides: https://github.com/phpDocumentor/guides
