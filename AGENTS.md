@@ -119,7 +119,8 @@ Composer resolves for the PHP version in `config.platform.php` of the root
 version. `phpdocumentor/dev-server` also requires `ext-inotify` and
 `ext-pcntl`, so on a host without them `composer update` stops. Add
 `--ignore-platform-req=ext-inotify --ignore-platform-req=ext-pcntl` to every
-`composer update`. The `Makefile` installs with `--ignore-platform-reqs`.
+`composer update`, `require`, `remove` and `install`. The `Makefile` installs
+with `--ignore-platform-reqs`.
 Without Composer on the host, run each `composer` command through the image
 that the `Makefile` uses, and keep the flags, because that image lacks both
 extensions as well:
