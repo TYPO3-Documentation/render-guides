@@ -145,3 +145,16 @@ Branch from a freshly fetched `origin/main` and name the branch `task/<what>`.
 
 Pull requests into `main` go through a merge queue — use **Merge when ready**
 rather than merging directly. See `Documentation/Developer/Contributing.rst`.
+
+The queue squashes each pull request into one commit on `main`. GitHub
+builds its message from the pull request: the title, followed by
+` (#<number>)`, becomes the summary line, and the description becomes the
+body. Below the description, GitHub appends a `---------` line, the
+`Signed-off-by:` lines of the branch's commits, and a `Co-authored-by:`
+line for each other author of those commits; the rest of those commit
+messages is lost. So write the description as a commit body that ends with
+the trailers above, and keep the trailers of the branch's commits correct
+as well. Keep every line of the description at 74 characters or fewer, and
+the title at 66 or fewer, so that the summary line with the number still
+fits in 74. The `commit-msg` hook in `tools/githook-templates/` prints a
+warning for longer lines in local commits, but it does not stop the commit.
