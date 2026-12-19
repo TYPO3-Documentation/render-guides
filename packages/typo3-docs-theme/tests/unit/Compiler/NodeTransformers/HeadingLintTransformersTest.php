@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use phpDocumentor\Guides\Compiler\CompilerContextInterface;
+use phpDocumentor\Guides\Nodes\CollectionNode;
 use phpDocumentor\Guides\Nodes\InlineCompoundNode;
 use phpDocumentor\Guides\Nodes\Inline\EmphasisInlineNode;
 use phpDocumentor\Guides\Nodes\Inline\HyperLinkNode;
@@ -88,6 +89,19 @@ final class HeadingLintTransformersTest extends TestCase
     }
 
     #[Test]
+    public function skippedLevelRuleFindsSectionsInsideOtherNodes(): void
+    {
+        $logger = self::spyLogger();
+        $transformer = new SkippedHeadingLevelLintTransformer(new Typo3DocsThemeSettings(['lint' => 'true']), $logger);
+
+        $section = self::section('Parent heading', 1);
+        $section->addChildNode(new CollectionNode([self::section('Included heading', 3)]));
+        $transformer->enterNode($section, self::createMock(CompilerContextInterface::class));
+
+        self::assertCount(1, $logger->warnings);
+    }
+
+    #[Test]
     public function sentenceCaseRuleIgnoresLiteralsAndLinkTexts(): void
     {
         $logger = self::spyLogger();
@@ -136,6 +150,21 @@ final class HeadingLintTransformersTest extends TestCase
         $transformer->enterNode(self::inlineSection([
             new PlainTextInlineNode('The value '),
             new LiteralInlineNode('Non-Composer mode'),
+        ]), self::createMock(CompilerContextInterface::class));
+
+        self::assertCount(0, $logger->warnings);
+    }
+
+    #[Test]
+    public function anEllipsisPhraseDoesNotMatchALiteral(): void
+    {
+        $logger = self::spyLogger();
+        $transformer = new LintDiscouragedPhrasesTransformer(new Typo3DocsThemeSettings(['lint' => 'true', 'lint_discouraged_phrases' => '…']), $logger);
+
+        $transformer->enterNode(self::inlineSection([
+            new PlainTextInlineNode('Setting the '),
+            new LiteralInlineNode('foo'),
+            new PlainTextInlineNode(' option'),
         ]), self::createMock(CompilerContextInterface::class));
 
         self::assertCount(0, $logger->warnings);

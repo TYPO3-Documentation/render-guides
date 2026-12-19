@@ -14,6 +14,8 @@ declare(strict_types=1);
 namespace T3Docs\Typo3DocsTheme\Compiler\NodeTransformers;
 
 use phpDocumentor\Guides\Compiler\CompilerContextInterface;
+use phpDocumentor\Guides\Nodes\CompoundNode;
+use phpDocumentor\Guides\Nodes\Node;
 use phpDocumentor\Guides\Nodes\SectionNode;
 
 use function sprintf;
@@ -26,7 +28,9 @@ use function sprintf;
  * the styles first appear, and nests a deeper section directly into the
  * current one, however much deeper it is. A skip therefore shows in the tree
  * as a child section more than one level below its parent, and the page
- * renders an <h3> right after an <h1>.
+ * renders an <h3> right after an <h1>. The sections of an included file sit
+ * in a collection node inside the section, so the search for child sections
+ * goes through every node that is not a section itself.
  */
 final class SkippedHeadingLevelLintTransformer extends AbstractHeadingLintTransformer
 {
@@ -39,11 +43,7 @@ final class SkippedHeadingLevelLintTransformer extends AbstractHeadingLintTransf
     {
         $level = $section->getTitle()->getLevel();
 
-        foreach ($section->getChildren() as $child) {
-            if (!$child instanceof SectionNode) {
-                continue;
-            }
-
+        foreach ($this->childSections($section) as $child) {
             $childLevel = $child->getTitle()->getLevel();
             if ($childLevel <= $level + 1) {
                 continue;
@@ -59,6 +59,24 @@ final class SkippedHeadingLevelLintTransformer extends AbstractHeadingLintTransf
                 ),
                 $compilerContext->getLoggerInformation(),
             );
+        }
+    }
+
+    /**
+     * The sections directly below $node, also those wrapped in other nodes,
+     * such as the collection an include directive produces.
+     *
+     * @param CompoundNode<Node> $node
+     * @return iterable<SectionNode>
+     */
+    private function childSections(CompoundNode $node): iterable
+    {
+        foreach ($node->getChildren() as $child) {
+            if ($child instanceof SectionNode) {
+                yield $child;
+            } elseif ($child instanceof CompoundNode) {
+                yield from $this->childSections($child);
+            }
         }
     }
 }

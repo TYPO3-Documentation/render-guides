@@ -49,8 +49,11 @@ use function trim;
  */
 abstract class AbstractHeadingLintTransformer implements NodeTransformer
 {
-    /** Stands for a literal, text role or link; contains no letter, so no rule matches it. */
-    private const PLACEHOLDER = '\u{2026}';
+    /**
+     * Stands for a literal, text role or link. A private-use character: it is
+     * no letter, and no manual can list it as a phrase or a word.
+     */
+    private const PLACEHOLDER = "\u{E000}";
 
     public function __construct(
         protected readonly Typo3DocsThemeSettings $themeSettings,
