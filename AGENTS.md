@@ -120,6 +120,11 @@ version. `phpdocumentor/dev-server` also requires `ext-inotify` and
 `ext-pcntl`, so on a host without them `composer update` stops. Add
 `--ignore-platform-req=ext-inotify --ignore-platform-req=ext-pcntl` to every
 `composer update`. The `Makefile` installs with `--ignore-platform-reqs`.
+Without Composer on the host, run each `composer` command through the image
+that the `Makefile` uses, and keep the flags, because that image lacks both
+extensions as well:
+
+    docker run -i --rm --user $(id -u):$(id -g) -v$PWD:/app composer:2 composer …
 
 **Update only the packages the change is about.** `composer update <package>
 -W` moves that package and its dependencies, root requirements included. A
@@ -135,6 +140,7 @@ appears in other files, such as the Docker images, the CI workflows,
 `phpstan.neon` and `.ddev/config.yaml`. `git show --stat 388892f0` lists the
 files that the raise to PHP 8.4 changed. Not every change in that commit is a
 version string.
+
 `composer update --lock` moves no package: it rewrites the hash and refreshes
 package metadata such as mirrors and URLs.
 
