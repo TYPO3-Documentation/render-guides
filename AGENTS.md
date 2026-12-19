@@ -114,7 +114,7 @@ renders Markdown beside the HTML.
 
 ## Updating dependencies
 
-Composer resolves for PHP 8.2.28, the `config.platform.php` in the root
+Composer resolves for the PHP version in `config.platform.php` of the root
 `composer.json`, whichever PHP runs it. `config.platform` fixes only the PHP
 version. `phpdocumentor/dev-server` also requires `ext-inotify` and
 `ext-pcntl`, so on a host without them `composer update` stops. Add
@@ -125,10 +125,11 @@ version. `phpdocumentor/dev-server` also requires `ext-inotify` and
 -W` moves that package and its dependencies, root requirements included. A
 full `composer update` moves everything, and a new `phpdocumentor/guides` can
 change the rendered output and with it the integration fixtures of a pull
-request that is about something else. A full update is right when the PHP
-floor changes: raise `require.php` and `config.platform.php` together, then
-update everything. `composer update --lock` moves no package: it rewrites the
-hash and refreshes package metadata such as mirrors and URLs.
+request that is about something else. This also applies when the PHP floor
+changes: raise `require.php` and `config.platform.php` together, and update
+only the packages that the new floor makes necessary. Raise other requirements
+in a change of their own. `composer update --lock` moves no package: it
+rewrites the hash and refreshes package metadata such as mirrors and URLs.
 
 **Resolve a conflict in `composer.lock` by resolving again, not by editing
 it.** During a rebase `--ours` is the branch you rebase onto, so take its lock
