@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use phpDocumentor\Guides\Compiler\CompilerContextInterface;
-use phpDocumentor\Guides\Nodes\AnchorNode;
 use phpDocumentor\Guides\Nodes\InlineCompoundNode;
 use phpDocumentor\Guides\Nodes\Inline\PlainTextInlineNode;
 use phpDocumentor\Guides\Nodes\SectionNode;
@@ -12,8 +11,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\AbstractLogger;
-use T3Docs\Typo3DocsTheme\Compiler\NodeTransformers\MissingAnchorHeadingLintTransformer;
 use T3Docs\Typo3DocsTheme\Compiler\NodeTransformers\SentenceCaseHeadingLintTransformer;
+use T3Docs\Typo3DocsTheme\Compiler\NodeTransformers\SkippedHeadingLevelLintTransformer;
 use T3Docs\Typo3DocsTheme\Settings\Typo3DocsThemeSettings;
 
 final class HeadingLintTransformersTest extends TestCase
@@ -45,37 +44,43 @@ final class HeadingLintTransformersTest extends TestCase
         yield 'default proper nouns are allowed' => [['lint' => 'true'], 'Using Composer and Docker together', false];
         yield 'custom allow list is honoured' => [['lint' => 'true', 'lint_heading_allowed_words' => 'Foo, Bar'], 'The Foo and Bar widgets', false];
         yield 'single word heading' => [['lint' => 'true'], 'Installation', false];
+        yield 'punctuation does not hide a word' => [['lint' => 'true'], 'Installing the Extension Manager?', true];
+        yield 'word before a colon counts' => [['lint' => 'true'], 'Configuring the Extension Manager: basic setup', true];
+        yield 'non-ASCII capitals count' => [['lint' => 'true'], 'Die Übersicht Über alles', true];
+        yield 'allow list matches non-ASCII words' => [['lint' => 'true', 'lint_heading_allowed_words' => 'Übersicht, Über'], 'Die Übersicht Über alles', false];
         yield 'disabled by default' => [[], 'Installing the Extension Manager', false];
     }
 
     /**
      * @param array<string, string> $settings
+     * @param list<int>             $childLevels
      */
     #[Test]
-    #[DataProvider('missingAnchorProvider')]
-    public function missingAnchorRuleFlagsUnanchoredSubHeadings(array $settings, int $level, bool $withAnchor, bool $expectWarning): void
+    #[DataProvider('skippedLevelProvider')]
+    public function skippedLevelRuleFlagsChildSectionsTooDeep(array $settings, int $level, array $childLevels, int $expectedWarnings): void
     {
         $logger = self::spyLogger();
-        $transformer = new MissingAnchorHeadingLintTransformer(new Typo3DocsThemeSettings($settings), $logger);
+        $transformer = new SkippedHeadingLevelLintTransformer(new Typo3DocsThemeSettings($settings), $logger);
 
-        $section = self::section('Some Heading', $level);
-        if ($withAnchor) {
-            $section->addChildNode(new AnchorNode('some-label'));
+        $section = self::section('Parent heading', $level);
+        foreach ($childLevels as $childLevel) {
+            $section->addChildNode(self::section('Child heading', $childLevel));
         }
         $transformer->enterNode($section, self::createMock(CompilerContextInterface::class));
 
-        self::assertCount($expectWarning ? 1 : 0, $logger->warnings);
+        self::assertCount($expectedWarnings, $logger->warnings);
     }
 
     /**
-     * @return iterable<string, array{array<string, string>, int, bool, bool}>
+     * @return iterable<string, array{array<string, string>, int, list<int>, int}>
      */
-    public static function missingAnchorProvider(): iterable
+    public static function skippedLevelProvider(): iterable
     {
-        yield 'sub-heading without anchor is flagged' => [['lint' => 'true'], 2, false, true];
-        yield 'sub-heading with anchor is fine' => [['lint' => 'true'], 2, true, false];
-        yield 'document title is exempt' => [['lint' => 'true'], 1, false, false];
-        yield 'disabled by default' => [[], 2, false, false];
+        yield 'next level is fine' => [['lint' => 'true'], 1, [2, 2], 0];
+        yield 'two levels deeper is flagged' => [['lint' => 'true'], 1, [3], 1];
+        yield 'each skipping child is flagged' => [['lint' => 'true'], 2, [3, 4, 5], 2];
+        yield 'no child sections' => [['lint' => 'true'], 1, [], 0];
+        yield 'disabled by default' => [[], 1, [3], 0];
     }
 
     private static function section(string $heading, int $level = 2): SectionNode

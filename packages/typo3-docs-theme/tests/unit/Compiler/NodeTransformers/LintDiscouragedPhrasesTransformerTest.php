@@ -74,6 +74,10 @@ final class LintDiscouragedPhrasesTransformerTest extends TestCase
         // Word-boundary matching: no false positive inside a larger word.
         yield 'word boundary no false positive' => [['lint' => 'true', 'lint_discouraged_phrases' => 'id'], 'The Identifier field', []];
         yield 'word boundary real match' => [['lint' => 'true', 'lint_discouraged_phrases' => 'id'], 'The id field', ['id']];
+        yield 'phrase in parentheses' => [['lint' => 'true', 'lint_discouraged_phrases' => '(deprecated)'], 'Old API (deprecated) usage', ['(deprecated)']];
+        yield 'phrase ending in punctuation' => [['lint' => 'true', 'lint_discouraged_phrases' => 'TODO:'], 'TODO: rewrite this', ['TODO:']];
+        yield 'phrase with symbols' => [['lint' => 'true', 'lint_discouraged_phrases' => 'C++'], 'Writing C++ extensions', ['C++']];
+        yield 'punctuated phrase not inside a word' => [['lint' => 'true', 'lint_discouraged_phrases' => 'e.g.'], 'Some.e.g.thing', []];
 
         // Custom phrase list replaces the default.
         yield 'custom list replaces default' => [['lint' => 'true', 'lint_discouraged_phrases' => 'foo, bar'], 'Non-Composer mode is fine here', []];

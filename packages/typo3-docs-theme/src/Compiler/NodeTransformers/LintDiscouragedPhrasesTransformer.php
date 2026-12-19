@@ -33,7 +33,9 @@ use function trim;
  * The phrase list defaults to {@see self::DEFAULT_DISCOURAGED_PHRASES} and can
  * be overridden via the comma-separated `lint_discouraged_phrases` setting.
  * Matching is case-insensitive and bound to whole words, so a short phrase does
- * not match inside a larger word (e.g. "id" does not flag "Identifier").
+ * not match inside a larger word (e.g. "id" does not flag "Identifier"). The
+ * bounds are "no letter or digit next to it" rather than \b, so a phrase that
+ * begins or ends with punctuation, such as "(deprecated)", matches too.
  */
 final class LintDiscouragedPhrasesTransformer extends AbstractHeadingLintTransformer
 {
@@ -45,7 +47,7 @@ final class LintDiscouragedPhrasesTransformer extends AbstractHeadingLintTransfo
         $heading = $section->getTitle()->toString();
 
         foreach ($this->getDiscouragedPhrases() as $phrase) {
-            if (preg_match('/\b' . preg_quote($phrase, '/') . '\b/iu', $heading) !== 1) {
+            if (preg_match('/(?<![\p{L}\p{N}_])' . preg_quote($phrase, '/') . '(?![\p{L}\p{N}_])/iu', $heading) !== 1) {
                 continue;
             }
             $this->logger->warning(

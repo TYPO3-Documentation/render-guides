@@ -23,10 +23,11 @@ use function array_slice;
 use function count;
 use function explode;
 use function in_array;
+use function mb_strtolower;
 use function preg_match;
+use function preg_replace;
 use function preg_split;
 use function sprintf;
-use function strtolower;
 use function trim;
 
 /**
@@ -36,9 +37,10 @@ use function trim;
  * This is a deliberately conservative heuristic to avoid false positives on the
  * many legitimately-capitalized terms in technical headings:
  *  - the first word is ignored (sentence case capitalizes it);
- *  - only simple Capitalized words (^[A-Z][a-z]+$) are counted, so ALL-CAPS
- *    acronyms (TYPO3, API, PHP) and CamelCase identifiers (ViewHelper) are
- *    never flagged;
+ *  - only simple capitalised words (one capital letter, then lower-case
+ *    letters, in any script) are counted, so ALL-CAPS acronyms (TYPO3, API,
+ *    PHP) and CamelCase identifiers (ViewHelper) are never flagged; punctuation
+ *    around a word ("Manager:", "(Extension") does not hide it;
  *  - known proper nouns are exempt via {@see self::DEFAULT_ALLOWED_WORDS} plus
  *    the comma-separated `lint_heading_allowed_words` setting;
  *  - a heading is only flagged when at least two such words occur, since a
@@ -67,7 +69,8 @@ final class SentenceCaseHeadingLintTransformer extends AbstractHeadingLintTransf
         $titleCaseWords = 0;
         // Skip the first word: sentence case capitalizes it legitimately.
         foreach (array_slice($words, 1) as $word) {
-            if (preg_match('/^[A-Z][a-z]+$/', $word) === 1 && !in_array(strtolower($word), $allowed, true)) {
+            $word = (string) preg_replace('/^\p{P}+|\p{P}+$/u', '', $word);
+            if (preg_match('/^\p{Lu}\p{Ll}+$/u', $word) === 1 && !in_array(mb_strtolower($word), $allowed, true)) {
                 $titleCaseWords++;
             }
         }
@@ -88,6 +91,6 @@ final class SentenceCaseHeadingLintTransformer extends AbstractHeadingLintTransf
             ? []
             : array_filter(array_map(trim(...), explode(',', $configured)), static fn(string $w): bool => $w !== '');
 
-        return array_map(strtolower(...), array_merge(self::DEFAULT_ALLOWED_WORDS, $extra));
+        return array_map(mb_strtolower(...), array_merge(self::DEFAULT_ALLOWED_WORDS, $extra));
     }
 }
