@@ -105,8 +105,25 @@ which several features have to tolerate.
 
 `packages/` holds six packages that are sub-split to their own read-only
 repositories. Their `composer.json` files are kept in sync by
-`monorepo-builder`: change the root `composer.json`, then run `make monorepo`;
-`make test-monorepo` validates it.
+`monorepo-builder`. `make monorepo` copies the requirements of the packages
+into the root `composer.json`, and a value changed only in the root goes back
+to the package's value. So change a requirement in every package that declares
+it, then run `make monorepo`. This lists the packages that declare it:
+
+    grep -l '"<vendor/name>"' packages/*/composer.json
+
+`make monorepo` stops while two packages disagree, and it never removes a
+requirement: to drop one, delete it from the packages and from the root. A
+requirement that no package declares lives only in the root `composer.json`.
+`make monorepo` leaves `composer.lock` alone, so update the lock file for the
+changed requirement afterwards. Like the `Makefile`, this runs Composer in
+Docker; with `ENV=local`, run the part from `composer update` on the host:
+
+    docker run -i --rm --user $(id -u):$(id -g) -v$PWD:/app composer:2 composer update <vendor/name> -W --ignore-platform-req=ext-inotify --ignore-platform-req=ext-pcntl
+
+`make test-monorepo` fails while the root and a package disagree. Both targets
+run `vendor/bin/monorepo-builder`, so in a fresh checkout run `make vendor`
+first.
 
 `packages/typo3-docs-theme` is where almost everything lives — directives, text
 roles, node renderers, Twig templates and the SCSS. `packages/typo3-docs-theme-md`
