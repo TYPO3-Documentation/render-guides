@@ -128,8 +128,13 @@ change the rendered output and with it the integration fixtures of a pull
 request that is about something else. This also applies when the PHP floor
 changes: raise `require.php` and `config.platform.php` together, and update
 only the packages that the new floor makes necessary. Raise other requirements
-in a change of their own. `composer update --lock` moves no package: it
-rewrites the hash and refreshes package metadata such as mirrors and URLs.
+in a change of their own. Raise `php` in every `packages/*/composer.json` as
+well: `make test-monorepo` fails while they differ from the root, and
+`make monorepo` copies their value back into the root. The PHP version also
+appears in the Docker images, the CI workflows and `.ddev/config.yaml`. The
+commit `[!!!][TASK] Require PHP 8.4` shows every place.
+`composer update --lock` moves no package: it rewrites the hash and refreshes
+package metadata such as mirrors and URLs.
 
 **Resolve a conflict in `composer.lock` by resolving again, not by editing
 it.** During a rebase `--ours` is the branch you rebase onto, so take its lock
