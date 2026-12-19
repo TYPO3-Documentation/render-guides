@@ -149,12 +149,13 @@ package metadata such as mirrors and URLs.
 it.** During a rebase `--ours` is the branch you rebase onto, so take its lock
 file and run the branch's own update again. If `composer.json` conflicts as
 well, resolve it first and `git add composer.json`, because the update reads
-it. Then:
+it. `GIT_EDITOR=true` keeps the commit message, so `git rebase --continue`
+opens no editor. Then:
 
     git checkout --ours composer.lock
     composer update <package> -W --ignore-platform-req=ext-inotify --ignore-platform-req=ext-pcntl
     git add composer.lock
-    git rebase --continue
+    GIT_EDITOR=true git rebase --continue
 
 After any rebase that changed `composer.lock`, run `composer install` with the
 same two flags: `vendor/` is not part of the rebase.
