@@ -131,15 +131,18 @@ only the packages that the new floor makes necessary. Raise other requirements
 in a change of their own. Raise `php` in every `packages/*/composer.json` as
 well: `make test-monorepo` fails while they differ from the root, and
 `make monorepo` copies their value back into the root. The PHP version also
-appears in the Docker images, the CI workflows and `.ddev/config.yaml`. The
-commit `[!!!][TASK] Require PHP 8.4` shows every place.
+appears in other files, such as the Docker images, the CI workflows,
+`phpstan.neon` and `.ddev/config.yaml`. `git show --stat 388892f0` lists the
+files that the raise to PHP 8.4 changed. Not every change in that commit is a
+version string.
 `composer update --lock` moves no package: it rewrites the hash and refreshes
 package metadata such as mirrors and URLs.
 
 **Resolve a conflict in `composer.lock` by resolving again, not by editing
 it.** During a rebase `--ours` is the branch you rebase onto, so take its lock
 file and run the branch's own update again. If `composer.json` conflicts as
-well, resolve it first, because the update reads it. Then:
+well, resolve it first and `git add composer.json`, because the update reads
+it. Then:
 
     git checkout --ours composer.lock
     composer update <package> -W --ignore-platform-req=ext-inotify --ignore-platform-req=ext-pcntl
