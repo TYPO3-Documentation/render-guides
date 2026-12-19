@@ -42,12 +42,18 @@ final class LintDiscouragedPhrasesTransformer extends AbstractHeadingLintTransfo
     /** @var list<string> */
     private const DEFAULT_DISCOURAGED_PHRASES = ['Non-Composer mode'];
 
+    public function getRuleName(): string
+    {
+        return 'discouraged-phrases';
+    }
+
     protected function checkSection(SectionNode $section, CompilerContextInterface $compilerContext): void
     {
         $heading = $section->getTitle()->toString();
+        $prose = $this->getProseText($section);
 
         foreach ($this->getDiscouragedPhrases() as $phrase) {
-            if (preg_match('/(?<![\p{L}\p{N}_])' . preg_quote($phrase, '/') . '(?![\p{L}\p{N}_])/iu', $heading) !== 1) {
+            if (preg_match('/(?<![\p{L}\p{N}_])' . preg_quote($phrase, '/') . '(?![\p{L}\p{N}_])/iu', $prose) !== 1) {
                 continue;
             }
             $this->logger->warning(

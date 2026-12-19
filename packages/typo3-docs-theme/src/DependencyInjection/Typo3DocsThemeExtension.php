@@ -134,6 +134,8 @@ class Typo3DocsThemeExtension extends Extension implements PrependExtensionInter
                         'lint' => $this->getConfigValue($configs, 'lint', 'false'),
                         'lint_discouraged_phrases' => $this->getConfigValue($configs, 'lint_discouraged_phrases', ''),
                         'lint_heading_allowed_words' => $this->getConfigValue($configs, 'lint_heading_allowed_words', ''),
+                        // Comma-separated rule names to leave out, @see AbstractHeadingLintTransformer::getRuleName()
+                        'lint_skip_rules' => $this->getConfigValue($configs, 'lint_skip_rules', ''),
                     ],
                 ],
             );

@@ -57,10 +57,15 @@ final class SentenceCaseHeadingLintTransformer extends AbstractHeadingLintTransf
 
     private const TITLE_CASE_THRESHOLD = 2;
 
+    public function getRuleName(): string
+    {
+        return 'sentence-case';
+    }
+
     protected function checkSection(SectionNode $section, CompilerContextInterface $compilerContext): void
     {
         $heading = $section->getTitle()->toString();
-        $words = preg_split('/\s+/u', trim($heading), -1, PREG_SPLIT_NO_EMPTY);
+        $words = preg_split('/\s+/u', trim($this->getProseText($section)), -1, PREG_SPLIT_NO_EMPTY);
         if ($words === false || count($words) < 2) {
             return;
         }

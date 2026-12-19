@@ -30,6 +30,11 @@ use function sprintf;
  */
 final class SkippedHeadingLevelLintTransformer extends AbstractHeadingLintTransformer
 {
+    public function getRuleName(): string
+    {
+        return 'skipped-heading-level';
+    }
+
     protected function checkSection(SectionNode $section, CompilerContextInterface $compilerContext): void
     {
         $level = $section->getTitle()->getLevel();
