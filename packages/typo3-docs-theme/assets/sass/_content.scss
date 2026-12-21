@@ -50,6 +50,8 @@
 
     :is(td, dd, dt, li, figcaption) a:not([class]),
     .line > a:not([class]),
+    .card :is(.card-header, .card-footer:not(.button-style), h1, h2, h3, h4, h5, h6) a:not([class]),
+    a.reference-name,
     section > div:not([class]) > a:not([class]),
     section > :is(h1, h2, h3, h4, h5, h6) > a:not([class]) {
         font-weight: var(--weight-medium);
@@ -61,8 +63,14 @@
         }
     }
 
-    section > :is(h1, h2, h3, h4, h5, h6) > a:not([class]) {
+    :is(section, .card) :is(h1, h2, h3, h4, h5, h6, .card-header) > a:not([class]) {
         font-weight: inherit;
+    }
+
+    // The list keeps the distance to what follows
+
+    li > p:has(+ ul, + ol) {
+        margin-bottom: 0;
     }
 
     [id] {
@@ -203,9 +211,17 @@
     }
 }
 
+// The frame shows which tabs belong together when they are nested
+
 .tab-content {
     margin-bottom: var(--space-4);
-    padding: var(--space-4) 0 0;
+    padding: var(--space-4);
+    border: 1px solid var(--line);
+    border-top: 0;
+
+    .tab-content {
+        margin-bottom: 0;
+    }
 }
 
 // Beside the text, below it on a phone
@@ -225,10 +241,24 @@
 }
 
 .docs-glossary-index {
+    position: sticky;
+    z-index: 1;
+    top: 0;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-1);
     margin-bottom: var(--space-6);
+    padding-block: var(--space-2);
+    background: var(--bs-body-bg);
+
+    // A letter stops below the index, which wraps to three lines on a phone
+
+    .rst-content & ~ [id] {
+        scroll-margin-top: 8.5rem;
+        @media (min-width: $lg) {
+            scroll-margin-top: var(--space-16);
+        }
+    }
 }
 
 .file-tree-row > .icon {

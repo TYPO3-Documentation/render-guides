@@ -125,6 +125,10 @@ a.search-field-option:hover {
   padding-block: var(--space-6) var(--space-10);
 }
 
+.page-main-content .pagination {
+  margin-top: var(--space-10);
+}
+
 .docs-page-actions {
   display: none;
 }
@@ -239,6 +243,8 @@ a.search-field-option:hover {
 }
 .rst-content :is(td, dd, dt, li, figcaption) a:not([class]),
 .rst-content .line > a:not([class]),
+.rst-content .card :is(.card-header, .card-footer:not(.button-style), h1, h2, h3, h4, h5, h6) a:not([class]),
+.rst-content a.reference-name,
 .rst-content section > div:not([class]) > a:not([class]),
 .rst-content section > :is(h1, h2, h3, h4, h5, h6) > a:not([class]) {
   font-weight: var(--weight-medium);
@@ -247,12 +253,17 @@ a.search-field-option:hover {
 }
 .rst-content :is(td, dd, dt, li, figcaption) a:not([class]):hover,
 .rst-content .line > a:not([class]):hover,
+.rst-content .card :is(.card-header, .card-footer:not(.button-style), h1, h2, h3, h4, h5, h6) a:not([class]):hover,
+.rst-content a.reference-name:hover,
 .rst-content section > div:not([class]) > a:not([class]):hover,
 .rst-content section > :is(h1, h2, h3, h4, h5, h6) > a:not([class]):hover {
   text-decoration-color: currentcolor;
 }
-.rst-content section > :is(h1, h2, h3, h4, h5, h6) > a:not([class]) {
+.rst-content :is(section, .card) :is(h1, h2, h3, h4, h5, h6, .card-header) > a:not([class]) {
   font-weight: inherit;
+}
+.rst-content li > p:has(+ ul, + ol) {
+  margin-bottom: 0;
 }
 .rst-content [id] {
   scroll-margin-top: var(--space-3);
@@ -350,7 +361,12 @@ a.search-field-option:hover {
 
 .tab-content {
   margin-bottom: var(--space-4);
-  padding: var(--space-4) 0 0;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-top: 0;
+}
+.tab-content .tab-content {
+  margin-bottom: 0;
 }
 
 .docs-sidebox {
@@ -370,10 +386,23 @@ a.search-field-option:hover {
 }
 
 .docs-glossary-index {
+  position: sticky;
+  z-index: 1;
+  top: 0;
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
   margin-bottom: var(--space-6);
+  padding-block: var(--space-2);
+  background: var(--bs-body-bg);
+}
+.rst-content .docs-glossary-index ~ [id] {
+  scroll-margin-top: 8.5rem;
+}
+@media (min-width: 992px) {
+  .rst-content .docs-glossary-index ~ [id] {
+    scroll-margin-top: var(--space-16);
+  }
 }
 
 .file-tree-row > .icon {

@@ -10,6 +10,7 @@ import './image-zoom.js';
 import './link-reference-modal.js';
 import './scrolling.js';
 import './search-form.js';
+import './table-scroll.js';
 import './tabs-sync.js';
 import './toggle-section.js';
 import './versions.js';
