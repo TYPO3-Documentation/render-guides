@@ -10,8 +10,8 @@ AJAX version switcher
 Rendered documentation provides a version switcher on top of the
 navigation.
 
-For documentation deployed on `docs.typo3.org` clicking on the version
-switcher will perform an AJAX API request that lists all available
+For documentation deployed on `docs.typo3.org` the version switcher
+will perform an AJAX API request on page load that lists all available
 versions and languages for the current documentation.
 
 For local rendering however, there are two issues that will lead to
@@ -87,24 +87,24 @@ list of languages.
 Configuring HTML data-attributes
 ================================
 
-The following data-attributes on the HTML element :html:`<div id="toc-version">` are available:
+A render that does not go to `docs.typo3.org` sets the following data-attributes
+on the HTML element :html:`<select id="versionSelect">`:
 
 *   `data-override-url-self` - This is a full URL starting with `https://docs.typo3.org` which
     is used as the simulated page from which the version switching information is retrieved for.
     For example, `https://docs.typo3.org/m/typo3/tutorial-getting-started/12.4/en-us/Concepts/Index.html`.
 
-*   `data-override-url-proxy` - Points to the full URL of the :ref:`ajax-versions-proxy` PHP proxy.
-    This is called due to CORS reasons. The default of this attribute is set to
-    `https://render-guides.ddev.site/versions-proxy.php?url=`. Unless this file is manually
-    copied to this URL, the proxy will return a 404 failure and inform about the non-working
-    version switcher.
+*   `data-override-url-proxy` - Points to the :ref:`ajax-versions-proxy` PHP proxy, which is
+    needed for CORS reasons: `_resources/js/versions-proxy.php?url=`, relative to the page.
+    If the server cannot run it, the version switcher says that the versions of a local
+    render are not available.
 
 ..  _ajax-versions-seeing-the-simulated-output:
 
 Seeing the simulated output
 ===========================
 
-Once the PHP proxy is in place, open the rendered documentation HTML file in
+Open the rendered documentation HTML file in
 your DDEV/webserver environment (not using a `file:///` syntax, because then
 JavaScript may be unavailable), for example
 
@@ -112,12 +112,8 @@ JavaScript may be unavailable), for example
 
     https://render-guides.ddev.site/Developer/AjaxVersions.html
 
-You can then also use the browser's JavaScript console to manipulate the used URLs for
-rendering, for example:
-
-..  code::
-
-    document.getElementById('toc-version').setAttribute('data-override-url-self', 'https://docs.typo3.org/other/t3docs/render-guides/main/en-us/Developer/InterlinkInventories.html');
-
-This must be performed before actually clicking the version switcher link, because
-the remote AJAX request is only performed once and then never again without reloading the page.
+The request runs once, when the page loads. To simulate another page, change
+`data-override-url-self` in the rendered HTML file, for example to
+`https://docs.typo3.org/other/t3docs/render-guides/main/en-us/Developer/InterlinkInventories.html`,
+and reload the page. Changing the attribute in the browser's developer tools
+has no effect: the switcher reads it once, when the page loads.
