@@ -105,6 +105,7 @@ and the GitHub pipelines, while internally only using :file:`Makefile` syntax.
     ConfvalFieldCheck
     HeadlineAnchorCheck
     AjaxVersions
+    LocalSearch
     ApiClass
     ViewHelperIndex
 

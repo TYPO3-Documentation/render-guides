@@ -1,8 +1,6 @@
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-    plugins: [react()],
     build: {
         // The theme's only JavaScript artifact, loaded by
         // resources/template/structure/layoutParts/footerAssets.html.twig as a

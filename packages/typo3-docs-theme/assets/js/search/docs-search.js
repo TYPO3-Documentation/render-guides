@@ -1,0 +1,332 @@
+/**
+ * The documentation search.
+ *
+ * <docs-search> in the page header renders a "Search" button, and an
+ * input-like trigger goes into #global-search-results on the search results
+ * page. Either one, and Ctrl/Cmd+K, opens a modal <dialog> that suggests manuals,
+ * versions and pages from docs.typo3.org as you type, and narrows the search
+ * to the filters ("scopes") you pick.
+ *
+ * The dialog is built when it opens and removed when it closes, so every
+ * search starts empty.
+ */
+
+import { RESULTS_PAGE, sanitizeHighlight, scopesFromUrl, searchHref, searchRows } from './scopes.js';
+import { createSuggestions } from './suggestions.js';
+
+/**
+ * The results page that search-proxy.php announced with its last answer, or
+ * docs.typo3.org's. A render not served by PHP never hears from the proxy,
+ * and its links keep working.
+ *
+ * @returns {string}
+ */
+const resultsPage = () => document.querySelector('docs-search')?.getAttribute('data-results-url') ?? RESULTS_PAGE;
+
+/** Keeps the results page search-proxy.php names, if it is a web address. */
+const announceResultsPage = (value) => {
+    const element = document.querySelector('docs-search');
+    if (!element || !value || !/^https?:\/\//.test(value)) {
+        return;
+    }
+    element.setAttribute('data-results-url', value);
+};
+
+/** search-proxy.php beside the assets of a render that is not deployed, or docs.typo3.org. */
+const suggestEndpoint = () => {
+    const proxyUrl = document.querySelector('docs-search')?.getAttribute('data-override-url');
+    return proxyUrl ? new URL(proxyUrl, document.baseURI).href : undefined;
+};
+
+/** The manual and version of the page being read, as form.js put it into #searchscope. */
+const currentManualScopes = () => {
+    const value = document.getElementById('searchscope')?.children?.[1]?.value;
+    if (!value) {
+        return [];
+    }
+    const segments = value.split('/').filter(Boolean);
+    return [
+        { type: 'manual', title: segments.slice(1, 3).join('/'), slug: segments.join('/') },
+        { type: 'version', title: segments[3]?.split('.')[0] },
+    ];
+};
+
+/**
+ * Creates an element; strings among the children become text, never markup.
+ *
+ * @param {string} tag
+ * @param {Record<string, any>} attributes  "on…" adds a listener, true an empty attribute, null/false none
+ * @param {...any} children  nodes, strings or nested arrays of them; null/false are skipped
+ * @returns {HTMLElement}
+ */
+const h = (tag, attributes = {}, ...children) => {
+    const element = document.createElement(tag);
+    for (const [name, value] of Object.entries(attributes)) {
+        if (name.startsWith('on')) {
+            element.addEventListener(name.slice(2), value);
+        } else if (value != null && value !== false) {
+            element.setAttribute(name, value === true ? '' : value);
+        }
+    }
+    element.append(...children.flat(Infinity).filter((child) => child != null && child !== false));
+    return element;
+};
+
+const icon = (classes) => h('i', { class: classes, 'aria-hidden': 'true' });
+
+// Rows and chips hold only <span>s, which a <button> row may contain; the CSS lays them out.
+const scopeLabel = (type, title, titleClass) => [
+    h('span', { class: 'suggest-row__scope-type' }, type ? `${type}:` : ''),
+    title ? h('span', { class: titleClass }, title) : null,
+];
+
+const suggestRow = ({ scopes = [], title, type, packageName, tooltip, href, html = false, rowIcon = 'search', onclick }) => {
+    let content;
+    if (scopes.length > 0) {
+        content = h('span', { class: 'suggest-row__scope' },
+            scopes.map((scope) => scopeLabel(scope.type, scope.title, 'suggest-row__scope-name')),
+            h('span', { class: 'suggest-row__title' }, title));
+    } else {
+        const titleElement = h('span', { class: 'suggest-row__title' });
+        if (html) {
+            titleElement.innerHTML = sanitizeHighlight(title);
+        } else {
+            titleElement.textContent = title;
+        }
+        content = h('span', { class: 'suggest-row__scope', title: `${titleElement.textContent}${packageName ? ` (${packageName})` : ''}` },
+            h('span', { class: 'suggest-row__scope-type' }, type ? `${type}:` : ''),
+            titleElement,
+            packageName ? h('span', { class: 'suggest-row__description' }, `(${packageName})`) : null);
+    }
+    // A row with an href goes to a page; one without picks a filter.
+    return h(href ? 'a' : 'button', href ? { class: 'suggest-row', href } : { class: 'suggest-row', type: 'button', onclick },
+        h('span', { class: 'suggest-row__icon' }, icon(rowIcon === 'file' ? 'fa-regular fa-file-code' : 'fa-solid fa-magnifying-glass')),
+        h('span', { class: 'suggest-row__content' }, content),
+        tooltip ? h('span', { class: 'suggest-row__tooltip' }, tooltip) : null);
+};
+
+const section = (label, rows) => h('li', { class: 'search-modal__section' },
+    h('div', { class: 'search-modal__items', role: 'group', 'aria-label': label }, rows));
+
+/** Opens the search modal, unless it is open already. */
+export const openSearch = () => {
+    const previous = document.getElementById('search-modal');
+    if (previous?.open) {
+        return;
+    }
+    // A dialog that was just closed waits for its "close" event to be removed.
+    previous?.remove();
+
+    const current = currentManualScopes();
+    let query = new URL(window.location.href).searchParams.get('q') ?? '';
+    let scopes = scopesFromUrl(window.location.href);
+    let activeIndex = -1;
+
+    const input = h('input', {
+        autocomplete: 'off',
+        name: 'q',
+        autofocus: true,
+        type: 'text',
+        class: 'search-modal__input',
+        'aria-label': 'Search documentation',
+    });
+    input.value = query;
+    const wrapper = h('div', { class: 'search-modal__input-wrapper', onclick: () => setActive(-1) },
+        icon('fa-solid fa-magnifying-glass search-modal__icon'), input);
+    const body = h('ul', { class: 'search-modal__body' });
+    // Stays in the dialog while only its text changes: screen readers announce a change to a
+    // live region already on the page, not reliably one inserted with its text.
+    const status = h('p', { class: 'search-modal__unavailable', role: 'status' });
+    const dialog = h('dialog', { id: 'search-modal', class: 'search-modal', closedby: 'any' },
+        h('div', { class: 'search-modal__content' }, h('div', { class: 'search-modal__header' }, wrapper), body, status));
+
+    const rows = () => body.querySelectorAll('.suggest-row');
+
+    const setActive = (index) => {
+        activeIndex = index;
+        rows().forEach((row, i) => row.classList.toggle('suggest-row--active', i === index));
+        rows()[index]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+    };
+
+    const suggestions = createSuggestions({
+        onChange: () => render(),
+        endpoint: suggestEndpoint,
+        onResultsPage: announceResultsPage,
+    });
+
+    const selectScope = ({ type, title, slug }) => {
+        const index = scopes.findIndex((scope) => scope.type === type);
+        // A second filter of the same type replaces the first.
+        scopes = index === -1
+            ? [...scopes, { type, title, slug }]
+            : scopes.map((scope, i) => (i === index ? { type, title, slug } : scope));
+        query = input.value = '';
+        activeIndex = -1;
+        // The suggestions were for the filters before; fetch those for the new ones.
+        suggestions.fetchNow(scopes, query);
+        input.focus();
+    };
+
+    const clear = () => {
+        query = input.value = '';
+        scopes = [];
+        suggestions.clear();
+        activeIndex = -1;
+        render();
+        input.focus();
+    };
+
+    const render = () => {
+        // The input itself stays put: moving it in the DOM would drop its focus.
+        wrapper.querySelectorAll(':scope > .search-modal__scope, .search-modal__shortcut, .search-modal__clear')
+            .forEach((element) => element.remove());
+        input.before(...scopes.map((scope) => h('div', { class: 'search-modal__scope' },
+            scopeLabel(scope.type, scope.title, 'search-modal__scope-title'))));
+        input.placeholder = scopes.length > 0 ? 'search in this scope...' : 'Search documentation...';
+        if (query || scopes.length > 0) {
+            input.after(h('button', { type: 'button', class: 'search-modal__clear', 'aria-label': 'Clear search', onclick: clear },
+                icon('fa-solid fa-circle-xmark')));
+        } else {
+            input.after(h('kbd', { class: 'search-modal__shortcut d-none d-md-block', 'aria-hidden': 'true' },
+                `${/mac/i.test(navigator.platform) ? '⌘' : 'Ctrl'} K`));
+        }
+
+        const { files, scopeSuggestions, loading, unavailable } = suggestions.state;
+        const queryRows = searchRows(scopes, query, current, resultsPage());
+        const divider = () => (queryRows.length > 0 ? h('li', { class: 'search-modal__divider' }) : null);
+        // replaceChildren() would add a null as the text "null".
+        body.replaceChildren(...[
+            queryRows.length > 0 ? section('Decomposed scopes', queryRows.map(suggestRow)) : null,
+            ...(loading
+                ? [h('div', { class: 'search-modal__loading' },
+                    h('div', { class: 'search-modal__spinner' }, icon('fa-solid fa-spinner fa-spin')),
+                    h('p', {}, 'Searching...'))]
+                : [
+                    scopeSuggestions.length > 0 ? divider() : null,
+                    scopeSuggestions.length > 0 ? section('Scope suggestions', scopeSuggestions.map((suggestion) =>
+                        suggestRow({ ...suggestion, tooltip: 'Filter for this', onclick: () => selectScope(suggestion) }))) : null,
+                    files.length > 0 ? divider() : null,
+                    files.length > 0 ? section('File suggestions', files.map((file) =>
+                        suggestRow({ ...file, html: true, tooltip: 'Open this page', rowIcon: 'file' }))) : null,
+                ]),
+        ].filter(Boolean));
+        const message = unavailable ? 'Search is currently unavailable. Please try again later.' : '';
+        if (status.textContent !== message) {
+            status.textContent = message;
+        }
+        setActive(Math.min(activeIndex, rows().length - 1));
+    };
+
+    input.addEventListener('input', () => {
+        query = input.value;
+        suggestions.fetchLater(scopes, query);
+        render();
+    });
+
+    input.addEventListener('keydown', (event) => {
+        const count = rows().length;
+        switch (event.key) {
+            case 'Backspace':
+                if (input.selectionEnd === 0 && scopes.length > 0) {
+                    scopes = scopes.slice(0, -1);
+                    suggestions.fetchNow(scopes, query);
+                }
+                break;
+            case 'ArrowDown':
+                event.preventDefault();
+                setActive(activeIndex < count - 1 ? activeIndex + 1 : -1);
+                break;
+            case 'ArrowUp':
+                event.preventDefault();
+                setActive(activeIndex > -1 ? activeIndex - 1 : count - 1);
+                break;
+            case 'Enter':
+                event.preventDefault();
+                if (activeIndex >= 0) {
+                    rows()[activeIndex].click();
+                } else {
+                    window.location.href = searchHref(scopes, query, resultsPage());
+                }
+                break;
+        }
+    });
+
+    // closedby="any" is not supported by Safari: a click on the ::backdrop
+    // arrives as a click on the <dialog> itself.
+    dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) {
+            dialog.close();
+        }
+    });
+    dialog.addEventListener('close', () => {
+        suggestions.clear();
+        dialog.remove();
+    });
+
+    render();
+    document.body.append(dialog);
+    // Focus moves to the autofocus input here, and back to the trigger on close.
+    dialog.showModal();
+    if (query) {
+        suggestions.fetchNow(scopes, query);
+    }
+};
+
+const searchButton = (attributes) => h('button', { type: 'button', class: 'btn btn-light', ...attributes, onclick: openSearch },
+    icon('fa-solid fa-magnifying-glass'), h('span', { class: 'visually-hidden-below-md' }, '\u00a0Search'));
+
+/**
+ * <docs-search>: the header's Search button, and Ctrl/Cmd+K while it is on
+ * the page. menu-expandable.js forwards the mobile #search-toggle to it.
+ */
+class DocsSearch extends HTMLElement {
+    connectedCallback() {
+        this.replaceChildren(searchButton({ class: 'btn btn-light d-none d-lg-inline-flex', 'aria-keyshortcuts': 'Control+K Meta+K' }));
+        document.addEventListener('keydown', this.#onKeyDown);
+    }
+
+    disconnectedCallback() {
+        document.removeEventListener('keydown', this.#onKeyDown);
+    }
+
+    #onKeyDown = (event) => {
+        // Browsers use Ctrl+K to focus the address bar.
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+            event.preventDefault();
+            openSearch();
+        }
+    };
+}
+
+customElements.define('docs-search', DocsSearch);
+
+/**
+ * The search results page on docs.typo3.org is rendered by
+ * t3docs-search-indexer from its own templates, with the theme's assets. It
+ * offers #global-search-results for an input-like trigger showing the
+ * current query.
+ */
+export const mountSearchResultsTrigger = () => {
+    const results = document.getElementById('global-search-results');
+    if (!results) {
+        return;
+    }
+    const resultsInput = h('input', {
+        autocomplete: 'off',
+        class: 'form-control shadow-none',
+        id: 'globalsearchinput',
+        name: 'q',
+        placeholder: 'TYPO3 documentation...',
+        type: 'text',
+        readonly: true,
+    });
+    resultsInput.value = new URL(window.location.href).searchParams.get('q') ?? '';
+    results.replaceChildren(h('div', { class: 'input-group mb-3 mt-sm-3', onclick: openSearch },
+        resultsInput, searchButton({})));
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountSearchResultsTrigger);
+} else {
+    mountSearchResultsTrigger();
+}

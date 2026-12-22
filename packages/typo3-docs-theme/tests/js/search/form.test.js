@@ -1,5 +1,5 @@
 /**
- * Regression test for the search scope option (search-form.js).
+ * Regression test for the search scope option (search/form.js).
  *
  * The "Search current" option is added when the URL matches a manual path, but
  * the select it is added to was looked up without a null check. A page header
@@ -10,7 +10,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 // Importing the script registers its load handler once.
-import '../../assets/js/search-form.js';
+import '../../../assets/js/search/form.js';
 
 const MANUAL_PATH = '/m/typo3/tutorial-getting-started/12.4/en-us/';
 
