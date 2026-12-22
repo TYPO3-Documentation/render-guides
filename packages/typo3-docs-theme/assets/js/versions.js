@@ -183,11 +183,10 @@ document.addEventListener('DOMContentLoaded', () => {
     return b.localeCompare(a);
   }
 
+  // Against the page the switcher stands for, so a local render links to docs.typo3.org.
   function toAbsoluteUrl(url) {
     try {
-      const link = document.createElement('a');
-      link.href = url;
-      return link.href;
+      return new URL(url, currentURL).href;
     } catch {
       return url;
     }

@@ -125,6 +125,24 @@ describe('version switcher', () => {
     expect(order).toEqual(['main', '14.0', '13.4.21', '13.4', '13.3']);
   });
 
+  it('links to docs.typo3.org from a local render, which stands for a page there', async () => {
+    const count = setup('https://docs.typo3.org/m/typo3/manual/12.4/en-us/Index.html', '12.4', versionList(['12.4', 'main']));
+    const options = await runAndWait(count);
+
+    expect(options.map(option => option.value)).toEqual([
+      'https://docs.typo3.org/p/netresearch/pkg/main/en-us/Index.html',
+      'https://docs.typo3.org/p/netresearch/pkg/12.4/en-us/Index.html',
+    ]);
+  });
+
+  it('links relative to the page itself on docs.typo3.org, which sets no override', async () => {
+    const count = setup('', '12.4', versionList(['12.4']));
+    document.getElementById('versionSelect').removeAttribute('data-override-url-self');
+    const [option] = await runAndWait(count);
+
+    expect(option.value).toBe(new URL('/p/netresearch/pkg/12.4/en-us/Index.html', document.URL).href);
+  });
+
   describe('switching the language', () => {
     // Served by versionsJson.php for m/typo3/tutorial-getting-started, oldest first.
     const TUTORIAL = [
@@ -155,17 +173,17 @@ describe('version switcher', () => {
       const languageSelect = document.getElementById('languageSelect');
       languageSelect.value = language;
       languageSelect.dispatchEvent(new Event('change'));
-      return new URL(window.location.href).pathname;
+      return window.location.href;
     }
 
     it('keeps the version when the other language has it', async () => {
       expect(await switchTo('https://docs.typo3.org/m/typo3/tutorial-getting-started/12.4/ru-ru/Index.html', 'en-us'))
-        .toBe('/m/typo3/tutorial-getting-started/12.4/en-us/Index.html');
+        .toBe('https://docs.typo3.org/m/typo3/tutorial-getting-started/12.4/en-us/Index.html');
     });
 
     it('opens the newest version of the other language otherwise', async () => {
       expect(await switchTo('https://docs.typo3.org/m/typo3/tutorial-getting-started/14.3/en-us/Index.html', 'ru-ru'))
-        .toBe('/m/typo3/tutorial-getting-started/12.4/ru-ru/Index.html');
+        .toBe('https://docs.typo3.org/m/typo3/tutorial-getting-started/12.4/ru-ru/Index.html');
     });
   });
 
