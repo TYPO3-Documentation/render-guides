@@ -67,8 +67,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
           if (versions && versions.length > 0) {
             renderVersionSelect(versions);
-            const firstVersionUrl = toAbsoluteUrl(versions[0].url);
-            window.location.href = firstVersionUrl;
+            // The same version in the other language, or else its newest.
+            const sorted = [...versions].sort((a, b) => compareVersionsDescending(a.version, b.version));
+            const currentVersion = getVersionFromUrl(currentURL);
+            const target = sorted.find(item => item.version === currentVersion) ?? sorted[0];
+            window.location.href = toAbsoluteUrl(target.url);
           }
         });
       }
