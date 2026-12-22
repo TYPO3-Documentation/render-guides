@@ -11,7 +11,7 @@
  * The fix sorts each dotted component numerically and derives the active
  * version from the page URL.
  */
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 // Importing the script registers its DOMContentLoaded handler once.
 import '../../assets/js/versions.js';
@@ -123,6 +123,50 @@ describe('version switcher', () => {
     const order = (await runAndWait(count)).map(option => option.textContent);
 
     expect(order).toEqual(['main', '14.0', '13.4.21', '13.4', '13.3']);
+  });
+
+  describe('switching the language', () => {
+    // Served by versionsJson.php for m/typo3/tutorial-getting-started, oldest first.
+    const TUTORIAL = [
+      ['en-us', '10.4'], ['en-us', '11.5'], ['en-us', '12.4'], ['ru-ru', '12.4'],
+      ['en-us', '13.4'], ['en-us', '14.3'], ['en-us', 'main'],
+    ].map(([language, version]) => ({
+      version,
+      language,
+      url: `/m/typo3/tutorial-getting-started/${version}/${language}/Index.html`,
+    }));
+
+    let location;
+
+    beforeEach(() => {
+      location = window.location;
+      delete window.location;
+      window.location = { href: '' };
+    });
+
+    afterEach(() => {
+      window.location = location;
+    });
+
+    async function switchTo(currentUrl, language) {
+      setup(currentUrl, '', TUTORIAL);
+      const currentLanguage = currentUrl.match(/\/([a-z]{2}-[a-z]{2})\//)[1];
+      await runAndWait(TUTORIAL.filter(item => item.language === currentLanguage).length);
+      const languageSelect = document.getElementById('languageSelect');
+      languageSelect.value = language;
+      languageSelect.dispatchEvent(new Event('change'));
+      return new URL(window.location.href).pathname;
+    }
+
+    it('keeps the version when the other language has it', async () => {
+      expect(await switchTo('https://docs.typo3.org/m/typo3/tutorial-getting-started/12.4/ru-ru/Index.html', 'en-us'))
+        .toBe('/m/typo3/tutorial-getting-started/12.4/en-us/Index.html');
+    });
+
+    it('opens the newest version of the other language otherwise', async () => {
+      expect(await switchTo('https://docs.typo3.org/m/typo3/tutorial-getting-started/14.3/en-us/Index.html', 'ru-ru'))
+        .toBe('/m/typo3/tutorial-getting-started/12.4/ru-ru/Index.html');
+    });
   });
 
   it('does not throw on pages without the version switcher (e.g. search results)', () => {
