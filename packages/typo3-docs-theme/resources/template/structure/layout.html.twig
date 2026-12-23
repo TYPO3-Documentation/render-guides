@@ -35,7 +35,7 @@
             <div class="frame-group-container frame-group-container-default">
                 <div class="frame-group-inner">
                     <div class="frame-container frame-container-default">
-                        <div class="frame-inner docs-manual">
+                        <div class="frame-inner d-flex flex-wrap align-items-center justify-content-between column-gap-3 row-gap-2">
                             {% block breadcrumb %}
                             {% endblock %}
                             {% include "structure/navigation/navigationHeader.html.twig" %}
@@ -45,12 +45,12 @@
             </div>
         </div>
         <div class="page-main-container">
-            <div class="page-main-sidebar docs-sidebar offcanvas-lg offcanvas-start" id="docs-navigation" tabindex="-1" role="group" aria-label="Contents">
+            <div class="page-main-sidebar is-sticky offcanvas-lg offcanvas-start" id="docs-navigation" tabindex="-1" role="group" aria-label="Contents">
                 <div class="offcanvas-header d-lg-none">
                     <p class="offcanvas-title h5">Contents</p>
                     <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#docs-navigation" aria-label="Close"></button>
                 </div>
-                <div class="offcanvas-body docs-sidebar-body">
+                <div class="offcanvas-body d-block w-100">
                     {% if env.projectNode.searchLink -%}
                         <form action="{{ env.projectNode.genindexLink }}" autocomplete="off" class="mb-4" id="search-form" method="get" role="search">
                             <input aria-label="Search this project" class="form-control" id="searchinput" name="q" placeholder="Search this project" type="text">
@@ -62,8 +62,8 @@
                     {% endblock %}
                 </div>
             </div>
-            <main class="page-main-content" id="docs-content" tabindex="-1">
-                <div class="rst-content">
+            <main class="page-main-content pt-4 pb-5" id="docs-content" tabindex="-1">
+                <div class="rst-content text-links">
                     {%- if env.projectNode.nextLink %}
                     <a accesskey="n" href="{{ env.projectNode.nextLink }}" tabindex="-1"></a>
                     {%- endif  %}

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import SearchModal from './SearchModal';
 
 const isApple = /Mac|iPhone|iPad/.test(navigator.platform);
@@ -34,9 +35,10 @@ const GlobalSearch = ({ displayInput = false }) => {
 
     useEffect(() => {
         if (displayInput) return;
-        const skipLink = document.querySelector('[data-open-search]');
-        skipLink?.addEventListener('click', handleButtonClick);
-        return () => skipLink?.removeEventListener('click', handleButtonClick);
+        // The skip link, and the icon next to the menu of a phone
+        const links = document.querySelectorAll('[data-open-search]');
+        links.forEach((link) => link.addEventListener('click', handleButtonClick));
+        return () => links.forEach((link) => link.removeEventListener('click', handleButtonClick));
     }, [displayInput]);
 
     // It looks like a field, so typing has to work: the dialog takes the focus
@@ -49,10 +51,11 @@ const GlobalSearch = ({ displayInput = false }) => {
 
     return (
         <>
-            {isModalOpen && <SearchModal
+            {/* In the body: the closed menu of a phone would hide the dialog with itself */}
+            {isModalOpen && createPortal(<SearchModal
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
-            />}
+            />, document.body)}
             {displayInput ? <div class="input-group mb-3 mt-sm-3" onClick={handleButtonClick}>
                 <input autoComplete="off" readOnly className="form-control" id="globalsearchinput" name="q" placeholder="TYPO3 documentation..." type="text" value={searchQuery}></input>
                 <button className="btn btn-default"><i className="fa-solid fa-magnifying-glass" aria-hidden="true"></i>Search</button>

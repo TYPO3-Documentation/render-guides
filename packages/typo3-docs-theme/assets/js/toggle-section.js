@@ -85,11 +85,7 @@ class ToggleSection {
         const classesToAdd = hide ? this.TOGGLE_ICON_SHOW : this.TOGGLE_ICON_HIDE;
         icon.classList.add(...classesToAdd);
       } else {
-        if (hide) {
-          sectionEl.classList.add('collapsed-section-content');
-        } else {
-          sectionEl.classList.remove('collapsed-section-content');
-        }
+        sectionEl.hidden = hide;
       }
     })
   }

@@ -3,7 +3,6 @@
     "version": "1.0.0",
     "private": true,
     "dependencies": {
-        "lodash.debounce": "^4.0.8",
         "react": "^19.3.1",
         "react-dom": "^19.3.1"
     },

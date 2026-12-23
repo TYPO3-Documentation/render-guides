@@ -41,6 +41,27 @@ describe('search modal trigger', () => {
         expect(document.getElementById('search-modal')?.open).toBe(true);
     });
 
+    it('every link that opens the search does, the icon next to the menu too', () => {
+        document.body.insertAdjacentHTML('afterbegin', '<a href="#" data-open-search>Skip</a><a href="#" data-open-search aria-label="Search"></a>');
+        render(<GlobalSearch />, { container: document.getElementById('global-search-root') });
+
+        act(() => {
+            screen.getByRole('link', { name: 'Search' }).click();
+        });
+
+        expect(document.getElementById('search-modal')?.open).toBe(true);
+    });
+
+    it('the dialog is no part of the menu, which a phone hides', () => {
+        render(<GlobalSearch />, { container: document.getElementById('global-search-root') });
+
+        act(() => {
+            screen.getByRole('button', { name: 'Search' }).click();
+        });
+
+        expect(document.getElementById('search-modal').parentElement).toBe(document.body);
+    });
+
     it('typing on the GlobalSearch button opens the modal', () => {
         render(<GlobalSearch />, { container: document.getElementById('global-search-root') });
 

@@ -1,37 +1,7 @@
+import { codeCopy, htmlEscape } from './code-copy.js';
+
 (() => {
   const SELECTOR_MODAL = '#generalModal';
-  const SELECTOR_COPY_BUTTON = '.copy-button';
-  const SELECTOR_ALERT_SUCCESS = '#general-alert-success';
-
-  function handleCopyButtons(generalModal) {
-    const alertSuccessDiv = generalModal.querySelector(SELECTOR_ALERT_SUCCESS);
-    const copyButtons = generalModal.querySelectorAll(SELECTOR_COPY_BUTTON);
-    if (!navigator.clipboard || !navigator.clipboard.writeText) {
-      console.info('"navigator.clipboard.writeText" is not available. Update to a modern browser to copy code to the system\'s clipboard');
-      copyButtons.forEach(button => button.disabled = true);
-    } else {
-      copyButtons.forEach(button => {
-        button.addEventListener('click', function () {
-          const targetId = this.getAttribute('data-target');
-          const targetElement = generalModal.querySelector(`#${targetId}`);
-          if (!targetElement) {
-            console.warn('Cannot copy link as no input is available!');
-            return;
-          }
-          alertSuccessDiv.classList.remove('d-none');
-          alertSuccessDiv.innerHTML = `Path <code>${htmlEscape(targetElement.value)}</code> was copied to your clipboard.`;
-          navigator.clipboard.writeText(targetElement.value);
-        });
-      });
-    }
-  }
-
-  // Escape a value for HTML element / RCDATA (<textarea>) content.
-  function htmlEscape(text) {
-    const div = document.createElement('div');
-    div.textContent = text ?? '';
-    return div.innerHTML;
-  }
 
   // Escape a value for a double-quoted HTML attribute. Unlike htmlEscape(),
   // this also encodes quotes, so a value cannot break out of href="...".
@@ -75,20 +45,14 @@
       }
       content.innerHTML += `
         <div class="mb-3">
-          <label class="form-label" for="composer-path">Path in Composer-based TYPO3 Installations: </label>
-          <div class="input-group">
-              <textarea class="form-control font-monospace" id="composer-path" readonly>${htmlEscape(item.dataset.composerpath)}${htmlEscape(item.dataset.filename)}</textarea>
-              <button type="button" class="btn btn-default copy-button" data-target="composer-path" aria-label="Copy Composer path"><i class="fa-regular fa-clone"></i></button>
-          </div>
-          <p>Example: <code>${htmlEscape(item.dataset.composerpathprefix)}${htmlEscape(item.dataset.composerpath)}${htmlEscape(item.dataset.filename)}</code></p>
+          <div class="form-label">Path in Composer-based TYPO3 Installations:</div>
+          ${codeCopy(`${item.dataset.composerpath ?? ''}${item.dataset.filename ?? ''}`, 'Copy Composer path')}
+          <p class="mt-1">Example: <code class="code-inline">${htmlEscape(item.dataset.composerpathprefix)}${htmlEscape(item.dataset.composerpath)}${htmlEscape(item.dataset.filename)}</code></p>
         </div>
         <div class="mb-3">
-          <label class="form-label" for="classic-path">Path in Classic TYPO3 Installations: </label>
-          <div class="input-group">
-              <textarea class="form-control font-monospace" id="classic-path" readonly>${htmlEscape(item.dataset.classicpath)}${htmlEscape(item.dataset.filename)}</textarea>
-              <button type="button" class="btn btn-default copy-button" data-target="classic-path" aria-label="Copy classic path"><i class="fa-regular fa-clone"></i></button>
-          </div>
-          <p>Example: <code>${htmlEscape(item.dataset.classicpathprefix)}${htmlEscape(item.dataset.classicpath)}${htmlEscape(item.dataset.filename)}</code></p>
+          <div class="form-label">Path in Classic TYPO3 Installations:</div>
+          ${codeCopy(`${item.dataset.classicpath ?? ''}${item.dataset.filename ?? ''}`, 'Copy classic path')}
+          <p class="mt-1">Example: <code class="code-inline">${htmlEscape(item.dataset.classicpathprefix)}${htmlEscape(item.dataset.classicpath)}${htmlEscape(item.dataset.filename)}</code></p>
         </div>
   `;
       var links = '';
@@ -145,7 +109,6 @@
           }
         }
       }
-      handleCopyButtons(generalModal);
     });
   }
 })();

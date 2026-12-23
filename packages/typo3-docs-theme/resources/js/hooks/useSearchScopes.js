@@ -34,7 +34,7 @@ export const useSearchScopes = () => {
                 const filterExp = new RegExp(/filters\[(.*?)\]\[(.*?)\]/);
                 const [, type, filterValue] = key.match(filterExp);
                 initialScopes.push({
-                    type: type === 'optionsaggs' ? 'option' : type,
+                    type: type === 'optionaggs' ? 'option' : type,
                     title: filterValue
                 });
             }

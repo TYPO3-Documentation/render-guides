@@ -1,185 +1,166 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchScopes } from '../hooks/useSearchScopes';
 import { useSearchSuggestions } from '../hooks/useSearchSuggestions';
+import { readCurrentManual } from '../utils/currentManual';
+import { pagePath } from '../utils/pagePath';
 import { PROXY_URL } from '../search';
 import SuggestRow from './SuggestRow';
 
+const EVERYWHERE = [];
+const optionId = index => `search-modal-option-${index}`;
+
+const buildHref = (scopes, query) => {
+    const url = new URL('/search/search', PROXY_URL);
+    scopes.forEach(scope => {
+        if (scope.type === 'manual' && scope.isAnyVersion) {
+            url.searchParams.append('filters[package]', scope.title);
+        } else if (scope.type === 'manual') {
+            url.searchParams.append('scope', `/${scope.slug}/`);
+        } else if (scope.type === 'vendor') {
+            url.searchParams.append('vendor', scope.title);
+        } else if (scope.type === 'option') {
+            url.searchParams.append(`filters[optionaggs][${scope.title}]`, true);
+        } else {
+            url.searchParams.append(`filters[${scope.type}][${scope.title}]`, true);
+        }
+    });
+    url.searchParams.append('q', query);
+    return url.href;
+};
+
+const scopeLabel = scopes => scopes
+    .map(({ type, title }) => (type === 'manual' ? title : `${type}: ${title}`))
+    .join(', ');
+
 const SearchModal = ({ isOpen, onClose }) => {
-    const [searchQuery, setSearchQuery] = useState('');
-    const [scopes, setScopes] = useSearchScopes();
-    const [currentScopes, setCurrentScopes] = useState([]);
+    const [searchQuery, setSearchQuery] = useState(() => new URL(window.location.href).searchParams.get('q') ?? '');
+    const [pickedScopes, setPickedScopes] = useSearchScopes();
+    const [currentManual] = useState(readCurrentManual);
+    const [place, setPlace] = useState(currentManual ? 'current' : 'all');
     const [activeIndex, setActiveIndex] = useState(-1);
-    const suggestionsRef = useRef([]);
+    const optionsRef = useRef([]);
     const inputRef = useRef();
     const dialogRef = useRef();
 
-    const {
-        fileSuggestions,
-        scopeSuggestions,
-        setScopeSuggestions,
-        setFileSuggestions,
-        isLoading,
-        fetchSuggestions
-    } = useSearchSuggestions();
-
+    // The scopes of the address arrive after the first render
     useEffect(() => {
-        const select = document.getElementById('searchscope');
-        const currentScopeValue = select?.children?.[1]?.value ?? null;
-        if (currentScopeValue) {
-            const currentScopeValueArray = currentScopeValue.split('/').filter(Boolean);
-            const packageName = currentScopeValueArray.slice(1, 3).join('/');
-            const version = currentScopeValueArray.slice(3, 4)[0]?.split('.')[0];
-            setCurrentScopes([{ type: 'manual', title: packageName, slug: currentScopeValueArray.join('/') }, { type: 'version', title: version }]);
+        if (pickedScopes.length > 0) {
+            setPlace('picked');
         }
+    }, [pickedScopes]);
 
-    }, []);
+    const places = useMemo(() => [
+        currentManual && { id: 'current', ...currentManual },
+        pickedScopes.length > 0 && { id: 'picked', label: scopeLabel(pickedScopes), scopes: pickedScopes },
+        { id: 'all', label: 'All documentation', scopes: EVERYWHERE },
+    ].filter(Boolean), [currentManual, pickedScopes]);
+    const { label: placeLabel, scopes } = places.find(({ id }) => id === place) ?? places[places.length - 1];
 
-    useEffect(() => {
-        const url = new URL(window.location.href);
-        const queryParam = url.searchParams.get('q');
-        if (queryParam) {
-            setSearchQuery(queryParam);
-            fetchSuggestions(scopes, searchQuery);
-        }
-    }, []);
+    const query = searchQuery.trim();
+    const { status, pages, filters } = useSearchSuggestions(scopes, query);
 
-    const buildHref = useCallback((scopes, query) => {
-        const url = new URL('/search/search', PROXY_URL);
-
-        if (!query && scopes.length === 1 && scopes[0].type === 'manual') {
-            return '/' + scopes[0].slug;
-        }
-
-        scopes.forEach(scope => {
-            if (scope.type === 'manual') {
-                url.searchParams.append('scope', (`/${scope.slug}/`));
-            } else if (scope.type === 'vendor') {
-                url.searchParams.append('vendor', scope.title);
-            } else if (scope.type === 'option') {
-                url.searchParams.append(`filters[optionaggs][${scope.title}]`, true);
-            } else {
-                url.searchParams.append(`filters[${scope.type}][${scope.title}]`, true);
-            }
-        });
-        url.searchParams.append('q', query);
-        return url.href;
-    }, []);
-
-    const decomposedScopes = useMemo(() => {
-        const decomposed = [];
-        for (let i = scopes.length;i > 0;i--) {
-            const currentScopes = scopes.slice(-i);
-            if (currentScopes.length === 1 && currentScopes[0].type === 'manual') {
-                decomposed.push({
-                    scopes: currentScopes,
-                    title: searchQuery,
-                    tooltip: 'Search in this manual',
-                    href: buildHref(currentScopes, searchQuery)
-                });
-                const vendorScope = [{
-                    type: 'vendor',
-                    title: currentScopes[0].title.split('/')[0],
-                }];
-                decomposed.push({
-                    scopes: vendorScope,
-                    title: searchQuery,
-                    tooltip: 'Search in this vendor',
-                    href: buildHref(vendorScope, searchQuery)
-                });
-            } else {
-                decomposed.push({
-                    scopes: currentScopes,
-                    title: searchQuery,
-                    tooltip: 'Search in this scope',
-                    href: buildHref(currentScopes, searchQuery)
-                });
-            }
-        }
-        if (searchQuery) {
-            decomposed.push({
-                scopes: [],
-                title: searchQuery,
-                tooltip: 'Search all',
-                href: buildHref([], searchQuery)
-            });
-
-            if (currentScopes.length > 0) {
-                decomposed.push({
-                    scopes: currentScopes,
-                    title: searchQuery,
-                    tooltip: 'Search in current',
-                    href: buildHref(currentScopes, searchQuery)
-                });
-            }
-        }
-        return decomposed;
-    }, [scopes, searchQuery, buildHref, currentScopes]);
-
-    const handleScopeSelect = useCallback((title, type, slug) => {
-        setScopes(prevScopes => {
-            const newScopes = [...prevScopes];
-            const existingScopeIndex = newScopes.findIndex(scope => scope.type === type);
-            if (existingScopeIndex !== -1) {
-                newScopes[existingScopeIndex] = { type, title, slug };
-            } else {
-                newScopes.push({ type, title, slug });
-            }
-            return newScopes;
-        });
-        setSearchQuery('');
+    const searchIn = useCallback((id) => {
+        setPlace(id);
         setActiveIndex(-1);
-        setScopeSuggestions([]);
-        setFileSuggestions([]);
         inputRef.current?.focus();
-    }, [setScopes]);
+    }, []);
 
-    const handleSearchChange = useCallback((e) => {
-        const newQuery = e.target.value;
-        setSearchQuery(newQuery);
-        setActiveIndex(-1);
-        if (newQuery !== '') {
-            fetchSuggestions(scopes, newQuery);
+    const pickScope = useCallback(({ type, title, slug }) => {
+        setPickedScopes([...scopes.filter(scope => scope.type !== type), { type, title, slug, isAnyVersion: true }]);
+        setSearchQuery('');
+        searchIn('picked');
+    }, [scopes, setPickedScopes, searchIn]);
+
+    const groups = useMemo(() => {
+        const manual = scopes.find(({ type }) => type === 'manual');
+        const isNew = ({ type }) => !scopes.some(scope => scope.type === type) && !(manual && type === 'vendor');
+        const scopeRow = icon => ({ type, title, slug }) => ({
+            title,
+            query,
+            icon,
+            type: icon === 'filter' ? type : undefined,
+            onClick: () => pickScope({ type, title, slug }),
+        });
+        const newFilters = filters.filter(isNew);
+        const found = [
+            { title: 'Manuals', rows: newFilters.filter(({ type }) => type === 'manual').map(scopeRow('manual')) },
+            { title: 'Filters', rows: newFilters.filter(({ type }) => type !== 'manual').map(scopeRow('filter')) },
+            {
+                title: 'Pages',
+                rows: pages.map(({ title, packageName, path, href }) => ({
+                    title,
+                    query,
+                    href,
+                    titleIsHtml: true,
+                    icon: 'page',
+                    meta: [!manual && packageName, pagePath(path)].filter(Boolean).join(' · '),
+                })),
+            },
+        ].filter(({ rows }) => rows.length > 0);
+
+        const last = [];
+        if (query && status === 'done' && found.length === 0) {
+            if (scopes.length > 0) {
+                last.push({ title: `Search all documentation for “${query}”`, onClick: () => searchIn('all') });
+            }
+        } else if (query) {
+            last.push({ title: `Show all results for “${query}”`, href: buildHref(scopes, query) });
+        } else if (manual?.isAnyVersion) {
+            last.push({ title: `Open ${manual.title}`, icon: 'manual', href: `/${manual.slug}` });
         }
-    }, [scopes, fetchSuggestions]);
 
-    const totalItems = decomposedScopes.length + (isLoading ? 0 : scopeSuggestions.length + fileSuggestions.length);
-    const optionId = index => `search-modal-option-${index}`;
+        return last.length > 0 ? [...found, { rows: last }] : found;
+    }, [scopes, query, filters, pages, status, pickScope, searchIn]);
 
-    const handleKeyDown = useCallback((e) => {
+    const totalItems = groups.reduce((sum, { rows }) => sum + rows.length, 0);
+    const active = activeIndex < totalItems ? activeIndex : -1;
+
+    let message = '';
+    if (query && status === 'loading') {
+        message = 'Searching...';
+    } else if (query && status === 'error') {
+        message = 'The search does not answer right now. Please try again in a moment.';
+    } else if (query && status === 'done' && pages.length + filters.length === 0) {
+        message = scopes.length > 0
+            ? `Nothing in ${placeLabel} matches “${query}”.`
+            : `Nothing matches “${query}”. Check the spelling or try fewer words.`;
+    }
+
+    const handleKeyDown = (e) => {
         switch (e.key) {
             case 'Backspace':
-                if (inputRef.current?.selectionEnd === 0) {
-                    setScopes(prevScopes => prevScopes.slice(0, -1));
+                if (searchQuery === '' && place === 'picked') {
+                    const rest = pickedScopes.slice(0, -1);
+                    setPickedScopes(rest);
+                    if (rest.length === 0) {
+                        searchIn('all');
+                    }
                 }
                 break;
             case 'ArrowDown':
                 e.preventDefault();
-                setActiveIndex(prev => (prev < totalItems - 1 ? prev + 1 : -1));
+                setActiveIndex(active < totalItems - 1 ? active + 1 : -1);
                 break;
             case 'ArrowUp':
                 e.preventDefault();
-                setActiveIndex(prev => (prev > -1 ? prev - 1 : totalItems - 1));
+                setActiveIndex(active > -1 ? active - 1 : totalItems - 1);
                 break;
             case 'Enter':
                 e.preventDefault();
-                if (activeIndex >= 0) {
-                    suggestionsRef.current[activeIndex]?.click();
-                } else {
-                    window.location.href = buildHref(scopes, searchQuery);
+                if (active >= 0) {
+                    optionsRef.current[active]?.click();
+                } else if (query) {
+                    window.location.href = buildHref(scopes, query);
                 }
                 break;
         }
-    }, [activeIndex, totalItems, scopes, searchQuery, buildHref]);
+    };
 
     useEffect(() => {
-        if (activeIndex >= 0) {
-            suggestionsRef.current[activeIndex]?.scrollIntoView({
-                behavior: 'smooth',
-                block: 'nearest',
-                inline: 'nearest'
-            });
+        if (active >= 0) {
+            optionsRef.current[active]?.scrollIntoView?.({ block: 'nearest' });
         }
-    }, [activeIndex]);
+    }, [active]);
 
     useEffect(() => {
         const dialog = dialogRef.current;
@@ -214,110 +195,103 @@ const SearchModal = ({ isOpen, onClose }) => {
         };
     }, [onClose]);
 
+    let index = -1;
+
     return (
         <dialog ref={dialogRef} id="search-modal" className="search-dialog" closedby="any" aria-label="Search documentation">
-            <div className="search-dialog-form" onClick={() => setActiveIndex(-1)}>
+            <div className="search-dialog-form">
                 <span className="search-dialog-icon" aria-hidden="true"><i className="fa-solid fa-magnifying-glass"></i></span>
-                {scopes.map((scope, index) => (
-                    <span key={`scope-${index}`} className="tag-label">
-                        {scope.type && `${scope.type}: `}{scope.title}
-                    </span>
-                ))}
                 <input
                     ref={inputRef}
-                    autoComplete='off'
-                    name='q'
+                    autoComplete="off"
+                    name="q"
                     autoFocus
                     type="text"
+                    enterKeyHint="search"
                     role="combobox"
                     aria-autocomplete="list"
                     aria-expanded={totalItems > 0}
                     aria-controls="search-modal-options"
-                    aria-activedescendant={activeIndex >= 0 && activeIndex < totalItems ? optionId(activeIndex) : undefined}
+                    aria-activedescendant={active >= 0 ? optionId(active) : undefined}
                     className="search-dialog-input"
                     aria-label="Search documentation"
-                    placeholder={scopes?.length > 0 ? 'search in this scope...' : 'Search documentation...'}
+                    placeholder="Search documentation..."
                     value={searchQuery}
-                    onChange={handleSearchChange}
+                    onChange={(e) => {
+                        setSearchQuery(e.target.value);
+                        setActiveIndex(-1);
+                    }}
                     onKeyDown={handleKeyDown}
                 />
-                {!searchQuery && scopes.length === 0 && (
-                    <kbd className="search-dialog-hint d-none d-md-block" aria-hidden="true">
-                        {/mac/i.test(navigator.platform) ? '⌘' : 'Ctrl'} K
-                    </kbd>
-                )}
-                {(searchQuery || scopes.length > 0) && (
+                {searchQuery && (
                     <button
                         type="button"
+                        tabIndex={-1}
                         className="code-block-action"
                         aria-label="Clear search"
                         onClick={() => {
                             setSearchQuery('');
-                            setScopes([]);
                             setActiveIndex(-1);
                             inputRef.current?.focus();
                         }}
                     >
-                        <i className="fa-solid fa-circle-xmark"></i>
+                        <i className="fa-solid fa-circle-xmark" aria-hidden="true"></i>
                     </button>
                 )}
+                {/* The keys do the same as these two buttons, so Tab leads straight to the places */}
+                <button type="button" tabIndex={-1} className="search-dialog-hint" aria-label="Esc, close search" onClick={() => dialogRef.current?.close()}>Esc</button>
             </div>
-            <p className="visually-hidden" role="status">
-                {searchQuery && (isLoading ? 'Searching...' : `${totalItems} ${totalItems === 1 ? 'suggestion' : 'suggestions'}`)}
-            </p>
-            {isLoading && <p className="search-dialog-message" aria-hidden="true">Searching...</p>}
-            {totalItems > 0 && (
-                <div className="search-dialog-results" id="search-modal-options" role="listbox" aria-label="Suggestions">
-                    {decomposedScopes.length > 0 && <div role="group" aria-label="Search in">
-                        {decomposedScopes.map((item, index) => (
-                            <SuggestRow
-                                key={`decomposed-${index}`}
-                                id={optionId(index)}
-                                scopes={item.scopes}
-                                title={item.title}
-                                tooltip={item.tooltip}
-                                isActive={activeIndex === index}
-                                ref={el => suggestionsRef.current[index] = el}
-                                href={item.href}
-                            />
-                        ))}
-                    </div>}
-                    {!isLoading && (
-                        <>
-                            {scopeSuggestions.length > 0 && <div role="group" aria-label="Filters">
-                                {scopeSuggestions.map(({ title, type, slug }, index) => (
-                                    <SuggestRow
-                                        key={`scope-${index}`}
-                                        id={optionId(index + decomposedScopes.length)}
-                                        title={title}
-                                        type={type}
-                                        isActive={activeIndex === (index + decomposedScopes.length)}
-                                        ref={el => suggestionsRef.current[index + decomposedScopes.length] = el}
-                                        tooltip="Filter for this"
-                                        onClick={() => handleScopeSelect(title, type, slug)}
-                                    />
-                                ))}
-                            </div>}
-                            {fileSuggestions.length > 0 && <div role="group" aria-label="Pages">
-                                {fileSuggestions.map(({ title, packageName, href }, index) => (
-                                    <SuggestRow
-                                        key={`file-${index}`}
-                                        id={optionId(index + decomposedScopes.length + scopeSuggestions.length)}
-                                        title={title}
-                                        packageName={packageName}
-                                        titleIsHtml
-                                        isActive={activeIndex === (index + decomposedScopes.length + scopeSuggestions.length)}
-                                        href={href}
-                                        ref={el => suggestionsRef.current[index + decomposedScopes.length + scopeSuggestions.length] = el}
-                                        tooltip="Open this page"
-                                        icon="file"
-                                    />
-                                ))}
-                            </div>}
-                        </>
-                    )}
+            {places.length > 1 && (
+                <div className="search-dialog-scope" role="group" aria-label="Search in">
+                    {places.map(({ id, label }) => (
+                        <button
+                            key={id}
+                            type="button"
+                            className={`chip ${id === place ? 'is-active' : ''}`}
+                            aria-pressed={id === place}
+                            onClick={() => searchIn(id)}
+                        >
+                            {label}
+                        </button>
+                    ))}
                 </div>
             )}
+            <p className="visually-hidden" role="status">
+                {message || (query && `${totalItems} ${totalItems === 1 ? 'suggestion' : 'suggestions'}`)}
+            </p>
+            {message && (status !== 'loading' || pages.length + filters.length === 0) && <p className="search-dialog-message" aria-hidden="true">{message}</p>}
+            {totalItems > 0 && (
+                <div className="search-dialog-results" id="search-modal-options" role="listbox" aria-label="Suggestions">
+                    {groups.map(({ title: groupTitle, rows }) => {
+                        const options = rows.map((row) => {
+                            index += 1;
+                            const at = index;
+                            return (
+                                <SuggestRow
+                                    key={optionId(at)}
+                                    {...row}
+                                    id={optionId(at)}
+                                    isActive={active === at}
+                                    ref={(el) => { optionsRef.current[at] = el; }}
+                                />
+                            );
+                        });
+                        return groupTitle
+                            ? (
+                                <div key={groupTitle} role="group" aria-label={groupTitle}>
+                                    <p className="search-field-group-title" aria-hidden="true">{groupTitle}</p>
+                                    {options}
+                                </div>
+                            )
+                            : <React.Fragment key="last">{options}</React.Fragment>;
+                    })}
+                </div>
+            )}
+            <p className="search-dialog-help search-dialog-keys">
+                <span><kbd className="search-dialog-hint">↑</kbd> <kbd className="search-dialog-hint">↓</kbd> Move</span>
+                <span><kbd className="search-dialog-hint">Enter</kbd> Open</span>
+                {places.length > 1 && <span><kbd className="search-dialog-hint">Tab</kbd> Change where to search</span>}
+            </p>
         </dialog>
     );
 };

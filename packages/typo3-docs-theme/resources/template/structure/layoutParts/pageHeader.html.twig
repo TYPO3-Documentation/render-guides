@@ -11,6 +11,9 @@
                     <img src="{{ getRelativePath('_resources/img/typo3-soul.svg') }}" alt="TYPO3" class="navbar-brand-logo"> <span class="navbar-brand-name">Documentation</span>
                 </span>
             </a>
+            <a class="navbar-search" href="https://docs.typo3.org/search/" aria-label="Search" data-open-search>
+                <span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg class="icon-color" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g fill="currentColor"><path d="M13.92 15c-.29 0-.56-.12-.76-.32l-2.89-2.88c-.98.68-2.16 1.04-3.36 1.04C3.65 12.85 1 10.2 1 6.92 1 3.65 3.65 1 6.92 1s5.92 2.65 5.92 5.92c0 1.19-.36 2.37-1.04 3.36l2.89 2.89c.19.19.31.47.31.76 0 .58-.49 1.07-1.08 1.07m-7-12.58c-2.48 0-4.5 2.02-4.5 4.5s2.02 4.5 4.5 4.5 4.5-2.02 4.5-4.5-2.02-4.5-4.5-4.5"/></g></svg></span></span>
+            </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainnavigation" aria-controls="mainnavigation" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -33,7 +36,7 @@
                 </ul>
                 <ul class="navbar-nav">
                     {# search.jsx takes over this item #}
-                    <li class="nav-item docs-search" id="global-search-root">
+                    <li class="nav-item nav-item-search is-field" id="global-search-root">
                         <a class="nav-link" href="https://docs.typo3.org/search/">
                             <span class="icon icon-size-auto icon-state-default"><span class="icon-markup"><svg class="icon-color" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><g fill="currentColor"><path d="M13.92 15c-.29 0-.56-.12-.76-.32l-2.89-2.88c-.98.68-2.16 1.04-3.36 1.04C3.65 12.85 1 10.2 1 6.92 1 3.65 3.65 1 6.92 1s5.92 2.65 5.92 5.92c0 1.19-.36 2.37-1.04 3.36l2.89 2.89c.19.19.31.47.31.76 0 .58-.49 1.07-1.08 1.07m-7-12.58c-2.48 0-4.5 2.02-4.5 4.5s2.02 4.5 4.5 4.5 4.5-2.02 4.5-4.5-2.02-4.5-4.5-4.5"/></g></svg></span></span>
                             <span class="nav-item-label">Search</span>
@@ -57,7 +60,7 @@
     </nav>
     <script src="{{ getRelativePath('_resources/hottie-ui/navbar.js') }}"></script>
     {# Filled by search-form.js with the manual's path, read by SearchModal.jsx #}
-    <select id="searchscope" hidden aria-hidden="true">
+    <select id="searchscope"{% if env.projectNode.title %} data-manual="{{ env.projectNode.title }}"{% endif %} hidden aria-hidden="true">
         <option value="">Search all</option>
     </select>
 </header>

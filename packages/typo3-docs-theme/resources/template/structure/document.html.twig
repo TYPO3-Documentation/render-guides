@@ -38,7 +38,7 @@
 {% endblock %}
 
 {% block page_actions %}
-    <div class="docs-page-actions">
+    <div class="d-none d-lg-flex d-print-none gap-2 float-lg-end mb-2 ms-3">
         {%- set reportIssueLink = getReportIssueLink() -%}
         {%- if (reportIssueLink)  %}
             <a class="btn btn-sm btn-default" href="{{ reportIssueLink }}" id="btnReportIssue" rel="nofollow noopener" target="_blank">
@@ -89,7 +89,7 @@
 
     {% if pagerLinks|length > 0 %}
         <nav aria-label="Page navigation">
-            <ul class="pagination justify-content-center">
+            <ul class="pagination justify-content-center mt-5">
                 {%- for link in pagerLinks -%}
                     {%- if link.relation=='prev' -%}
                         <li class="page-item">

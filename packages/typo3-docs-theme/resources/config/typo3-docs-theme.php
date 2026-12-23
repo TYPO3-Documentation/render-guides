@@ -27,6 +27,7 @@ use T3Docs\Typo3DocsTheme\Compiler\NodeTransformers\CollectTypoScriptOptionsTran
 use T3Docs\Typo3DocsTheme\Compiler\NodeTransformers\CollectViewHelpersTransformer;
 use T3Docs\Typo3DocsTheme\Compiler\NodeTransformers\DescribeFluidViewHelpersTransformer;
 use T3Docs\Typo3DocsTheme\Compiler\NodeTransformers\DescribeTypoScriptTransformer;
+use T3Docs\Typo3DocsTheme\Compiler\NodeTransformers\NestedTabsNodeTransformer;
 use T3Docs\Typo3DocsTheme\Compiler\NodeTransformers\CollectPrefixLinkTargetsTransformer;
 use T3Docs\Typo3DocsTheme\Compiler\NodeTransformers\ConfvalMenuNodeTransformer;
 use T3Docs\Typo3DocsTheme\Compiler\NodeTransformers\RedirectsNodeTransformer;
@@ -178,6 +179,8 @@ return static function (ContainerConfigurator $container): void {
         ->set(CodeInHeadlineNodeTransformer::class)
         ->tag('phpdoc.guides.compiler.nodeTransformers')
         ->set(RemovePrivateIssueParagraphsTransformer::class)
+        ->tag('phpdoc.guides.compiler.nodeTransformers')
+        ->set(NestedTabsNodeTransformer::class)
         ->tag('phpdoc.guides.compiler.nodeTransformers')
         ->set(TableCellDirectivesTransformer::class)
         ->tag('phpdoc.guides.compiler.nodeTransformers')

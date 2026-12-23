@@ -8,8 +8,6 @@
   const SELECTOR_PERMALINK_RST = '#permalink-rst';
   const SELECTOR_PERMALINK_MD = '#permalink-md';
   const SELECTOR_PERMALINK_HTML = '#permalink-html';
-  const SELECTOR_ALERT_SUCCESS = '#permalink-alert-success';
-  const SELECTOR_COPY_BUTTON = '.copy-button';
 
   function generateUri(section, rstAnchor) {
     // Firefox returns the string "null", whereas Chromium returns "file://"
@@ -50,7 +48,7 @@
     }
   }
 
-  function updateInputsAndTextareas(linkReferenceModal, header, headerText, uri, rstLink, shortUri) {
+  function updateLinks(linkReferenceModal, header, headerText, uri, rstLink, shortUri) {
     if (header) {
       // `header` is the headerlink's title attribute (a heading label); render
       // it as text so doc-author content cannot inject markup.
@@ -58,60 +56,29 @@
     }
     if (uri === null) {
       // this can happen when opening a local file
-      linkReferenceModal.querySelector(SELECTOR_PERMALINK_URI).value = '';
-      linkReferenceModal.querySelector(SELECTOR_PERMALINK_HTML).value = '';
-      linkReferenceModal.querySelector(SELECTOR_PERMALINK_MD).value = '';
-      linkReferenceModal.querySelector(SELECTOR_PERMALINK_SHORT).value = '';
+      linkReferenceModal.querySelector(SELECTOR_PERMALINK_URI).textContent = '';
+      linkReferenceModal.querySelector(SELECTOR_PERMALINK_HTML).textContent = '';
+      linkReferenceModal.querySelector(SELECTOR_PERMALINK_MD).textContent = '';
+      linkReferenceModal.querySelector(SELECTOR_PERMALINK_SHORT).textContent = '';
     } else {
-      linkReferenceModal.querySelector(SELECTOR_PERMALINK_URI).value = uri;
-      linkReferenceModal.querySelector(SELECTOR_PERMALINK_SHORT).value = shortUri;
-      linkReferenceModal.querySelector(SELECTOR_PERMALINK_MD).value = `[${headerText}](${shortUri})`;
-      linkReferenceModal.querySelector(SELECTOR_PERMALINK_HTML).value = `<a href="${uri}">${headerText}</a>`;
+      linkReferenceModal.querySelector(SELECTOR_PERMALINK_URI).textContent = uri;
+      linkReferenceModal.querySelector(SELECTOR_PERMALINK_SHORT).textContent = shortUri;
+      linkReferenceModal.querySelector(SELECTOR_PERMALINK_MD).textContent = `[${headerText}](${shortUri})`;
+      linkReferenceModal.querySelector(SELECTOR_PERMALINK_HTML).textContent = `<a href="${uri}">${headerText}</a>`;
     }
-    const rstInput = linkReferenceModal.querySelector(SELECTOR_PERMALINK_RST);
-    const rstSection = rstInput.closest('div');
+    const rstCode = linkReferenceModal.querySelector(SELECTOR_PERMALINK_RST);
+    const rstSection = rstCode.closest('div');
     if (rstLink === '') {
       // this happens in the single html file for links that have no anchor
       rstSection.classList.add('d-none')
     } else {
       rstSection.classList.remove('d-none')
-      rstInput.value = rstLink;
-    }
-  }
-
-  function htmlEscape(text) {
-    const div = document.createElement('div');
-    div.textContent = text;
-    return div.innerHTML;
-  }
-
-  function handleCopyButtons(linkReferenceModal) {
-    const alertSuccessDiv = linkReferenceModal.querySelector(SELECTOR_ALERT_SUCCESS);
-    const copyButtons = linkReferenceModal.querySelectorAll(SELECTOR_COPY_BUTTON);
-    if (!navigator.clipboard || !navigator.clipboard.writeText) {
-      console.info('"navigator.clipboard.writeText" is not available. Update to a modern browser to copy code to the system\'s clipboard');
-      copyButtons.forEach(button => button.disabled = true);
-    } else {
-      copyButtons.forEach(button => {
-        button.addEventListener('click', function () {
-          const targetId = this.getAttribute('data-target');
-          const targetElement = linkReferenceModal.querySelector(`#${targetId}`);
-          if (!targetElement) {
-            console.warn('Cannot copy link as no input is available!');
-            return;
-          }
-          alertSuccessDiv.classList.remove('d-none');
-          alertSuccessDiv.innerHTML = `Snippet <code>${htmlEscape(targetElement.value)}</code> was copied to your clipboard.`;
-          navigator.clipboard.writeText(targetElement.value);
-        });
-      });
+      rstCode.textContent = rstLink;
     }
   }
 
   const linkReferenceModal = document.querySelector(SELECTOR_MODAL);
   if (linkReferenceModal) {
-    // The copy buttons are static in the template: bind them once, not on every open.
-    handleCopyButtons(linkReferenceModal);
     linkReferenceModal.addEventListener('show.bs.modal', function (event) {
       const item = event.relatedTarget;
       const section = item.closest('section');
@@ -132,7 +99,7 @@
       const rstUri = shortUri || (filename === '' ? '' : uri);
       const rstLink = rstLinkData ? rstLinkData : generateRstLink(headerText, rstUri);
 
-      updateInputsAndTextareas(linkReferenceModal, header, headerText, uri, rstLink, shortUri || uri);
+      updateLinks(linkReferenceModal, header, headerText, uri, rstLink, shortUri || uri);
 
     });
   }

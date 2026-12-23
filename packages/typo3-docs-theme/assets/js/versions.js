@@ -106,13 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const sortedData = [...versionData].sort((a, b) => compareVersionsDescending(a.version, b.version));
 
-    // "main" and "draft" are ahead of the releases, so neither current nor old
-    const isRelease = version => /^\d/.test(version);
-    const newestRelease = sortedData.find(item => isRelease(item.version))?.version;
-    const isCurrent = currentVersion === newestRelease;
-    const isOld = isRelease(currentVersion) && !isCurrent;
-    versionSelect.classList.toggle('is-current', isCurrent);
-    versionSelect.classList.toggle('is-old', isOld);
+    renderVersionState(currentVersion, sortedData.map(item => item.version));
 
     sortedData.forEach(item => {
       if (!seen.has(item.version)) {
@@ -121,7 +115,6 @@ document.addEventListener('DOMContentLoaded', () => {
         option.textContent = item.version;
         if (item.version === currentVersion) {
           option.selected = true;
-          if (isOld) option.label = `${item.version} (old)`;
         }
         versionSelect.appendChild(option);
         seen.add(item.version);
@@ -136,6 +129,24 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // "main" and "draft" are ahead of the releases, so they have no state
+  function renderVersionState(version, sortedVersions) {
+    const badge = document.getElementById('versionState');
+    const isRelease = version => /^\d/.test(version);
+    if (!badge || !isRelease(version)) {
+      return;
+    }
+
+    // Only the manuals of TYPO3 itself count their versions like TYPO3 does
+    const isTypo3Manual = /\/[cm]\/typo3\//.test(currentURL);
+    const ltsVersions = (versionSelect.dataset.ltsVersions ?? '').split(' ');
+    const isCurrent = version === sortedVersions.find(isRelease);
+    const isLts = isTypo3Manual && ltsVersions.includes(version);
+
+    badge.textContent = isCurrent ? 'Current version' : isLts ? 'LTS version' : 'Old version';
+    badge.className = `badge badge-${isCurrent || isLts ? 'success' : 'warning'}`;
+    badge.hidden = false;
+  }
 
   function humanizeLanguage(langCode) {
     const map = {

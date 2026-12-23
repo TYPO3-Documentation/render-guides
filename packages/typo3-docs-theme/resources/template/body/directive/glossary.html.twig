@@ -1,4 +1,4 @@
-<nav class="docs-glossary-index" aria-label="Letters">
+<nav class="docs-glossary-index position-sticky top-0 z-1 d-flex flex-wrap gap-1 mb-4 py-2 bg-body" aria-label="Letters">
     {% for letter, terms in node.entries %}
         <a class="btn btn-sm btn-default" href="#{{ letter }}">{{ letter }}</a>
     {% endfor %}

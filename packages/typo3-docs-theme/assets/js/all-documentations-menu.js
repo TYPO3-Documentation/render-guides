@@ -9,7 +9,7 @@ class AllDocumentationsMenu extends AllDocumentationsMenuBase {
   }
 
   setupComponent() {
-    this.classList.add('all-documentations-menu');
+    this.classList.add('flyout-groups');
     this.replaceChildren(...this.data.map(category => this.createDocumentationCategory(category)));
 
     // An empty panel says nothing about why it is empty, and the reason is
@@ -19,10 +19,6 @@ class AllDocumentationsMenu extends AllDocumentationsMenuBase {
       note.textContent = this.unavailableMessage;
       this.appendChild(note);
     }
-  }
-
-  createClassName(name) {
-    return `all-documentations-menu-${name}`;
   }
 
   createDocumentationVersionBadge(version) {
@@ -37,6 +33,7 @@ class AllDocumentationsMenu extends AllDocumentationsMenuBase {
     const listItemElement = document.createElement('li');
     const anchorElement = document.createElement('a');
     anchorElement.setAttribute('href', documentation.href);
+    anchorElement.classList.add('flyout-group-link');
     anchorElement.innerHTML = documentation.name;
 
     listItemElement.appendChild(anchorElement);
@@ -46,7 +43,7 @@ class AllDocumentationsMenu extends AllDocumentationsMenuBase {
     }
 
     const versionsElement = document.createElement('div');
-    versionsElement.classList.add(this.createClassName('versions'));
+    versionsElement.classList.add('d-flex', 'flex-wrap', 'gap-1');
 
     for (const version of documentation.children) {
       versionsElement.appendChild(this.createDocumentationVersionBadge(version))
@@ -63,10 +60,9 @@ class AllDocumentationsMenu extends AllDocumentationsMenuBase {
 
   createDocumentationCategory(category) {
     const section = document.createElement('div');
-    section.classList.add('category');
 
     const header = this.createDocumentationCategoryHeader(category.name, category.href);
-    header.classList.add(this.createClassName('category-header'));
+    header.classList.add('flyout-group-title');
     section.appendChild(header);
 
     if (!category.children || !category.children.length) {
@@ -74,7 +70,7 @@ class AllDocumentationsMenu extends AllDocumentationsMenuBase {
     }
 
     const docsListElement = document.createElement('ul');
-    docsListElement.classList.add(this.createClassName('documentations'))
+    docsListElement.classList.add('flyout-group-list')
 
     for (const child of category.children) {
       docsListElement.appendChild(this.createDocumentationLink(child));

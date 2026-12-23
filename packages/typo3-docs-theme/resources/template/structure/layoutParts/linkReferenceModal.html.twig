@@ -10,20 +10,19 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <div class="alert alert-success d-none" id="permalink-alert-success" role="alert"></div>
                 <div class="mb-3">
                     <div class="permalink-short-wrapper">
-                        <label for="permalink-short" class="col-form-label">Permalink (Shortlink)</label>
-                        <div class="input-group">
-                            <input class="form-control font-monospace" id="permalink-short" readonly>
-                            <button type="button" class="btn btn-default copy-button" data-target="permalink-short" aria-label="Copy permalink (shortlink)"><i class="fa-regular fa-clone"></i></button>
+                        <div class="form-label">Permalink (Shortlink)</div>
+                        <div class="code-copy">
+                            <pre class="code-box" id="permalink-short"></pre>
+                            <button type="button" class="code-copy-button" data-copy-code aria-label="Copy permalink (shortlink)"><i class="fa-regular fa-clone" aria-hidden="true"></i><span>Copy</span></button>
                         </div>
-                        <p><em>Copy and freely share the link</em></p>
+                        <p class="mt-1"><em>Copy and freely share the link</em></p>
                     </div>
-                    <label for="permalink-uri" class="col-form-label">URL</label>
-                    <div class="input-group">
-                        <input class="form-control font-monospace" id="permalink-uri" readonly>
-                        <button type="button" class="btn btn-default copy-button" data-target="permalink-uri" aria-label="Copy URL"><i class="fa-regular fa-clone"></i></button>
+                    <div class="form-label">URL</div>
+                    <div class="code-copy">
+                        <pre class="code-box" id="permalink-uri"></pre>
+                        <button type="button" class="code-copy-button" data-copy-code aria-label="Copy URL"><i class="fa-regular fa-clone" aria-hidden="true"></i><span>Copy</span></button>
                     </div>
                 </div>
                 <div class="mb-3">
@@ -34,26 +33,26 @@
                         {% endif -%}
                         The link below can be used, but is prone to change if the page gets moved.
                     </div>
-                    <label for="permalink-rst" class="col-form-label">Link in reStructuredText (reST)</label>
-                    <div class="input-group">
-                        <textarea class="form-control font-monospace" id="permalink-rst" readonly></textarea>
-                        <button type="button" class="btn btn-default copy-button" data-target="permalink-rst" aria-label="Copy reStructuredText link"><i class="fa-regular fa-clone"></i></button>
+                    <div class="form-label">Link in reStructuredText (reST)</div>
+                    <div class="code-copy">
+                        <pre class="code-box" id="permalink-rst"></pre>
+                        <button type="button" class="code-copy-button" data-copy-code aria-label="Copy reStructuredText link"><i class="fa-regular fa-clone" aria-hidden="true"></i><span>Copy</span></button>
                     </div>
-                    <p><em>Copy this link into your TYPO3 manual.</em></p>
+                    <p class="mt-1"><em>Copy this link into your TYPO3 manual.</em></p>
                 </div>
                 <div class="mb-3">
-                    <label for="permalink-md" class="col-form-label">Link in Markdown</label>
-                    <div class="input-group">
-                        <textarea class="form-control font-monospace" id="permalink-md" readonly></textarea>
-                        <button type="button" class="btn btn-default copy-button" data-target="permalink-md" aria-label="Copy Markdown link"><i class="fa-regular fa-clone"></i></button>
+                    <div class="form-label">Link in Markdown</div>
+                    <div class="code-copy">
+                        <pre class="code-box" id="permalink-md"></pre>
+                        <button type="button" class="code-copy-button" data-copy-code aria-label="Copy Markdown link"><i class="fa-regular fa-clone" aria-hidden="true"></i><span>Copy</span></button>
                     </div>
                 </div>
                 <div class="mb-3">
-                    <label for="permalink-html" class="col-form-label">Link in HTML</label>
-                    {# @TODO When stable, use the permalink-short in this textarea instead of the "long" URL #}
-                    <div class="input-group">
-                        <textarea class="form-control font-monospace" id="permalink-html" readonly></textarea>
-                        <button type="button" class="btn btn-default copy-button" data-target="permalink-html" aria-label="Copy HTML link"><i class="fa-regular fa-clone"></i></button>
+                    <div class="form-label">Link in HTML</div>
+                    {# @TODO When stable, use the permalink-short here instead of the "long" URL #}
+                    <div class="code-copy">
+                        <pre class="code-box" id="permalink-html"></pre>
+                        <button type="button" class="code-copy-button" data-copy-code aria-label="Copy HTML link"><i class="fa-regular fa-clone" aria-hidden="true"></i><span>Copy</span></button>
                     </div>
                 </div>
             </div>

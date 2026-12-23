@@ -28,9 +28,9 @@ Strong button for emphasis, size m
 
 ..  rst-class:: horizbuttons-primary-m
 
-*   horizbuttons-primary-m
-*   two
-*   three `with link <#>`__
+*   `horizbuttons-primary-m <#>`__
+*   `two <#>`__
+*   `three <#>`__
 
 
 horizbuttons-default-m
@@ -40,9 +40,9 @@ Default butons, size m
 
 ..  rst-class:: horizbuttons-default-m
 
-*   horizbuttons-default-m
-*   two
-*   three `with link <#>`__
+*   `horizbuttons-default-m <#>`__
+*   `two <#>`__
+*   `three <#>`__
 
 
 horizbuttons-primary-xxl
@@ -52,9 +52,9 @@ Strong button for emphasis,
 
 ..  rst-class:: horizbuttons-primary-xxl
 
-*   horizbuttons-primary-xxl
-*   two
-*   three `with link <#>`__
+*   `horizbuttons-primary-xxl <#>`__
+*   `two <#>`__
+*   `three <#>`__
 
 
 horizbuttons-default-xxl
@@ -64,9 +64,9 @@ Shall be very striking and unusual, something to not be be overseen.
 
 ..  rst-class:: horizbuttons-default-xxl
 
-*   horizbuttons-default-xxl
-*   two
-*   three `with link <#>`__
+*   `horizbuttons-default-xxl <#>`__
+*   `two <#>`__
+*   `three <#>`__
 
 Buttons on Cards
 ================

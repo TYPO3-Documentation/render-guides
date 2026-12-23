@@ -1,5 +1,5 @@
 {%- set interlinkShortcode = getSettings('interlink_shortcode') -%}
-<div class="modal fade" id="generalModal" tabindex="-1" aria-labelledby="linkReferenceModalLabel"
+<div class="modal fade" id="generalModal" tabindex="-1" aria-labelledby="generalModalLabel"
     aria-hidden="true" data-current-filename="{{ getCurrentFilename() }}"
 >
     <div class="modal-dialog modal-lg">
@@ -9,7 +9,6 @@
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <div class="alert alert-success d-none" id="general-alert-success" role="alert"></div>
                 <div id="generalModalContent">
                 </div>
             </div>

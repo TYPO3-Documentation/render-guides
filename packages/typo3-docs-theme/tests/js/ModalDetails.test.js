@@ -20,7 +20,6 @@ const setupModalDom = () => {
         ['span', 'generalModalLabel'],
         ['div', 'generalModalContent'],
         ['div', 'generalModalCustomButtons'],
-        ['div', 'general-alert-success'],
     ]) {
         const child = document.createElement(tag);
         child.id = id;
@@ -109,6 +108,14 @@ describe('code info modal details', () => {
 
         expect(content.textContent).toContain('The main configuration is achieved');
         expect(content.querySelector('code')).toBeNull();
+    });
+
+    it('shows code, name and use statement in boxes to copy', async () => {
+        const content = await openModal({ code: 'Foo<Bar>', fqn: '\\Vendor\\Foo' });
+
+        expect([...content.querySelectorAll('.code-copy > pre.code-box')].map((box) => box.textContent))
+            .toEqual(['Foo<Bar>', '\\Vendor\\Foo', 'use \\Vendor\\Foo;']);
+        expect(content.querySelectorAll('.code-copy > button[data-copy-code]')).toHaveLength(3);
     });
 
     it('escapes markup arriving in signature or summary', async () => {

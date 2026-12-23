@@ -41,6 +41,11 @@ Simple Tabs
 Nested Tabs
 ===========
 
+..  warning::
+
+    Avoid tabs inside of tabs. Readers miss content that is hidden twice.
+    Use headings or separate pages instead.
+
 .. tabs::
 
    .. tab:: Stars

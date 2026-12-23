@@ -134,6 +134,7 @@ final class TwigExtension extends AbstractExtension
             new TwigFunction('getPagerLinks', $this->getPagerLinks(...), ['is_safe' => ['html'], 'needs_context' => true]),
             new TwigFunction('getPrevNextLinks', $this->getPrevNextLinks(...), ['is_safe' => ['html'], 'needs_context' => true]),
             new TwigFunction('getSettings', $this->getSettings(...), ['is_safe' => ['html'], 'needs_context' => true]),
+            new TwigFunction('getLtsVersions', $this->getLtsVersions(...)),
             new TwigFunction('getTYPO3Version', $this->getTYPO3Version(...), ['is_safe' => ['html'], 'needs_context' => false]),
             new TwigFunction('isNoSearch', $this->isNoSearch(...), ['is_safe' => ['html'], 'needs_context' => true]),
             new TwigFunction('copyDownload', $this->copyDownload(...), ['is_safe' => ['html'], 'needs_context' => true]),
@@ -1381,6 +1382,16 @@ final class TwigExtension extends AbstractExtension
     public function getSettings(array $context, string $key, string $default = ''): string
     {
         return $this->themeSettings->getSettings($key, $default);
+    }
+
+    /**
+     * The LTS versions of TYPO3 that are still maintained, such as "13.4"
+     *
+     * @return list<string>
+     */
+    public function getLtsVersions(): array
+    {
+        return array_values(array_map(static fn(Typo3VersionMapping $version): string => $version->getVersion(), Typo3VersionMapping::getLtsVersions()));
     }
 
     public function getTYPO3Version(): string

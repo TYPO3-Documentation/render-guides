@@ -1,37 +1,7 @@
+import { codeCopy, htmlEscape } from './code-copy.js';
+
 (() => {
   const SELECTOR_MODAL = '#generalModal';
-  const SELECTOR_COPY_BUTTON = '.copy-button';
-  const SELECTOR_ALERT_SUCCESS = '#general-alert-success';
-
-  function handleCopyButtons(generalModal) {
-    const alertSuccessDiv = generalModal.querySelector(SELECTOR_ALERT_SUCCESS);
-    const copyButtons = generalModal.querySelectorAll(SELECTOR_COPY_BUTTON);
-    if (!navigator.clipboard || !navigator.clipboard.writeText) {
-      console.info('"navigator.clipboard.writeText" is not available. Update to a modern browser to copy code to the system\'s clipboard');
-      copyButtons.forEach(button => button.disabled = true);
-    } else {
-      copyButtons.forEach(button => {
-        button.addEventListener('click', function () {
-          const targetId = this.getAttribute('data-target');
-          const targetElement = generalModal.querySelector(`#${targetId}`);
-          if (!targetElement) {
-            console.warn('Cannot copy link as no input is available!');
-            return;
-          }
-          alertSuccessDiv.classList.remove('d-none');
-          alertSuccessDiv.innerHTML = `Snippet <code>${htmlEscape(targetElement.value)}</code> was copied to your clipboard.`;
-          navigator.clipboard.writeText(targetElement.value);
-        });
-      });
-    }
-  }
-
-  // Escape a value for HTML element / RCDATA (<textarea>) content.
-  function htmlEscape(text) {
-    const div = document.createElement('div');
-    div.textContent = text ?? '';
-    return div.innerHTML;
-  }
 
   // Escape a value for a double-quoted HTML attribute (also encodes quotes).
   function attrEscape(text) {
@@ -68,9 +38,8 @@
       content.innerHTML = `
         <p>${htmlEscape(item.dataset.description)}</p>
         <p>Install the package using Composer: </p>
-        <div class="input-group">
-            <textarea class="form-control font-monospace" id="composer-command" readonly>${htmlEscape(item.dataset.composercommand)}</textarea>
-            <button type="button" class="btn btn-default copy-button" data-target="composer-command" aria-label="Copy Composer command"><i class="fa-regular fa-clone"></i></button>
+        <div class="mb-3">
+          ${codeCopy(item.dataset.composercommand, 'Copy Composer command')}
         </div>
   `;
       var links = '';
@@ -94,7 +63,7 @@
         }
       }
       if (links) {
-        content.innerHTML += `<div class="btn-group mt-2" role="group" aria-label="Links to GitHub / GitLab">${links}</div>`;
+        content.innerHTML += `<div class="btn-group" role="group" aria-label="Links to GitHub / GitLab">${links}</div>`;
       }
       const generalModalCustomButtons = generalModal.querySelector('#generalModalCustomButtons');
 
@@ -127,7 +96,6 @@
           }
         }
       }
-      handleCopyButtons(generalModal);
     });
   }
 })();

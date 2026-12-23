@@ -1,7 +1,7 @@
+import { codeCopy, htmlEscape } from './code-copy.js';
+
 (() => {
   const SELECTOR_MODAL = '#generalModal';
-  const SELECTOR_COPY_BUTTON = '.copy-button';
-  const SELECTOR_ALERT_SUCCESS = '#general-alert-success';
 
   // A class name has no spaces to break at, and would run off a narrow
   // screen: let it break after a namespace separator and before a member.
@@ -31,36 +31,6 @@
     short.className = 'd-sm-none';
     appendBreakable(short, match[1]);
     element.append(full, short);
-  }
-
-  function handleCopyButtons(generalModal) {
-    const alertSuccessDiv = generalModal.querySelector(SELECTOR_ALERT_SUCCESS);
-    const copyButtons = generalModal.querySelectorAll(SELECTOR_COPY_BUTTON);
-    if (!navigator.clipboard || !navigator.clipboard.writeText) {
-      console.info('"navigator.clipboard.writeText" is not available. Update to a modern browser to copy code to the system\'s clipboard');
-      copyButtons.forEach(button => button.disabled = true);
-    } else {
-      copyButtons.forEach(button => {
-        button.addEventListener('click', function () {
-          const targetId = this.getAttribute('data-target');
-          const targetElement = generalModal.querySelector(`#${targetId}`);
-          if (!targetElement) {
-            console.warn('Cannot copy as no input is available!');
-            return;
-          }
-          alertSuccessDiv.classList.remove('d-none');
-          alertSuccessDiv.innerHTML = `Code <code>${htmlEscape(targetElement.value)}</code> was copied to your clipboard.`;
-          navigator.clipboard.writeText(targetElement.value);
-        });
-      });
-    }
-  }
-
-  // Escape a value for HTML element / RCDATA (<textarea>) content.
-  function htmlEscape(text) {
-    const div = document.createElement('div');
-    div.textContent = text ?? '';
-    return div.innerHTML;
   }
 
   // Escape a value for a double-quoted HTML attribute (also encodes quotes).
@@ -104,7 +74,7 @@
       // value: the values are plain text and are escaped exactly once.
       const detailParts = [];
       if (item.dataset.signature) {
-        detailParts.push(`<code>${htmlEscape(item.dataset.signature)}</code>`);
+        detailParts.push(`<code class="code-inline">${htmlEscape(item.dataset.signature)}</code>`);
       }
       if (item.dataset.flags) {
         detailParts.push(htmlEscape(item.dataset.flags));
@@ -120,11 +90,8 @@
       }
       content.innerHTML += `
         <div class="mb-3">
-          <label class="form-label" for="code-snippet">Code Snippet: </label>
-          <div class="input-group">
-              <textarea class="form-control font-monospace" id="code-snippet" readonly>${htmlEscape(item.dataset.code)}</textarea>
-              <button type="button" class="btn btn-default copy-button" data-target="code-snippet" aria-label="Copy code snippet"><i class="fa-regular fa-clone"></i></button>
-          </div>
+          <div class="form-label">Code Snippet:</div>
+          ${codeCopy(item.dataset.code, 'Copy code snippet')}
         </div>
       `;
 
@@ -132,22 +99,16 @@
         if (item.dataset.fqn !== item.dataset.code) {
           content.innerHTML += `
           <div class="mb-3">
-            <label class="form-label" for="fqn-snippet">Fully Qualified Name (FQN): </label>
-            <div class="input-group">
-                <textarea class="form-control font-monospace" id="fqn-snippet" readonly>${htmlEscape(item.dataset.fqn)}</textarea>
-                <button type="button" class="btn btn-default copy-button" data-target="fqn-snippet" aria-label="Copy fully qualified name"><i class="fa-regular fa-clone"></i></button>
-            </div>
+            <div class="form-label">Fully Qualified Name (FQN):</div>
+            ${codeCopy(item.dataset.fqn, 'Copy fully qualified name')}
           </div>
         `;
         }
 
         content.innerHTML += `
           <div class="mb-3">
-            <label class="form-label" for="use-statement">PHP Use Statement: </label>
-            <div class="input-group">
-                <textarea class="form-control font-monospace" id="use-statement" readonly>use ${htmlEscape(item.dataset.fqn)};</textarea>
-                <button type="button" class="btn btn-default copy-button" data-target="use-statement" aria-label="Copy use statement"><i class="fa-regular fa-clone"></i></button>
-            </div>
+            <div class="form-label">PHP Use Statement:</div>
+            ${codeCopy(`use ${item.dataset.fqn};`, 'Copy use statement')}
           </div>
         `;
       }
@@ -162,7 +123,6 @@
       if (links) {
         content.innerHTML += `<div class="btn-group mt-2" role="group">${links}</div>`;
       }
-      handleCopyButtons(generalModal);
     });
   }
 })();

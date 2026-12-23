@@ -41,20 +41,17 @@ use function is_string;
  *      :width: 100
  *      :alt: An image
  *      :zoom: lightbox
- *      :zoom-factor: 3
  *
  *      Here is an awesome caption
  *
  * Supported zoom modes:
- * - lightbox - Click to open in dialog overlay
- * - gallery - Click to open with wheel zoom and navigation
- * - inline - Scroll wheel zoom directly on image
- * - lens - Magnifier lens follows cursor
+ * - lightbox - Click to open the image large
+ * - gallery - The same, paging through the images of a group
+ * - inline, lens - Kept for existing manuals, both open as lightbox
  *
  * Additional options:
  * - :gallery: - Group name for gallery navigation
  * - :zoom-indicator: - Show/hide zoom icon (default: true)
- * - :zoom-factor: - Magnification factor for lens mode (default: 2)
  */
 final class FigureDirective extends BaseDirective
 {

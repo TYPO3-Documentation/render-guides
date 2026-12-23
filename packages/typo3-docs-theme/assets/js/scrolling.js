@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   function scrollActiveMenuItemIntoView() {
-    const menuContainer = document.querySelector(".docs-sidebar");
+    const menuContainer = document.querySelector(".page-main-sidebar");
     const activeItem = menuContainer?.querySelector('.nav-tree-link[aria-current="page"]');
     if (menuContainer && activeItem) {
       const offset = activeItem.getBoundingClientRect().top - menuContainer.getBoundingClientRect().top;

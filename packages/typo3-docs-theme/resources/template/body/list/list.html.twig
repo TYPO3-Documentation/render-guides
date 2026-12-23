@@ -1,0 +1,38 @@
+{#- An item that is one link becomes a button of hottie-ui, any other stays text -#}
+{%- macro buttonItem(html, class) -%}
+    {%- set parts = html|split('<a ') -%}
+    {%- set link = parts[1]|default('')|split('</a>') -%}
+    {%- set isOneLink = parts|length == 2 and parts[0]|striptags|trim == '' and link[1]|default('')|striptags|trim(" .\n") == '' -%}
+    {%- if isOneLink and 'class=' not in link[0]|split('>')|first -%}
+        <li><a class="{{ class }}" {{ link[0]|raw }}</a></li>
+    {%- else -%}
+        {{ html|raw }}
+    {%- endif -%}
+{%- endmacro -%}
+{% set keyword = 'ul' %}
+
+{% if node.isOrdered %}
+    {% set keyword = 'ol' %}
+{% endif %}
+
+{% set classes = node.classesString %}
+{# bignums, bignums-xxl, bignums-tip, …: all look the same #}
+{% if 'bignums' in classes %}
+    {% set classes = classes ~ ' guide-steps' %}
+{% endif %}
+{# horizbuttons-<name>-<size>: the names that ask for attention are dark #}
+{% set button = '' %}
+{% if 'horizbuttons-' in classes %}
+    {% set isStrong = classes matches '/horizbuttons-(attention|important|primary|striking|typo3|warning)-/' %}
+    {% set button = 'btn ' ~ (isStrong ? 'btn-secondary' : 'btn-default') ~ ('-xx' in classes ? ' btn-lg' : '') %}
+    {% set classes = classes ~ ' list-unstyled d-flex flex-wrap align-items-center gap-2' %}
+{% endif %}
+
+<{{ keyword }}{% if classes %} class="{{ classes }}"{% endif %}
+{%- if node.start  %} start="{{ node.start }}"{% endif -%}
+{%- if node.orderingType  %} type="{{ renderOrderedListType(node.orderingType) }}"{% endif -%}>
+{% for child in node.children %}
+    {{ button ? _self.buttonItem(renderNode(child), button) : renderNode(child) }}
+{% endfor %}
+</{{ keyword }}>
+{# force a new line at the end of the file #}

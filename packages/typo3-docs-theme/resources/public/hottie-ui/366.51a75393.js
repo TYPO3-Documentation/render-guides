@@ -1,1 +1,0 @@
-(Array.isArray(globalThis.webpackChunkhottie_ui)?globalThis.webpackChunkhottie_ui:globalThis.webpackChunkhottie_ui=[]).push([[366],{21366(){document.addEventListener("click",e=>{const t=e.target.closest(".nav-tree-toggle, .file-tree-toggle");t&&t.setAttribute("aria-expanded",String("true"!==t.getAttribute("aria-expanded")))})}}]);

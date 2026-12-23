@@ -12,59 +12,26 @@
         }
     }
 
+    // The page actions float beside the title; cards right below it would share their line
+
+    h1 + * {
+        clear: both;
+    }
+
     .reference-card {
         margin-top: 0;
     }
 
-    // Several paragraphs, lists or code in one notice, table cell or fact
+    // Several paragraphs, lists or code in one table cell or fact
 
-    :is(.notice-body, .docs-sidebox) > * + * {
-        margin-top: var(--space-2);
-    }
-
-    :is(.notice-body, .docs-sidebox, td, th, dd, li, figcaption, blockquote > div, .accordion-body, .tab-pane, .card-text) > :last-child {
+    :is(td, th, dd, li, figcaption, .accordion-body, .tab-pane, .card-text) > :last-child {
         margin-bottom: 0;
-    }
-
-    .file-tree-label {
-        min-width: 0;
-
-        p {
-            margin: 0;
-            overflow-wrap: anywhere;
-        }
-
-        .code-inline:is(.file, .path) {
-            padding: 0;
-            background: none;
-        }
     }
 
     // A long class name in a cell breaks instead of widening the page
 
     :is(td, dd, p, li) > a {
         overflow-wrap: anywhere;
-    }
-
-    // hottie-ui marks links in paragraphs only, RST puts them anywhere
-
-    :is(td, dd, dt, li, figcaption) a:not([class]),
-    .line > a:not([class]),
-    .card :is(.card-header, .card-footer:not(.button-style), h1, h2, h3, h4, h5, h6) a:not([class]),
-    a.reference-name,
-    section > div:not([class]) > a:not([class]),
-    section > :is(h1, h2, h3, h4, h5, h6) > a:not([class]) {
-        font-weight: var(--weight-medium);
-        text-decoration: underline 2px var(--bs-primary);
-        text-underline-offset: 2px;
-
-        &:hover {
-            text-decoration-color: currentcolor;
-        }
-    }
-
-    :is(section, .card) :is(h1, h2, h3, h4, h5, h6, .card-header) > a:not([class]) {
-        font-weight: inherit;
     }
 
     // The list keeps the distance to what follows
@@ -91,17 +58,17 @@
         margin: 0 0 var(--space-5);
     }
 
-    figcaption:not(.code-block-head) {
-        margin-top: var(--space-2);
-        color: var(--text-muted);
-        font-size: var(--text-sm);
+    // No room for descenders between the image and its caption
+
+    figure > :is(img, .lightbox) {
+        vertical-align: top;
     }
 
     figure:is(.float-start, .float-left, .float-end, .float-right) {
         max-width: 50%;
     }
 
-    :is(img, figure) {
+    :is(img, figure, .lightbox) {
 
         &.float-start,
         &.float-left {
@@ -119,6 +86,10 @@
             display: block;
             margin-inline: auto;
         }
+
+        &.lightbox.align-center {
+            width: fit-content;
+        }
         @media (max-width: 575.98px) {
 
             // !important: the utilities of Bootstrap carry it
@@ -131,10 +102,6 @@
         }
     }
 
-    .card-header + .card-img-top {
-        border-radius: 0;
-    }
-
     figure.uml-diagram {
         overflow: auto;
     }
@@ -143,32 +110,12 @@
     // Text
     //
 
-    blockquote {
-        margin: 0 0 var(--space-4);
-        padding: var(--space-1) var(--space-5);
-        border-left: 3px solid var(--line-strong);
-        color: var(--text-muted);
-
-        .attribution {
-            font-size: var(--text-sm);
-        }
-    }
-
     dl:not(.fact-list) dd {
         margin-left: var(--space-6);
     }
 
     .line-block > .line-block {
         margin-left: var(--space-6);
-    }
-
-    .guilabel {
-        padding: 0.1em 0.4em;
-        border: 1px solid var(--line-strong);
-        border-radius: var(--radius-sm);
-        background: var(--surface);
-        font-size: 0.875em;
-        font-weight: var(--weight-semibold);
     }
 
     .composer-link {
@@ -182,10 +129,6 @@
 
     .rubric {
         font-weight: var(--weight-bold);
-    }
-
-    .collapsed-section-content {
-        display: none !important;
     }
 
     //
@@ -211,56 +154,21 @@
     }
 }
 
-// The frame shows which tabs belong together when they are nested
-
 .tab-content {
     margin-bottom: var(--space-4);
-    padding: var(--space-4);
-    border: 1px solid var(--line);
-    border-top: 0;
+    padding: var(--space-4) 0 0;
 
     .tab-content {
         margin-bottom: 0;
+        padding-top: var(--space-3);
     }
 }
 
-// Beside the text, below it on a phone
+// A letter stops below the index, which wraps to three lines on a phone
 
-.docs-sidebox {
-    margin-bottom: var(--space-4);
-    padding: var(--space-4);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    background: var(--bs-lighter);
-    font-size: var(--text-sm);
-    @media (min-width: 576px) {
-        float: right;
-        width: 18rem;
-        margin-left: var(--space-4);
+.docs-glossary-index ~ [id] {
+    scroll-margin-top: 8.5rem;
+    @media (min-width: 992px) {
+        scroll-margin-top: var(--space-16);
     }
-}
-
-.docs-glossary-index {
-    position: sticky;
-    z-index: 1;
-    top: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1);
-    margin-bottom: var(--space-6);
-    padding-block: var(--space-2);
-    background: var(--bs-body-bg);
-
-    // A letter stops below the index, which wraps to three lines on a phone
-
-    .rst-content & ~ [id] {
-        scroll-margin-top: 8.5rem;
-        @media (min-width: $lg) {
-            scroll-margin-top: var(--space-16);
-        }
-    }
-}
-
-.file-tree-row > .icon {
-    align-items: center;
 }
