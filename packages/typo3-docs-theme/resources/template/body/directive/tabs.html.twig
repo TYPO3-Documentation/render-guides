@@ -1,0 +1,18 @@
+<div class="tabs">
+    <ul class="{{ node.hasOption('nested') ? 'toggle-group' : 'nav nav-tabs' }}" id="tab-{{ node.key }}" role="tablist">
+        {% for tab in node.tabs -%}
+            {% include "body/directive/tabs/tabs-button.html.twig" with {
+                tabsId: node.key,
+                tab:tab
+            } %}
+        {%- endfor %}
+    </ul>
+    <div class="tab-content" id="tab-content-{{ node.key }}">
+        {% for tab in node.tabs -%}
+            {% include "body/directive/tabs/tabs-body.html.twig" with {
+                tabsId: node.key,
+                tab:tab
+            } %}
+        {%- endfor %}
+    </div>
+</div>

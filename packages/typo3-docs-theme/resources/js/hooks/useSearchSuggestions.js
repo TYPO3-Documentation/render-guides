@@ -1,83 +1,82 @@
-import { useState, useCallback } from 'react';
-import debounce from 'lodash.debounce';
+import { useEffect, useState } from 'react';
 import { PROXY_URL } from '../search';
 
-export const useSearchSuggestions = () => {
-    const [fileSuggestions, setFileSuggestions] = useState([]);
-    const [scopeSuggestions, setScopeSuggestions] = useState([]);
-    const [isLoading, setIsLoading] = useState(false);
+const DEBOUNCE_MS = 200;
+const NOTHING = { pages: [], filters: [] };
 
-    const buildRequestUrl = (scopes, searchQuery) => {
-        const url = new URL('/search/suggest', PROXY_URL);
-        scopes.forEach(scope => {
-            if (scope.type === 'manual') {
-                url.searchParams.append(`filters[package]`, scope.title);
-            } else if (scope.type === 'vendor') {
-                url.searchParams.append(`filters[${scope.type}]`, scope.title);
-            } else if (scope.type === 'option') {
-                url.searchParams.append(`filters[optionsaggs][${scope.title}]`, true);
-            } else {
-                url.searchParams.append(`filters[${scope.type}][${scope.title}]`, true);
-            }
-        });
-        url.searchParams.append('q', searchQuery);
-        return url.href;
-    };
+const buildRequestUrl = (scopes, query) => {
+    const url = new URL('/search/suggest', PROXY_URL);
+    scopes.forEach(({ type, title, slug, isAnyVersion }) => {
+        if (type === 'manual' && isAnyVersion) {
+            url.searchParams.append('filters[package]', title);
+        } else if (type === 'manual') {
+            url.searchParams.append('scope', `/${slug}/`);
+        } else if (type === 'vendor') {
+            url.searchParams.append('filters[vendor]', title);
+        } else if (type === 'option') {
+            url.searchParams.append(`filters[optionaggs][${title}]`, true);
+        } else {
+            url.searchParams.append(`filters[${type}][${title}]`, true);
+        }
+    });
+    url.searchParams.append('q', query);
+    return url.href;
+};
 
-    const fetchSuggestions = useCallback(async (scopes, searchQuery) => {
-        if (scopes?.length === 0 && !searchQuery) {
-            setFileSuggestions([]);
-            setScopeSuggestions([]);
+const readPages = data => data?.results?.map(result => ({
+    title: result.snippet_title,
+    packageName: result.manual_package,
+    path: result.relative_url,
+    href: `${PROXY_URL}/${result.manual_slug}/${result.relative_url}#${result.fragment}`,
+})) ?? [];
+
+const readFilters = data => Object.entries(data?.suggest?.suggestions ?? {}).flatMap(([scope, suggestions]) => {
+    const name = scope.replace('manual_', '');
+    const type = name === 'package' ? 'manual' : name;
+
+    return suggestions.map(({ title, slug }) => ({
+        type,
+        title: type === 'version' ? title.split('.')[0] : title,
+        slug: slug ?? null,
+    }));
+});
+
+/**
+ * Asks the search for suggestions while the query or the scopes change. An
+ * answer that arrives after the next question is dropped, so the suggestions
+ * always belong to what the field says.
+ */
+export const useSearchSuggestions = (scopes, query) => {
+    const [state, setState] = useState({ status: 'idle', ...NOTHING });
+
+    useEffect(() => {
+        if (!query) {
+            setState({ status: 'idle', ...NOTHING });
             return;
         }
 
-        setIsLoading(true);
-        try {
-            const response = await fetch(buildRequestUrl(scopes, searchQuery), {
-                headers: { 'Content-Type': 'application/json' },
-            });
+        const controller = new AbortController();
+        setState(previous => ({ ...previous, status: 'loading' }));
 
-            if (!response.ok) throw new Error('Network response error');
+        const timer = setTimeout(async () => {
+            try {
+                const response = await fetch(buildRequestUrl(scopes, query), { signal: controller.signal });
+                if (!response.ok) throw new Error('Network response error');
+                const data = await response.json();
+                if (controller.signal.aborted) return;
+                setState({ status: 'done', pages: readPages(data), filters: readFilters(data) });
+            } catch (error) {
+                if (controller.signal.aborted) return;
+                console.error(error);
+                setState({ status: 'error', ...NOTHING });
+            }
+        }, DEBOUNCE_MS);
 
-            const data = await response.json();
+        return () => {
+            clearTimeout(timer);
+            controller.abort();
+        };
+    }, [scopes, query]);
 
-            // Process file suggestions
-            const files = data?.results?.map(result => ({
-                title: result.snippet_title,
-                packageName: result.manual_package,
-                href: `${PROXY_URL}/${result.manual_slug}/${result.relative_url}#${result.fragment}`,
-            })) || [];
-
-            // Process scope suggestions
-            const scopesSugg = Object.entries(data?.suggest?.suggestions ?? {}).flatMap(([scope, suggestions]) => {
-                const type = scope.replace('manual_', '') === 'package' ? 'manual' : scope.replace('manual_', '');
-
-                return suggestions.map(suggestion => ({
-                    type,
-                    title: type === 'version' ? suggestion.title.split('.')[0] : suggestion.title,
-                    slug: suggestion.slug ?? null,
-                }));
-            });
-
-            setFileSuggestions(files);
-            setScopeSuggestions(scopesSugg);
-        } catch (error) {
-            console.error(error);
-            setFileSuggestions([]);
-            setScopeSuggestions([]);
-        } finally {
-            setIsLoading(false);
-        }
-    }, []);
-
-    const debouncedFetch = useCallback(debounce(fetchSuggestions, 300), []);
-
-    return {
-        fileSuggestions,
-        scopeSuggestions,
-        setScopeSuggestions,
-        setFileSuggestions,
-        isLoading,
-        fetchSuggestions: debouncedFetch
-    };
+    return state;
 };

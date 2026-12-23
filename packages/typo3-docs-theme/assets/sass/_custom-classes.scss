@@ -1,0 +1,29 @@
+// Classes authors set with ".. rst-class::"
+
+.align-center {
+    text-align: center;
+}
+
+.with-border {
+    border: 1px solid var(--line);
+}
+
+.with-shadow {
+    box-shadow: var(--elev-3);
+}
+
+figure.with-shadow {
+    padding: var(--space-4);
+}
+
+.clear-both {
+    clear: both;
+}
+
+.compact-list li {
+    margin-top: 0;
+
+    > p {
+        margin: 0;
+    }
+}

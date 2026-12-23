@@ -1,6 +1,6 @@
 <!-- content start -->
-                <section class="section" id="fluid-viewhelpers">
-            <h1>Fluid ViewHelpers<a class="headerlink" href="#fluid-viewhelpers" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h1>
+                <section id="fluid-viewhelpers">
+            <h1>Fluid ViewHelpers<a class="headerlink heading-anchor" href="#fluid-viewhelpers" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h1>
             <div class="contents-wrapper">
         <ul class="menu-level">
     <li class="toc-item">
@@ -42,10 +42,10 @@
 </li>
     </ul>
 
-    <button class="toggle-all-sections btn btn-sm btn-light">Collapse all Sections</button>
+    <button class="toggle-all-sections btn btn-sm btn-default">Collapse all Sections</button>
 </div>
-            <section class="section" id="only-description">
-            <h2>Only description<a class="headerlink" href="#only-description" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
+            <section id="only-description">
+            <h2>Only description<a class="headerlink heading-anchor" href="#only-description" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h2>
 
 
     <p>The SplitViewHelper splits a string by the specified separator, which
@@ -53,18 +53,14 @@ results in an array. The number of values in the resulting array can
 be limited with the limit parameter, which results in an array where
 the last item contains the remaining unsplit string.</p>
 
-    <p>This ViewHelper mimicks PHP&#039;s <code class="code-inline"
-          translate="no"
-    >
-        explode<wbr>()
-        <button class="btn btn-light"
+    <p>This ViewHelper mimicks PHP&#039;s <span class="code-inline" translate="no"><code>explode<wbr>()</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="explode()"
                 data-shortdescription="Code written in PHP"
                 data-details="Dynamic server-side scripting language."                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code> function.</p>
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span> function.</p>
 
     <p>The following examples store the result in a variable because an array cannot
 be outputted directly in a template.</p>
@@ -82,8 +78,8 @@ be outputted directly in a template.</p>
 
 
     </section>
-            <section class="section" id="only-arguments">
-            <h2>Only arguments<a class="headerlink" href="#only-arguments" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
+            <section id="only-arguments">
+            <h2>Only arguments<a class="headerlink heading-anchor" href="#only-arguments" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h2>
 
 
 
@@ -91,96 +87,53 @@ be outputted directly in a template.</p>
                                 <section data-search-title="limit"
          data-search-id="viewhelper-argument-typo3fluid-fluid-viewhelpers-splitviewhelper-limit"
          data-search-facet="ViewHelper Argument"
-         class="confval-section"
->
-    <h3 class="sr-only">limit</h3>
-    <dl class="confval">
-        <dt            class="d-flex justify-content-between">
-            <div class="confval-header">
-                <code class="sig-name descname"><span
-                        class="pre">limit</span></code>
-                                    <span class="headerNoindex"
-                          title="This configuration value cannot be linked directly. Consider to link to the section above."><i
-                            class="fa-solid fa-link-slash"></i></span>
-                </div>
-            <div class="confval-back-to-top">                    <a href="#top" class="backToTop" title="Back to top"><i
-                            class="fa-solid fa-arrow-up fa-xs"></i></a>            </div>
-        </dt>
-        <dd>
-            <dl class="field-list simple">
-                <dt class="field">Type</dt>
-                <dd class="field">int
-                </dd>
-                                    <dt class="field">Default</dt>
-                    <dd class="field">9223372036854775807
-                    </dd>
-                                            </dl>
-            <div class="confval-description">
-                If limit is positive, a maximum of $limit items will be returned. If limit is negative, all items except for the last $limit items will be returned. 0 will be treated as 1.
-            </div>
-        </dd>
-    </dl>
+         class="reference-card">
+    <h3 class="visually-hidden">limit</h3>
+    <div class="reference-card-head">
+        <code class="reference-card-name">limit</code>
+        <span class="heading-anchor" title="This entry cannot be linked directly. Consider to link to the section above."><i class="fa-solid fa-link-slash" aria-hidden="true"></i></span>        <div class="reference-card-actions">
+            <a href="#top" class="code-block-action backToTop" title="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>        </div>
+    </div>
+    <div class="reference-card-body">
+        <dl class="fact-list is-aligned">
+            <div><dt>Type</dt><dd>int</dd></div>
+                            <div><dt>Default</dt><dd>9223372036854775807</dd></div>
+                                </dl>
+        <p>If limit is positive, a maximum of $limit items will be returned. If limit is negative, all items except for the last $limit items will be returned. 0 will be treated as 1.</p>
+    </div>
 </section>                    <section data-search-title="separator"
          data-search-id="viewhelper-argument-typo3fluid-fluid-viewhelpers-splitviewhelper-separator"
          data-search-facet="ViewHelper Argument"
-         class="confval-section"
->
-    <h3 class="sr-only">separator</h3>
-    <dl class="confval">
-        <dt            class="d-flex justify-content-between">
-            <div class="confval-header">
-                <code class="sig-name descname"><span
-                        class="pre">separator</span></code>
-                                    <span class="headerNoindex"
-                          title="This configuration value cannot be linked directly. Consider to link to the section above."><i
-                            class="fa-solid fa-link-slash"></i></span>
-                </div>
-            <div class="confval-back-to-top">                    <a href="#top" class="backToTop" title="Back to top"><i
-                            class="fa-solid fa-arrow-up fa-xs"></i></a>            </div>
-        </dt>
-        <dd>
-            <dl class="field-list simple">
-                <dt class="field">Type</dt>
-                <dd class="field">string
-                </dd>
-                                                    <dt class="field">Required</dt>
-                    <dd class="field">1
-                    </dd>
-                            </dl>
-            <div class="confval-description">
-                Separator string to explode with
-            </div>
-        </dd>
-    </dl>
+         class="reference-card">
+    <h3 class="visually-hidden">separator</h3>
+    <div class="reference-card-head">
+        <code class="reference-card-name">separator</code>
+        <span class="heading-anchor" title="This entry cannot be linked directly. Consider to link to the section above."><i class="fa-solid fa-link-slash" aria-hidden="true"></i></span>        <div class="reference-card-actions">
+            <a href="#top" class="code-block-action backToTop" title="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>        </div>
+    </div>
+    <div class="reference-card-body">
+        <dl class="fact-list is-aligned">
+            <div><dt>Type</dt><dd>string</dd></div>
+                                        <div><dt>Required</dt><dd>1</dd></div>
+                    </dl>
+        <p>Separator string to explode with</p>
+    </div>
 </section>                    <section data-search-title="value"
          data-search-id="viewhelper-argument-typo3fluid-fluid-viewhelpers-splitviewhelper-value"
          data-search-facet="ViewHelper Argument"
-         class="confval-section"
->
-    <h3 class="sr-only">value</h3>
-    <dl class="confval">
-        <dt            class="d-flex justify-content-between">
-            <div class="confval-header">
-                <code class="sig-name descname"><span
-                        class="pre">value</span></code>
-                                    <span class="headerNoindex"
-                          title="This configuration value cannot be linked directly. Consider to link to the section above."><i
-                            class="fa-solid fa-link-slash"></i></span>
-                </div>
-            <div class="confval-back-to-top">                    <a href="#top" class="backToTop" title="Back to top"><i
-                            class="fa-solid fa-arrow-up fa-xs"></i></a>            </div>
-        </dt>
-        <dd>
-            <dl class="field-list simple">
-                <dt class="field">Type</dt>
-                <dd class="field">string
-                </dd>
-                                            </dl>
-            <div class="confval-description">
-                The string to explode
-            </div>
-        </dd>
-    </dl>
+         class="reference-card">
+    <h3 class="visually-hidden">value</h3>
+    <div class="reference-card-head">
+        <code class="reference-card-name">value</code>
+        <span class="heading-anchor" title="This entry cannot be linked directly. Consider to link to the section above."><i class="fa-solid fa-link-slash" aria-hidden="true"></i></span>        <div class="reference-card-actions">
+            <a href="#top" class="code-block-action backToTop" title="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>        </div>
+    </div>
+    <div class="reference-card-body">
+        <dl class="fact-list is-aligned">
+            <div><dt>Type</dt><dd>string</dd></div>
+                                </dl>
+        <p>The string to explode</p>
+    </div>
 </section>
 
 
@@ -189,232 +142,139 @@ be outputted directly in a template.</p>
                                 <section data-search-title="additionalAttributes"
          data-search-id="viewhelper-argument-typo3-cms-fluid-viewhelpers-link-externalviewhelper-additionalattributes"
          data-search-facet="ViewHelper Argument"
-         class="confval-section"
->
-    <h3 class="sr-only">additionalAttributes</h3>
-    <dl class="confval">
-        <dt            class="d-flex justify-content-between">
-            <div class="confval-header">
-                <code class="sig-name descname"><span
-                        class="pre">additionalAttributes</span></code>
-                                    <span class="headerNoindex"
-                          title="This configuration value cannot be linked directly. Consider to link to the section above."><i
-                            class="fa-solid fa-link-slash"></i></span>
-                </div>
-            <div class="confval-back-to-top">                    <a href="#top" class="backToTop" title="Back to top"><i
-                            class="fa-solid fa-arrow-up fa-xs"></i></a>            </div>
-        </dt>
-        <dd>
-            <dl class="field-list simple">
-                <dt class="field">Type</dt>
-                <dd class="field">array
-                </dd>
-                                            </dl>
-            <div class="confval-description">
-                Additional tag attributes. They will be added directly to the resulting HTML tag.
-            </div>
-        </dd>
-    </dl>
+         class="reference-card">
+    <h3 class="visually-hidden">additionalAttributes</h3>
+    <div class="reference-card-head">
+        <code class="reference-card-name">additionalAttributes</code>
+        <span class="heading-anchor" title="This entry cannot be linked directly. Consider to link to the section above."><i class="fa-solid fa-link-slash" aria-hidden="true"></i></span>        <div class="reference-card-actions">
+            <a href="#top" class="code-block-action backToTop" title="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>        </div>
+    </div>
+    <div class="reference-card-body">
+        <dl class="fact-list is-aligned">
+            <div><dt>Type</dt><dd>array</dd></div>
+                                </dl>
+        <p>Additional tag attributes. They will be added directly to the resulting HTML tag.</p>
+    </div>
 </section>                    <section data-search-title="aria"
          data-search-id="viewhelper-argument-typo3-cms-fluid-viewhelpers-link-externalviewhelper-aria"
          data-search-facet="ViewHelper Argument"
-         class="confval-section"
->
-    <h3 class="sr-only">aria</h3>
-    <dl class="confval">
-        <dt            class="d-flex justify-content-between">
-            <div class="confval-header">
-                <code class="sig-name descname"><span
-                        class="pre">aria</span></code>
-                                    <span class="headerNoindex"
-                          title="This configuration value cannot be linked directly. Consider to link to the section above."><i
-                            class="fa-solid fa-link-slash"></i></span>
-                </div>
-            <div class="confval-back-to-top">                    <a href="#top" class="backToTop" title="Back to top"><i
-                            class="fa-solid fa-arrow-up fa-xs"></i></a>            </div>
-        </dt>
-        <dd>
-            <dl class="field-list simple">
-                <dt class="field">Type</dt>
-                <dd class="field">array
-                </dd>
-                                            </dl>
-            <div class="confval-description">
-                Additional aria-* attributes. They will each be added with a &quot;aria-&quot; prefix.
-            </div>
-        </dd>
-    </dl>
+         class="reference-card">
+    <h3 class="visually-hidden">aria</h3>
+    <div class="reference-card-head">
+        <code class="reference-card-name">aria</code>
+        <span class="heading-anchor" title="This entry cannot be linked directly. Consider to link to the section above."><i class="fa-solid fa-link-slash" aria-hidden="true"></i></span>        <div class="reference-card-actions">
+            <a href="#top" class="code-block-action backToTop" title="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>        </div>
+    </div>
+    <div class="reference-card-body">
+        <dl class="fact-list is-aligned">
+            <div><dt>Type</dt><dd>array</dd></div>
+                                </dl>
+        <p>Additional aria-* attributes. They will each be added with a &quot;aria-&quot; prefix.</p>
+    </div>
 </section>                    <section data-search-title="data"
          data-search-id="viewhelper-argument-typo3-cms-fluid-viewhelpers-link-externalviewhelper-data"
          data-search-facet="ViewHelper Argument"
-         class="confval-section"
->
-    <h3 class="sr-only">data</h3>
-    <dl class="confval">
-        <dt            class="d-flex justify-content-between">
-            <div class="confval-header">
-                <code class="sig-name descname"><span
-                        class="pre">data</span></code>
-                                    <span class="headerNoindex"
-                          title="This configuration value cannot be linked directly. Consider to link to the section above."><i
-                            class="fa-solid fa-link-slash"></i></span>
-                </div>
-            <div class="confval-back-to-top">                    <a href="#top" class="backToTop" title="Back to top"><i
-                            class="fa-solid fa-arrow-up fa-xs"></i></a>            </div>
-        </dt>
-        <dd>
-            <dl class="field-list simple">
-                <dt class="field">Type</dt>
-                <dd class="field">array
-                </dd>
-                                            </dl>
-            <div class="confval-description">
-                Additional data-* attributes. They will each be added with a &quot;data-&quot; prefix.
-            </div>
-        </dd>
-    </dl>
+         class="reference-card">
+    <h3 class="visually-hidden">data</h3>
+    <div class="reference-card-head">
+        <code class="reference-card-name">data</code>
+        <span class="heading-anchor" title="This entry cannot be linked directly. Consider to link to the section above."><i class="fa-solid fa-link-slash" aria-hidden="true"></i></span>        <div class="reference-card-actions">
+            <a href="#top" class="code-block-action backToTop" title="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>        </div>
+    </div>
+    <div class="reference-card-body">
+        <dl class="fact-list is-aligned">
+            <div><dt>Type</dt><dd>array</dd></div>
+                                </dl>
+        <p>Additional data-* attributes. They will each be added with a &quot;data-&quot; prefix.</p>
+    </div>
 </section>                    <section data-search-title="defaultScheme"
          data-search-id="viewhelper-argument-typo3-cms-fluid-viewhelpers-link-externalviewhelper-defaultscheme"
          data-search-facet="ViewHelper Argument"
-         class="confval-section"
->
-    <h3 class="sr-only">defaultScheme</h3>
-    <dl class="confval">
-        <dt            class="d-flex justify-content-between">
-            <div class="confval-header">
-                <code class="sig-name descname"><span
-                        class="pre">defaultScheme</span></code>
-                                    <span class="headerNoindex"
-                          title="This configuration value cannot be linked directly. Consider to link to the section above."><i
-                            class="fa-solid fa-link-slash"></i></span>
-                </div>
-            <div class="confval-back-to-top">                    <a href="#top" class="backToTop" title="Back to top"><i
-                            class="fa-solid fa-arrow-up fa-xs"></i></a>            </div>
-        </dt>
-        <dd>
-            <dl class="field-list simple">
-                <dt class="field">Type</dt>
-                <dd class="field">string
-                </dd>
-                                    <dt class="field">Default</dt>
-                    <dd class="field">&#039;https&#039;
-                    </dd>
-                                            </dl>
-            <div class="confval-description">
-                Scheme the href attribute will be prefixed with if specified $uri does not contain a scheme already
-            </div>
-        </dd>
-    </dl>
+         class="reference-card">
+    <h3 class="visually-hidden">defaultScheme</h3>
+    <div class="reference-card-head">
+        <code class="reference-card-name">defaultScheme</code>
+        <span class="heading-anchor" title="This entry cannot be linked directly. Consider to link to the section above."><i class="fa-solid fa-link-slash" aria-hidden="true"></i></span>        <div class="reference-card-actions">
+            <a href="#top" class="code-block-action backToTop" title="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>        </div>
+    </div>
+    <div class="reference-card-body">
+        <dl class="fact-list is-aligned">
+            <div><dt>Type</dt><dd>string</dd></div>
+                            <div><dt>Default</dt><dd>&#039;https&#039;</dd></div>
+                                </dl>
+        <p>Scheme the href attribute will be prefixed with if specified $uri does not contain a scheme already</p>
+    </div>
 </section>                    <section data-search-title="uri"
          data-search-id="viewhelper-argument-typo3-cms-fluid-viewhelpers-link-externalviewhelper-uri"
          data-search-facet="ViewHelper Argument"
-         class="confval-section"
->
-    <h3 class="sr-only">uri</h3>
-    <dl class="confval">
-        <dt            class="d-flex justify-content-between">
-            <div class="confval-header">
-                <code class="sig-name descname"><span
-                        class="pre">uri</span></code>
-                                    <span class="headerNoindex"
-                          title="This configuration value cannot be linked directly. Consider to link to the section above."><i
-                            class="fa-solid fa-link-slash"></i></span>
-                </div>
-            <div class="confval-back-to-top">                    <a href="#top" class="backToTop" title="Back to top"><i
-                            class="fa-solid fa-arrow-up fa-xs"></i></a>            </div>
-        </dt>
-        <dd>
-            <dl class="field-list simple">
-                <dt class="field">Type</dt>
-                <dd class="field">string
-                </dd>
-                                                    <dt class="field">Required</dt>
-                    <dd class="field">1
-                    </dd>
-                            </dl>
-            <div class="confval-description">
-                The URI that will be put in the href attribute of the rendered link tag
-            </div>
-        </dd>
-    </dl>
+         class="reference-card">
+    <h3 class="visually-hidden">uri</h3>
+    <div class="reference-card-head">
+        <code class="reference-card-name">uri</code>
+        <span class="heading-anchor" title="This entry cannot be linked directly. Consider to link to the section above."><i class="fa-solid fa-link-slash" aria-hidden="true"></i></span>        <div class="reference-card-actions">
+            <a href="#top" class="code-block-action backToTop" title="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>        </div>
+    </div>
+    <div class="reference-card-body">
+        <dl class="fact-list is-aligned">
+            <div><dt>Type</dt><dd>string</dd></div>
+                                        <div><dt>Required</dt><dd>1</dd></div>
+                    </dl>
+        <p>The URI that will be put in the href attribute of the rendered link tag</p>
+    </div>
 </section>
     </section>
-            <section class="section" id="only-examples">
-            <h2>Only examples<a class="headerlink" href="#only-examples" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
+            <section id="only-examples">
+            <h2>Only examples<a class="headerlink heading-anchor" href="#only-examples" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h2>
 
-                    <section class="section" id="examples">
-            <h2>Examples<a class="headerlink" href="#examples" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
-            <section class="section" id="split-with-a-separator">
-            <h3>Split with a separator<a class="headerlink" href="#split-with-a-separator" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h3>
-            <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code>&lt;f:variable name=&quot;result&quot;&gt;&lt;f:split value=&quot;1,5,8&quot; separator=&quot;,&quot; /&gt;&lt;/f:variable&gt;
+                    <section id="examples">
+            <h2>Examples<a class="headerlink heading-anchor" href="#examples" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h2>
+            <section id="split-with-a-separator">
+            <h3>Split with a separator<a class="headerlink heading-anchor" href="#split-with-a-separator" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h3>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">Code</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code>&lt;f:variable name=&quot;result&quot;&gt;&lt;f:split value=&quot;1,5,8&quot; separator=&quot;,&quot; /&gt;&lt;/f:variable&gt;
 </code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
-            <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code class="hljs plaintext">{0: '1', 1: '5', 2: '8'}</code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+</figure>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">Code</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs plaintext">{0: '1', 1: '5', 2: '8'}</code></pre>
+</figure>
     </section>
-            <section class="section" id="split-using-tag-content-as-value">
-            <h3>Split using tag content as value<a class="headerlink" href="#split-using-tag-content-as-value" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h3>
-            <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code>&lt;f:variable name=&quot;result&quot;&gt;&lt;f:split separator=&quot;-&quot;&gt;1-5-8&lt;/f:split&gt;&lt;/f:variable&gt;
+            <section id="split-using-tag-content-as-value">
+            <h3>Split using tag content as value<a class="headerlink heading-anchor" href="#split-using-tag-content-as-value" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h3>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">Code</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code>&lt;f:variable name=&quot;result&quot;&gt;&lt;f:split separator=&quot;-&quot;&gt;1-5-8&lt;/f:split&gt;&lt;/f:variable&gt;
 </code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
-            <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code class="hljs plaintext">{0: '1', 1: '5', 2: '8'}</code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+</figure>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">Code</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs plaintext">{0: '1', 1: '5', 2: '8'}</code></pre>
+</figure>
     </section>
-            <section class="section" id="split-with-a-limit">
-            <h3>Split with a limit<a class="headerlink" href="#split-with-a-limit" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h3>
-            <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code>&lt;f:variable name=&quot;result&quot;&gt;&lt;f:split value=&quot;1,5,8&quot; separator=&quot;,&quot; limit=&quot;2&quot; /&gt;&lt;/f:variable&gt;
+            <section id="split-with-a-limit">
+            <h3>Split with a limit<a class="headerlink heading-anchor" href="#split-with-a-limit" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h3>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">Code</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code>&lt;f:variable name=&quot;result&quot;&gt;&lt;f:split value=&quot;1,5,8&quot; separator=&quot;,&quot; limit=&quot;2&quot; /&gt;&lt;/f:variable&gt;
 </code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
-            <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code class="hljs plaintext">{0: '1', 1: '5,8'}</code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+</figure>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">Code</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs plaintext">{0: '1', 1: '5,8'}</code></pre>
+</figure>
     </section>
     </section>
 
@@ -422,17 +282,13 @@ be outputted directly in a template.</p>
 
 
 
-                    <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code>  &lt;f:link.external uri=&quot;https://www.typo3.org&quot; target=&quot;_blank&quot;&gt;external link&lt;/f:link.external&gt;
+                    <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">Code</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code>  &lt;f:link.external uri=&quot;https://www.typo3.org&quot; target=&quot;_blank&quot;&gt;external link&lt;/f:link.external&gt;
 </code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+</figure>
 
 
 

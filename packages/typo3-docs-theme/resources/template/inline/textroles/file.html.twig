@@ -4,7 +4,7 @@
     {% if node.inHeadline %}
         <code class="code-inline" translate="no">{{ replaceLineBreakOpportunityTags(node.fileLabel) }}</code>
     {% elseif node.fileObject %}
-        <a class="composer-link"
+        <a class="code-inline file"
            href="{{ node.url }}"
            title="File Information"
            data-bs-toggle="modal"
@@ -17,7 +17,7 @@
            data-composerpathprefix="{{ node.fileObject.composerPathPrefix }}"
            data-shortdescription="{{ node.fileObject.shortDescription }}"
         >
-            <code class="code-inline file" translate="no">{{ node.fileLabel }}</code><i class="fa-regular fa-circle-question"></i>
+            <code translate="no">{{ node.fileLabel }}</code><span class="code-inline-info" aria-hidden="true"><i class="fa-regular fa-circle-question"></i></span>
         </a>
 
     {% else %}

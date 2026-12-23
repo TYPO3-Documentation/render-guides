@@ -1,10 +1,10 @@
 <div class="contents-wrapper">
     {% if node.caption %}
-    <p class="topic-title">{{ renderNode(node.caption) }}</p>
+    <p class="toc-title">{{ renderNode(node.caption) }}</p>
     {% elseif node.options['caption'] %}
-        <p class="topic-title">{{ node.options['caption'] }}</p>
+        <p class="toc-title">{{ node.options['caption'] }}</p>
     {% endif %}
     {% include "body/menu/menu-level.html.twig" %}
 
-    <button class="toggle-all-sections btn btn-sm btn-light">Collapse all Sections</button>
+    <button class="toggle-all-sections btn btn-sm btn-default">Collapse all Sections</button>
 </div>

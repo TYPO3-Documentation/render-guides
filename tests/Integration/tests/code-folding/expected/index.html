@@ -1,15 +1,15 @@
 <!-- content start -->
-                <section class="section" id="code-folding" data-rst-anchor="code-folding"><a id="code-folding-1"></a>
+                <section id="code-folding" data-rst-anchor="code-folding"><a id="code-folding-1"></a>
 
-            <h1>Code folding<a class="headerlink" href="#code-folding" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h1>
+            <h1>Code folding<a class="headerlink heading-anchor" href="#code-folding" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h1>
 
     <p>The header of a PHP file is folded:</p>
 
-                <div class="code-block-caption">
-        <span class="caption-text">EXT:my_extension/Classes/EventListener/MyListener.php</span>
-    </div><div class="code-block-wrapper code-block-foldable" translate="no">
-
-    <pre class="code-block"><code class="hljs php"><button type="button" class="code-fold-toggle" data-fold-label="13 lines" aria-label="Show 13 lines"></button><span class="code-fold"><span class="hljs-meta">&lt;?php</span>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">EXT:my_extension/Classes/EventListener/MyListener.php</span>            <button type="button" class="code-block-action" data-code-unfold hidden><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></button>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs php"><button type="button" class="code-fold-toggle" data-fold-label="13 lines" aria-label="Show 13 lines"></button><span class="code-fold"><span class="hljs-meta">&lt;?php</span>
 
 <span class="hljs-keyword">declare</span>(strict_types=<span class="hljs-number">1</span>);
 
@@ -36,23 +36,15 @@
     }
 }
 </code></pre>
-    <div class="code-block-actions">            <button type="button" class="code-block-unfold" title="Show all lines" aria-pressed="false" hidden>
-                <i class="icon fa-solid fa-up-right-and-down-left-from-center"></i>
-            </button>        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+</figure>
 
     <p>Only the lines an author names are shown; a comment spans the fold:</p>
 
-                <div class="code-block-caption">
-        <span class="caption-text">EXT:my_extension/Classes/EventListener/MyListener.php</span>
-    </div><div class="code-block-wrapper code-block-foldable" translate="no">
-
-    <pre class="code-block"><code class="hljs php"><button type="button" class="code-fold-toggle" data-fold-label="16 lines" aria-label="Show 16 lines"></button><span class="code-fold"><span class="hljs-meta">&lt;?php</span>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">EXT:my_extension/Classes/EventListener/MyListener.php</span>            <button type="button" class="code-block-action" data-code-unfold hidden><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></button>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs php"><button type="button" class="code-fold-toggle" data-fold-label="16 lines" aria-label="Show 16 lines"></button><span class="code-fold"><span class="hljs-meta">&lt;?php</span>
 
 <span class="hljs-keyword">declare</span>(strict_types=<span class="hljs-number">1</span>);
 
@@ -79,21 +71,15 @@
     }
 <button type="button" class="code-fold-toggle" data-fold-label="1 line" aria-label="Show 1 line"></button><span class="code-fold">}
 </span></code></pre>
-    <div class="code-block-actions">            <button type="button" class="code-block-unfold" title="Show all lines" aria-pressed="false" hidden>
-                <i class="icon fa-solid fa-up-right-and-down-left-from-center"></i>
-            </button>        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+</figure>
 
     <p>Folding switched off:</p>
 
-            <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code class="hljs php"><span class="hljs-meta">&lt;?php</span>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">php</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs php"><span class="hljs-meta">&lt;?php</span>
 
 <span class="hljs-keyword">declare</span>(strict_types=<span class="hljs-number">1</span>);
 
@@ -120,19 +106,15 @@
     }
 }
 </code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+</figure>
 
     <p>An invalid value is reported and leaves the default folding:</p>
 
-            <div class="code-block-wrapper code-block-foldable" translate="no">
-
-    <pre class="code-block"><code class="hljs php"><button type="button" class="code-fold-toggle" data-fold-label="13 lines" aria-label="Show 13 lines"></button><span class="code-fold"><span class="hljs-meta">&lt;?php</span>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">php</span>            <button type="button" class="code-block-action" data-code-unfold hidden><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></button>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs php"><button type="button" class="code-fold-toggle" data-fold-label="13 lines" aria-label="Show 13 lines"></button><span class="code-fold"><span class="hljs-meta">&lt;?php</span>
 
 <span class="hljs-keyword">declare</span>(strict_types=<span class="hljs-number">1</span>);
 
@@ -159,54 +141,38 @@
     }
 }
 </code></pre>
-    <div class="code-block-actions">            <button type="button" class="code-block-unfold" title="Show all lines" aria-pressed="false" hidden>
-                <i class="icon fa-solid fa-up-right-and-down-left-from-center"></i>
-            </button>        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+</figure>
 
     <p>A file with no header worth folding:</p>
 
-            <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code class="hljs php"><span class="hljs-meta">&lt;?php</span>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">php</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs php"><span class="hljs-meta">&lt;?php</span>
 
 <span class="hljs-keyword">return</span> [<span class="hljs-string">'key'</span> =&gt; <span class="hljs-string">'value'</span>];
 </code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+</figure>
 
     <p>A code-block takes the option too:</p>
 
-            <div class="code-block-wrapper code-block-foldable" translate="no">
-
-    <pre class="code-block"><code class="hljs yaml"><button type="button" class="code-fold-toggle" data-fold-label="1 line" aria-label="Show 1 line"></button><span class="code-fold"><span class="hljs-attr">services:</span>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">yaml</span>            <button type="button" class="code-block-action" data-code-unfold hidden><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></button>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs yaml"><button type="button" class="code-fold-toggle" data-fold-label="1 line" aria-label="Show 1 line"></button><span class="code-fold"><span class="hljs-attr">services:</span>
 </span>  <span class="hljs-string">MyVendor\MyExtension\:</span>
 <button type="button" class="code-fold-toggle" data-fold-label="1 line" aria-label="Show 1 line"></button><span class="code-fold">    <span class="hljs-attr">resource:</span> <span class="hljs-string">'../Classes/*'</span></span></code></pre>
-    <div class="code-block-actions">            <button type="button" class="code-block-unfold" title="Show all lines" aria-pressed="false" hidden>
-                <i class="icon fa-solid fa-up-right-and-down-left-from-center"></i>
-            </button>        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+</figure>
 
     <p>With line numbers and emphasized lines:</p>
 
-            <div class="code-block-wrapper code-block-foldable" translate="no">
-
-    <pre class="code-block"><code class="hljs php"><button type="button" class="code-fold-toggle" data-fold-label="13 lines" aria-label="Show 13 lines"></button><span class="code-fold"><span data-line-number="1"><span class="hljs-meta">&lt;?php</span></span>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">php</span>            <button type="button" class="code-block-action" data-code-unfold hidden><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></button>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs php"><button type="button" class="code-fold-toggle" data-fold-label="13 lines" aria-label="Show 13 lines"></button><span class="code-fold"><span data-line-number="1"><span class="hljs-meta">&lt;?php</span></span>
 <span data-line-number="2"></span>
 <span data-line-number="3"><span class="hljs-keyword">declare</span>(strict_types=<span class="hljs-number">1</span>);</span>
 <span data-line-number="4"></span>
@@ -233,14 +199,6 @@
 <span data-line-number="25">    }</span>
 <span data-line-number="26">}</span>
 <span data-line-number="27"></span></code></pre>
-    <div class="code-block-actions">            <button type="button" class="code-block-unfold" title="Show all lines" aria-pressed="false" hidden>
-                <i class="icon fa-solid fa-up-right-and-down-left-from-center"></i>
-            </button>        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+</figure>
     </section>
         <!-- content end -->

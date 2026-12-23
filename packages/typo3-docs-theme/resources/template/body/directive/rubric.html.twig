@@ -1,0 +1,3 @@
+{%- set content = renderNode(node.content) -%}
+{%- set isCardHeader = 'card-header' in node.classes and 'class=' not in content -%}
+<div class="rubric{% if node.classes %} {{ node.classesString }}{% endif %}">{{ isCardHeader ? content|replace({'<a ': '<a class="card-title-link" '})|raw : content|raw }}</div>

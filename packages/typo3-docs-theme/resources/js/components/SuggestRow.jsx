@@ -1,53 +1,24 @@
 import React, { forwardRef } from 'react';
-import { sanitizeHighlight } from '../utils/sanitizeHtml';
+import { markWords, sanitizeHighlight } from '../utils/sanitizeHtml';
 
-const Icon = ({ type }) => {
-    switch (type) {
-        case 'search': return <i className="fa-solid fa-magnifying-glass" />;
-        case 'file': return <i className="fa-regular fa-file-code" />;
-        default: return null;
-    }
-};
-
-const ScopeContent = ({ scopes, title, type, packageName, titleIsHtml }) => {
-    if (scopes?.length > 0) {
-        return (
-            <>
-                <div className='suggest-row__scope'>
-                    {scopes.map(({ title: scopeName, type }) => (
-                        <>
-                            <p className="suggest-row__scope-type">{type && `${type}:`}</p>
-                            {scopeName && <p className="suggest-row__scope-name">{scopeName}</p>}
-                        </>
-                    ))}
-                    <p className="suggest-row__title">{title}</p>
-                </div>
-            </>
-        );
-    }
-
-    return (
-        <div className='suggest-row__scope' title={`${title}${packageName ? ` (${packageName})` : ''}`}>
-            <p className="suggest-row__scope-type">{type && `${type}:`}</p>
-            {titleIsHtml
-                ? <p className="suggest-row__title" dangerouslySetInnerHTML={{ __html: sanitizeHighlight(title) }} />
-                : <p className="suggest-row__title">{title}</p>}
-            {packageName && <p className="suggest-row__description">({packageName})</p>}
-        </div>
-    );
+const ICONS = {
+    search: 'fa-solid fa-magnifying-glass',
+    page: 'fa-regular fa-file-lines',
+    manual: 'fa-solid fa-book',
+    filter: 'fa-solid fa-filter',
 };
 
 const SuggestRow = forwardRef(({
+    id,
     title,
-    packageName,
-    scopes,
-    tooltip,
-    onClick,
+    titleIsHtml = false,
+    query = '',
     type,
+    meta,
     href,
-    isActive,
-    icon = 'search',
-    titleIsHtml = false
+    onClick,
+    isActive = false,
+    icon = 'search'
 }, ref) => {
     const handleOnClick = (e) => {
         if (!href) {
@@ -56,26 +27,32 @@ const SuggestRow = forwardRef(({
         }
     };
 
+    const label = (
+        <span className="search-field-label">
+            {type && <span className="search-field-key">{type}: </span>}
+            <span
+                className="suggest-row__title"
+                dangerouslySetInnerHTML={{ __html: titleIsHtml ? sanitizeHighlight(title, query) : markWords(title, query) }}
+            />
+        </span>
+    );
+
+    // The focus stays in the field, so Tab leads past the suggestions
     return (
         <a
+            id={id}
+            role="option"
+            tabIndex={-1}
+            aria-selected={isActive}
             onClick={handleOnClick}
             ref={ref}
             href={href}
-            className={`suggest-row ${isActive ? 'suggest-row--active' : ''}`}
+            className={`search-field-option ${isActive ? 'is-active' : ''}`}
         >
-            <div className="suggest-row__icon">
-                <Icon type={icon} />
-            </div>
-            <div className="suggest-row__content">
-                <ScopeContent
-                    scopes={scopes}
-                    title={title}
-                    type={type}
-                    packageName={packageName}
-                    titleIsHtml={titleIsHtml}
-                />
-            </div>
-            {tooltip && <p className="suggest-row__tooltip">{tooltip}</p>}
+            <span className="search-field-option-icon" aria-hidden="true"><i className={ICONS[icon]} /></span>
+            {meta
+                ? <span className="search-field-option-body">{label}<span className="search-field-meta"><span>{meta}</span></span></span>
+                : label}
         </a>
     );
 });

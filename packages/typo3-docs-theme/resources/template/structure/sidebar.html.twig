@@ -1,4 +1,6 @@
-<div class="sidebar">
-    {% if title %}<p class="sidebar-title">{{ renderNode(title) }}</p>{% endif %}
-    {{ renderNode(node) }}
-</div>
+<aside class="notice float-sm-end col-sm-5 col-lg-4 ms-sm-4">
+    <div class="notice-body">
+        {% if title %}<p class="notice-title">{{ renderNode(title) }}</p>{% endif %}
+        {{ renderNode(node) }}
+    </div>
+</aside>

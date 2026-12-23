@@ -1,11 +1,25 @@
-<div class="card {%- if node.cardHeight > 0 %} h-{{ node.cardHeight }}{% endif %} {%- if node.classes %} {{ node.classesString }}{% endif %}"  {%- if node.isNoindex == false %} id="{{ node.anchor }}"{% endif %}>
+{%- macro titleLink(html, isLinked = false) -%}
+    {{ 'class=' in html ? html|raw : html|replace({'<a ': '<a class="' ~ (isLinked ? 'card-link ') ~ 'card-title-link" '})|raw }}
+{%- endmacro -%}
+{#- Links as the buttons of hottie-ui: all with the option button-styles, otherwise a footer that is one link -#}
+{%- macro footerLink(html, buttonStyle) -%}
+    {%- set link = html|trim -%}
+    {%- set isOneLink = link starts with '<a ' and link ends with '</a>' and link|split('<a ')|length == 2 -%}
+    {%- set class = 'btn btn-' ~ (buttonStyle ?: 'light') -%}
+    {{ (buttonStyle or isOneLink) and 'class=' not in link ? html|replace({'<a ': '<a class="' ~ class|e ~ '" '})|raw : html|raw }}
+{%- endmacro -%}
+{%- set title = renderNode(node.title) -%}
+{#- A card whose title is its only way on leads there as a whole -#}
+{%- set linkParts = title|split('<a ') -%}
+{%- set isLinked = not node.cardFooter and linkParts|length == 2 and 'class=' not in linkParts[1]|split('>')|first -%}
+<div class="card {%- if isLinked %} card-linked{% endif %} {%- if node.cardHeight > 0 %} h-{{ node.cardHeight }}{% endif %} {%- if node.classes %} {{ node.classesString }}{% endif %}"  {%- if node.isNoindex == false %} id="{{ node.anchor }}"{% endif %}>
     {% if node.cardHeader %}
         <div class="card-header">
             {% if node.cardHeader.content %}
-                {{ renderNode(node.cardHeader.content) }}
+                {{ _self.titleLink(renderNode(node.cardHeader.content)) }}
             {% endif %}
             {% if node.cardHeader.value %}
-                {{ renderNode(node.cardHeader.value) }}
+                {{ _self.titleLink(renderNode(node.cardHeader.value)) }}
             {% endif %}
         </div>
     {% endif %}
@@ -13,7 +27,7 @@
         {% include "body/directive/card/card-image.html.twig" %}
     {% endif %}
     <div class="card-body">
-        {{ renderNode(node.title) }}
+        {{ _self.titleLink(title, isLinked) }}
         <div class="card-text">
             {{ renderNode(node.value) }}
         </div>
@@ -22,16 +36,13 @@
         {% include "body/directive/card/card-image.html.twig" %}
     {% endif %}
     {% if node.cardFooter %}
-        {% set buttonStyles = '' %}
-        {%  if node.cardFooter.options['button-styles'] %}
-            {% set buttonStyles = 'button-style button-style-'~node.cardFooter.options['button-styles'] %}
-         {% endif %}
-        <div class="card-footer {{ buttonStyles }}">
+        {% set buttonStyle = node.cardFooter.options['button-styles'] %}
+        <div class="card-footer">
             {% if node.cardFooter.content %}
-                {{ renderNode(node.cardFooter.content) }}
+                {{ _self.footerLink(renderNode(node.cardFooter.content), buttonStyle) }}
             {% endif %}
             {% if node.cardFooter.value %}
-                {{ renderNode(node.cardFooter.value) }}
+                {{ _self.footerLink(renderNode(node.cardFooter.value), buttonStyle) }}
             {% endif %}
         </div>
     {% endif %}

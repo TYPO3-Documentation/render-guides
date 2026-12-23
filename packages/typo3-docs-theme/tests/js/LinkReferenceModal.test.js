@@ -23,13 +23,12 @@ const setupDom = (currentFilename, interlinkShortcode = 'georgringer/news') => {
       </section>
       <div id="linkReferenceModal" data-current-filename="${currentFilename}" data-interlink-shortcode="${interlinkShortcode}">
         <h5></h5>
-        <div id="permalink-alert-success" class="d-none"></div>
-        <div class="permalink-short-wrapper"><input id="permalink-short"></div>
-        <input id="permalink-uri">
+        <div class="permalink-short-wrapper"><pre id="permalink-short"></pre></div>
+        <pre id="permalink-uri"></pre>
         <div class="alert-permalink-rst"></div>
-        <div><textarea id="permalink-rst"></textarea></div>
-        <textarea id="permalink-md"></textarea>
-        <textarea id="permalink-html"></textarea>
+        <div><pre id="permalink-rst"></pre></div>
+        <pre id="permalink-md"></pre>
+        <pre id="permalink-html"></pre>
       </div>`;
 };
 
@@ -39,7 +38,7 @@ const openModalFor = (headingSelector) => {
     document.getElementById('linkReferenceModal').dispatchEvent(event);
 };
 
-const value = (id) => document.getElementById(id).value;
+const value = (id) => document.getElementById(id).textContent;
 const isHidden = (id) => document.getElementById(id).closest('.d-none') !== null;
 const pageUrl = () => `${window.location.origin}${window.location.pathname}`;
 
@@ -94,20 +93,5 @@ describe('link reference modal', () => {
         openModalFor('h2');
 
         expect(isHidden('permalink-rst')).toBe(true);
-    });
-
-    it('copies once per click however often the modal was opened', async () => {
-        setupDom('Tutorials/Index');
-        document.getElementById('permalink-uri').insertAdjacentHTML(
-            'afterend', '<button class="copy-button" data-target="permalink-uri"></button>');
-        const writeText = vi.spyOn(navigator.clipboard, 'writeText');
-        await import('../../assets/js/link-reference-modal.js');
-
-        openModalFor('h1');
-        openModalFor('h1');
-        document.querySelector('.copy-button').click();
-
-        expect(writeText).toHaveBeenCalledTimes(1);
-        writeText.mockRestore();
     });
 });

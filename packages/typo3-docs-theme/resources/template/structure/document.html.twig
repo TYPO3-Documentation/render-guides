@@ -9,17 +9,16 @@
 {% endblock %}
 
 {% block menu_doc %}
-    {% include "structure/navigation/all-documentation-menu-mobile.html.twig" %}
-    <div aria-label="Main navigation" class="main_menu" role="navigation">
+    <nav class="nav-tree" aria-label="Contents of the manual">
         {% set topPageLink = getTopPageLink() %}
-        <p class="caption">{{ topPageLink.title }}</p>
+        <p class="nav-tree-heading">{{ topPageLink.title }}</p>
         {{ renderMenu('mainmenu') }}
-    </div>
+    </nav>
 {% endblock %}
 
 {% block body %}
 
-<article class="document" itemscope="itemscope" itemtype="http://schema.org/Article" role="main">
+<article class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
     <div itemprop="articleBody">
         <!-- content start -->
         {% if env.currentFileName == 'Sitemap' %}
@@ -35,34 +34,35 @@
 {% endblock %}
 
 {% block breadcrumb %}
-    <nav aria-label="breadcrumbs navigation" class="breadcrumb-bar" role="navigation">
-        {{ renderBreadcrumb() }}
-        <div class="breadcrumb-additions">
-            {%- set reportIssueLink = getReportIssueLink() -%}
-            {%- if (reportIssueLink)  %}
-                <a class="btn btn-sm btn-light" href="{{ reportIssueLink }}" id="btnReportIssue" rel="nofollow noopener" target="_blank">
-                    <span class="btn-icon"><i class="fa-solid fa-comment-dots"></i></span>
-                    <span class="btn-text">Give feedback</span>
-                </a>
-            {% endif -%}
-            {#- The page as Markdown, for handing to a tool rather than reading.
-                Absent when the project renders no Markdown. -#}
-            {%- set markdownLink = markdownAlternate() -%}
-            {%- if (markdownLink)  %}
-                <a class="btn btn-sm btn-light" href="{{ markdownLink }}" id="btnDownloadMarkdown" rel="nofollow noopener" download{% set downloadName = markdownDownloadName() %}{% if downloadName %}="{{ downloadName }}"{% endif %}>
-                    <span class="btn-icon"><i class="fa-solid fa-download"></i></span>
-                    <span class="btn-text">Markdown</span>
-                </a>
-            {% endif -%}
-            {%- set gitHubLink = getEditOnGitHubLink() -%}
-            {%- if (gitHubLink)  %}
-                <a class="btn btn-sm btn-secondary" href="{{ gitHubLink }}" id="btnEditOnGitHub" rel="nofollow noopener" target="_blank">
-                    <span class="btn-icon"><span class="fa-brands fa-github"></span></span>
-                    <span class="btn-text">Edit on GitHub</span>
-                </a>
-            {% endif -%}
-        </div>
-    </nav>
+    {{ renderBreadcrumb() }}
+{% endblock %}
+
+{% block page_actions %}
+    <div class="d-none d-lg-flex d-print-none gap-2 float-lg-end mb-2 ms-3">
+        {%- set reportIssueLink = getReportIssueLink() -%}
+        {%- if (reportIssueLink)  %}
+            <a class="btn btn-sm btn-default" href="{{ reportIssueLink }}" id="btnReportIssue" rel="nofollow noopener" target="_blank">
+                <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
+                Give feedback
+            </a>
+        {% endif -%}
+        {#- The page as Markdown, for handing to a tool rather than reading.
+            Absent when the project renders no Markdown. -#}
+        {%- set markdownLink = markdownAlternate() -%}
+        {%- if (markdownLink)  %}
+            <a class="btn btn-sm btn-default" href="{{ markdownLink }}" id="btnDownloadMarkdown" rel="nofollow noopener" download{% set downloadName = markdownDownloadName() %}{% if downloadName %}="{{ downloadName }}"{% endif %}>
+                <i class="fa-solid fa-download" aria-hidden="true"></i>
+                Markdown
+            </a>
+        {% endif -%}
+        {%- set gitHubLink = getEditOnGitHubLink() -%}
+        {%- if (gitHubLink)  %}
+            <a class="btn btn-sm btn-default" href="{{ gitHubLink }}" id="btnEditOnGitHub" rel="nofollow noopener" target="_blank">
+                <i class="fa-brands fa-github" aria-hidden="true"></i>
+                Edit on GitHub
+            </a>
+        {% endif -%}
+    </div>
 {% endblock %}
 
 {% block content %}
@@ -89,7 +89,7 @@
 
     {% if pagerLinks|length > 0 %}
         <nav aria-label="Page navigation">
-            <ul class="pagination justify-content-center">
+            <ul class="pagination justify-content-center mt-5">
                 {%- for link in pagerLinks -%}
                     {%- if link.relation=='prev' -%}
                         <li class="page-item">

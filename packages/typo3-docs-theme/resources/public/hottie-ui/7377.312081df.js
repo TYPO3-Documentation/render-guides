@@ -1,0 +1,1 @@
+(Array.isArray(globalThis.webpackChunkhottie_ui)?globalThis.webpackChunkhottie_ui:globalThis.webpackChunkhottie_ui=[]).push([[7377],{97377(){document.addEventListener("change",e=>{e.target.matches("select[data-select-link]")&&""!==e.target.value&&window.location.assign(e.target.value)})}}]);

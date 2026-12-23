@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a088a05fdc7672b7639b6ce91e39f5be",
+    "content-hash": "bb842a86d8d6a828feb79ecf41904aa1",
     "packages": [
         {
             "name": "brotkrueml/twig-codehighlight",
@@ -8618,6 +8618,33 @@
                 }
             ],
             "time": "2025-07-11T02:50:53+00:00"
+        },
+        {
+            "name": "t3g/hottie-ui",
+            "version": "1.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/TYPO3GmbH/hottie-ui.git",
+                "reference": "eae2469a3d036a226ae0bcc70b9ff715f7297706"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/TYPO3GmbH/hottie-ui/zipball/eae2469a3d036a226ae0bcc70b9ff715f7297706",
+                "reference": "eae2469a3d036a226ae0bcc70b9ff715f7297706",
+                "shasum": ""
+            },
+            "type": "library",
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "The TYPO3 GmbH look as one build: the Unified UI of t3g/symfony-template-bundle, plus what Hottie needs on top. Consumers serve its dist/.",
+            "support": {
+                "issues": "https://github.com/TYPO3GmbH/hottie-ui/issues",
+                "source": "https://github.com/TYPO3GmbH/hottie-ui/tree/1.1.0"
+            },
+            "time": "2026-12-23T13:15:10+00:00",
+            "published-time": "2026-12-23T13:15:15+00:00"
         },
         {
             "name": "theseer/tokenizer",

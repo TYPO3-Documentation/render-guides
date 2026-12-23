@@ -1,132 +1,220 @@
 /**
- * Regression test for issue #120:
- *   "Search in current" via keyboard does not work.
- *
- * Steps to reproduce on the live site:
- *   1. open a manual page (e.g. brotkrueml/schema)
- *   2. open the search modal, type a query
- *   3. press ArrowDown until the "Search in current" suggestion is active
- *   4. press Enter
- *
- * Expected: navigate to the scoped search URL.
- * Actual (bug): navigate to the un-scoped /search/search?q=… URL.
- *
- * Root cause: handleKeyDown's useCallback misses `activeIndex` in its
- * dependency array, so the closure captures a stale activeIndex=-1
- * and falls through to the else-branch on Enter.
+ * The search dialog: where it searches, what it says, and that the keyboard
+ * reaches everything. Enter on a suggestion was broken once by a stale
+ * closure (#120), so it is tested through the click on the link.
  */
 import React from 'react';
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { render, screen, fireEvent, act } from '@testing-library/react';
+import { render, screen, fireEvent, act, within } from '@testing-library/react';
 import SearchModal from '../../resources/js/components/SearchModal';
 
+const HIT = {
+    snippet_title: 'Breadcrumb <f:x>',
+    manual_package: 'brotkrueml/schema',
+    manual_slug: 'p/brotkrueml/schema/3.11/en-us',
+    relative_url: 'Developer/BreadcrumbList/Index.html',
+    fragment: 'breadcrumb',
+};
+const FOUND = { results: [HIT], suggest: { suggestions: { manual_package: [{ title: 'typo3/reference-tca', slug: 'm/typo3/reference-tca/main/en-us' }], option: [{ title: 'TCA' }] } } };
+const NOTHING = { results: [], suggest: { suggestions: [] } };
+
+const answer = body => ({ ok: true, json: async () => body });
+const setLocation = (href) => {
+    delete window.location;
+    window.location = { href, pathname: new URL(href).pathname, search: new URL(href).search };
+};
+const setManual = (path, title) => {
+    const select = document.createElement('select');
+    select.id = 'searchscope';
+    select.hidden = true;
+    if (title) select.dataset.manual = title;
+    [['', 'Search all'], ...(path ? [[path, 'Search current']] : [])].forEach(([value, text]) => select.add(new Option(text, value)));
+    document.body.append(select);
+};
+const open = () => {
+    const container = document.createElement('div');
+    document.body.append(container);
+    render(<SearchModal isOpen={true} onClose={() => {}} />, { container });
+    return screen.getByRole('combobox', { name: 'Search documentation' });
+};
+const type = async (input, value) => {
+    await act(async () => { fireEvent.change(input, { target: { value } }); });
+    await act(async () => { await vi.advanceTimersByTimeAsync(300); });
+};
+const press = (input, ...keys) => keys.forEach(key => act(() => { fireEvent.keyDown(input, { key }); }));
+const askedFor = (call = globalThis.fetch.mock.calls.length - 1) => new URL(globalThis.fetch.mock.calls[call][0]).searchParams;
+const place = () => screen.getAllByRole('button', { pressed: true }).map(({ textContent }) => textContent);
+
 beforeEach(() => {
-    // useSearchSuggestions wraps fetchSuggestions in lodash.debounce(…, 300).
-    // Fake timers prevent the 300ms callback from firing after the test
-    // ends and producing state updates outside act().
     vi.useFakeTimers();
 
-    // HTMLDialogElement is unsupported in jsdom; provide minimal polyfills so
-    // dialog.showModal()/close() do not throw and the modal renders normally.
+    // HTMLDialogElement is unsupported in jsdom
     HTMLDialogElement.prototype.showModal = function () { this.open = true; };
     HTMLDialogElement.prototype.close = function () { this.open = false; };
 
-    // The hook tries to fetch from PROXY_URL on every keystroke; keep the
-    // response shape valid so debounce callbacks (if any leak past timer
-    // cleanup) don't throw.
-    globalThis.fetch = vi.fn().mockResolvedValue({
-        ok: true,
-        json: async () => ({ results: [], suggest: { suggestions: {} } }),
-    });
-
-    // Simulate the page-header's #searchscope <select> populated by
-    // search-form.js when viewing a specific manual. The SearchModal reads
-    // children[1].value to determine the current scope.
+    globalThis.fetch = vi.fn().mockResolvedValue(answer(FOUND));
     document.body.replaceChildren();
-    const select = document.createElement('select');
-    select.id = 'searchscope';
-    const opt0 = document.createElement('option');
-    opt0.value = '';
-    opt0.textContent = 'Search all';
-    const opt1 = document.createElement('option');
-    opt1.value = '/p/brotkrueml/schema/3.11/en-us/';
-    opt1.textContent = 'Search current';
-    select.append(opt0, opt1);
-    const modalRoot = document.createElement('div');
-    modalRoot.id = 'modal-root';
-    document.body.append(select, modalRoot);
-
-    // Stub navigation: capture writes to window.location.href instead of
-    // letting jsdom warn about "not implemented: navigation". The initial
-    // href must remain a valid URL because useSearchScopes constructs
-    // `new URL(window.location.href)`.
-    const initialHref = 'https://docs.typo3.org/p/brotkrueml/schema/3.11/en-us/Developer/Breadcrumb.html';
-    delete window.location;
-    window.location = {
-        href: initialHref,
-        pathname: '/p/brotkrueml/schema/3.11/en-us/Developer/Breadcrumb.html',
-        search: '',
-        searchParams: new URL(initialHref).searchParams,
-    };
+    setLocation('https://docs.typo3.org/p/brotkrueml/schema/3.11/en-us/Developer/Breadcrumb.html');
 });
 
 afterEach(() => {
     vi.useRealTimers();
 });
 
-describe('SearchModal keyboard navigation — issue #120', () => {
-    it('Enter on the "Search in current" suggestion navigates to the scoped URL', async () => {
-        render(<SearchModal isOpen={true} onClose={() => {}} />, {
-            container: document.getElementById('modal-root'),
-        });
+describe('where the search dialog searches', () => {
+    it('starts in the manual of the page, in its version', async () => {
+        setManual('/p/brotkrueml/schema/3.11/en-us/', 'Schema');
+        await type(open(), 'xmlns');
 
-        const input = screen.getByPlaceholderText(/search documentation/i);
+        expect(place()).toEqual(['Schema 3.11']);
+        expect(askedFor().get('scope')).toBe('/p/brotkrueml/schema/3.11/en-us/');
+        expect(askedFor().get('filters[version][3]')).toBe('true');
+    });
 
-        // Type a query. This populates `searchQuery`, which makes
-        // decomposedScopes render two entries: "Search all" and
-        // "Search in current".
-        await act(async () => {
-            fireEvent.change(input, { target: { value: 'xmlns' } });
-        });
+    it('searches everywhere after a click on "All documentation"', async () => {
+        setManual('/p/brotkrueml/schema/3.11/en-us/', 'Schema');
+        const input = open();
+        await type(input, 'xmlns');
+        await act(async () => { screen.getByRole('button', { name: 'All documentation' }).click(); });
+        await act(async () => { await vi.advanceTimersByTimeAsync(300); });
 
-        // Two ArrowDown presses move the active highlight from -1 to 1
-        // (i.e. the second entry: "Search in current").
-        await act(async () => {
-            fireEvent.keyDown(input, { key: 'ArrowDown' });
-            fireEvent.keyDown(input, { key: 'ArrowDown' });
-        });
+        expect([...askedFor().keys()]).toEqual(['q']);
+        expect(document.activeElement).toBe(input);
+    });
 
-        // Capture which <a> the keyboard handler ends up clicking. The
-        // listener also cancels the default action so jsdom doesn't emit
-        // "Not implemented: navigation" when the anchor is clicked.
+    it('takes the version of the changelog from its chapter', async () => {
+        setManual('/c/typo3/cms-core/main/en-us/Changelog/13.4/', 'TYPO3 Core Changelog');
+        await type(open(), 'xmlns');
+
+        expect(place()).toEqual(['TYPO3 Core Changelog 13.4']);
+        expect(askedFor().get('filters[version][13]')).toBe('true');
+    });
+
+    it.each([
+        ['outside a manual', undefined],
+        ['on the start page of the changelog', '/c/typo3/cms-core/main/en-us/'],
+    ])('offers no choice %s', async (_, path) => {
+        setManual(path);
+        await type(open(), 'xmlns');
+
+        expect(screen.queryByRole('group', { name: 'Search in' })).toBeNull();
+        expect([...askedFor().keys()]).toEqual(['q']);
+    });
+
+    it('searches in a manual that was picked, in its latest version', async () => {
+        setManual();
+        const input = open();
+        await type(input, 'tca');
+        await act(async () => { screen.getByRole('option', { name: 'typo3/reference-tca' }).click(); });
+
+        expect(input.value).toBe('');
+        expect(place()).toEqual(['typo3/reference-tca']);
+        expect(screen.getByRole('option').getAttribute('href')).toBe('/m/typo3/reference-tca/main/en-us');
+
+        await type(input, 'link');
+        expect(askedFor().get('filters[package]')).toBe('typo3/reference-tca');
+
+        await type(input, '');
+        press(input, 'Backspace');
+        expect(screen.queryByRole('button', { name: 'typo3/reference-tca' })).toBeNull();
+    });
+});
+
+describe('what the search dialog says', () => {
+    it('shows where a page is and marks the words of the query', async () => {
+        setManual('/p/brotkrueml/schema/3.11/en-us/', 'Schema');
+        await type(open(), 'bread <f');
+
+        const page = within(screen.getByRole('group', { name: 'Pages' })).getByRole('option');
+        expect(page.querySelector('.search-field-meta').textContent).toBe('Developer › Breadcrumb List');
+        expect([...page.querySelectorAll('mark')].map(({ textContent }) => textContent)).toEqual(['Bread']);
+    });
+
+    it('says that nothing matches and offers to search everywhere', async () => {
+        globalThis.fetch.mockResolvedValue(answer(NOTHING));
+        setManual('/p/brotkrueml/schema/3.11/en-us/', 'Schema');
+        await type(open(), 'xyz');
+
+        expect(screen.getByRole('status').textContent).toBe('Nothing in Schema 3.11 matches “xyz”.');
+        await act(async () => { screen.getByRole('option', { name: 'Search all documentation for “xyz”' }).click(); });
+        expect(place()).toEqual(['All documentation']);
+        await act(async () => { await vi.advanceTimersByTimeAsync(300); });
+        expect(screen.getByRole('status').textContent).toMatch(/^Nothing matches “xyz”/);
+    });
+
+    it('says when the search does not answer', async () => {
+        vi.spyOn(console, 'error').mockImplementation(() => {});
+        globalThis.fetch.mockRejectedValue(new TypeError('Failed to fetch'));
+        setManual();
+        await type(open(), 'xmlns');
+
+        expect(screen.getByRole('status').textContent).toMatch(/does not answer/);
+        expect(screen.getByRole('option', { name: 'Show all results for “xmlns”' })).not.toBeNull();
+    });
+
+    it('drops the suggestions with the query', async () => {
+        setManual();
+        const input = open();
+        await type(input, 'xmlns');
+        await type(input, '');
+
+        expect(screen.queryAllByRole('option')).toHaveLength(0);
+    });
+
+    it('ignores a late answer to an earlier query', async () => {
+        let answerFirst;
+        globalThis.fetch
+            .mockReturnValueOnce(new Promise((resolve) => { answerFirst = resolve; }))
+            .mockResolvedValue(answer(NOTHING));
+        setManual();
+        const input = open();
+        await type(input, 'xm');
+        await type(input, 'xyz');
+        await act(async () => { answerFirst(answer(FOUND)); });
+
+        expect(screen.queryByRole('group', { name: 'Pages' })).toBeNull();
+    });
+});
+
+describe('the keyboard in the search dialog', () => {
+    it('Enter opens the suggestion the arrow keys are on (#120)', async () => {
+        setManual('/p/brotkrueml/schema/3.11/en-us/', 'Schema');
+        const input = open();
+        await type(input, 'xmlns');
+        press(input, 'ArrowUp');
+
         let clickedHref = null;
-        const captureClick = (e) => {
-            const anchor = e.target.closest('a');
-            if (anchor) {
-                clickedHref = anchor.getAttribute('href');
-                e.preventDefault();
-            }
-        };
-        document.addEventListener('click', captureClick, { capture: true, once: true });
+        document.addEventListener('click', (e) => {
+            clickedHref = e.target.closest('a')?.getAttribute('href');
+            e.preventDefault();
+        }, { capture: true, once: true });
+        press(input, 'Enter');
 
-        try {
-            await act(async () => {
-                fireEvent.keyDown(input, { key: 'Enter' });
-            });
+        expect(clickedHref).toMatch(/scope=%2Fp%2Fbrotkrueml%2Fschema%2F3.11%2Fen-us%2F.*[?&]q=xmlns/);
+    });
 
-            // The fix must reach the highlighted "Search in current" anchor
-            // (carries the manual scope + version filter). Before the fix,
-            // the stale closure routed Enter into the else-branch, writing
-            // an un-scoped URL into window.location.href instead — so we
-            // first assert the navigation actually went through an anchor
-            // click (which kills the failure mode where window.location is
-            // set even though it happens to also contain `scope=`).
-            expect(clickedHref).not.toBeNull();
-            expect(clickedHref).toMatch(/scope=/);
-            expect(clickedHref).toContain('brotkrueml%2Fschema');
-            expect(clickedHref).toMatch(/[?&]q=xmlns/);
-        } finally {
-            document.removeEventListener('click', captureClick, { capture: true });
-        }
+    it('Enter without a suggestion shows all results of the place', async () => {
+        setManual('/p/brotkrueml/schema/3.11/en-us/', 'Schema');
+        const input = open();
+        await type(input, 'xmlns');
+        press(input, 'Enter');
+
+        expect(window.location.href).toMatch(/\/search\/search\?scope=.*schema.*q=xmlns/);
+    });
+
+    it('announces the number of suggestions and the one the arrow keys reach', async () => {
+        setManual();
+        const input = open();
+        expect(input.getAttribute('aria-expanded')).toBe('false');
+
+        await type(input, 'xmlns');
+        expect(input.getAttribute('aria-expanded')).toBe('true');
+        expect(screen.getByRole('status').textContent).toBe('4 suggestions');
+
+        press(input, 'ArrowDown');
+        expect(input.getAttribute('aria-activedescendant')).toBe(screen.getByRole('option', { selected: true }).id);
+
+        await type(input, 'xmlns:f');
+        expect(input.hasAttribute('aria-activedescendant')).toBe(false);
     });
 });

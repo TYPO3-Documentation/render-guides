@@ -1,0 +1,7 @@
+{# Opening tag of the link that shows an image large, hottie-ui: a.lightbox. "inline" and "lens" fall back to it. #}
+{%- set label = image.option('alt')|default(caption|striptags|trim)|default('image') -%}
+{%- set indicator = options.option('zoom-indicator')|default('true') not in ['false', 'no', '0'] -%}
+<a class="lightbox{% if indicator %} lightbox-icon{% endif %}{% if linkClasses|default('') %} {{ linkClasses }}{% endif %}" href="{%- if image.value is external_target -%} {{ image.value }} {%- else -%} {{ asset(image.value) }} {%- endif -%}"
+    {%- if options.option('zoom') == 'gallery' %} rel="lightbox-group-{{ options.option('gallery')|default('default') }}"{% endif %} aria-label="Click to enlarge: {{ label }}"
+    {%- if caption|striptags|trim %} data-lightbox-caption="{{ caption|striptags|trim|replace({'"': '&quot;'})|raw }}"{% endif -%}
+>

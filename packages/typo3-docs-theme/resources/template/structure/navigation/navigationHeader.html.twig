@@ -1,27 +1,31 @@
-
-<div class="toc-header">
-    <div class="toc-title">
-        {% set topPageLink = getTopPageLink() %}
-        {% if topPageLink %}
-            <a class="toc-title-project" href="{% if has_page_context %}{{ topPageLink.url }}{% else %}#{% endif %}">{{ topPageLink.title }}</a>
-        {% endif %}
-    </div>
+{% if not has_page_context|default(false) or renderBreadcrumb()|trim is empty %}
+    {% set topPageLink = getTopPageLink() %}
+    {% if topPageLink %}<strong>{{ topPageLink.title }}</strong>{% endif %}
+{% endif %}
+<div class="d-flex flex-wrap align-items-center gap-2 mw-100 ms-lg-auto d-print-none">
+    <button class="btn btn-sm btn-default d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#docs-navigation" aria-controls="docs-navigation">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        Contents
+    </button>
     {% if env.projectNode.version and not getSettings('disable_version_switch') -%}
         <label for="languageSelect" class="visually-hidden">Select language</label>
-        <select id="languageSelect" class="form-select d-none">
+        <select id="languageSelect" class="form-select form-select-sm w-auto d-none">
         </select>
-
         {% set proxyAttributes = '' %}
         {% if not isRenderedForDeployment() %}
           {% set proxyAttributes = 'data-override-url-proxy="' ~ getRelativePath('_resources/js/versions-proxy.php') ~ '?url=" data-override-url-self="https://docs.typo3.org/m/typo3/tutorial-getting-started/12.4/en-us/Concepts/Index.html"' %}
         {% endif %}
-
-        <label for="versionSelect" class="visually-hidden">Select version</label>
-        <select id="versionSelect" class="form-select"
-                data-current-version="{{ env.projectNode.version }}"
-            {{ proxyAttributes|raw }}
-        >
-            <option disabled selected>Loading versions...</option>
-        </select>
+        <div class="d-flex align-items-center gap-2 mw-100">
+            {# versions.js says here whether the version is current, LTS, or old #}
+            <span id="versionState" class="badge" hidden></span>
+            <label for="versionSelect" class="visually-hidden">Select version</label>
+            <select id="versionSelect" class="form-select form-select-sm w-auto mw-100" aria-describedby="versionState"
+                    data-current-version="{{ env.projectNode.version }}"
+                    data-lts-versions="{{ getLtsVersions()|join(' ') }}"
+                {{ proxyAttributes|raw }}
+            >
+                <option disabled selected>Loading versions...</option>
+            </select>
+        </div>
     {% endif %}
 </div>

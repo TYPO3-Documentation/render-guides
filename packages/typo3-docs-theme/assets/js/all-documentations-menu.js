@@ -4,50 +4,27 @@ class AllDocumentationsMenu extends AllDocumentationsMenuBase {
 
   constructor() {
     super();
-    this.mainButton = this.createMainButton('All documentation');
-    this.appendChild(this.mainButton);
-
     this.initializeDocumentationsData()
-      .then(() => {
-        this.setupComponent()
-      });
+      .then(() => this.setupComponent());
   }
 
   setupComponent() {
-    this.classList.add('all-documentations-menu')
-    this.panel = this.createPanel();
-    this.appendChild(this.panel);
+    this.classList.add('flyout-groups');
+    this.replaceChildren(...this.data.map(category => this.createDocumentationCategory(category)));
+
+    // An empty panel says nothing about why it is empty, and the reason is
+    // one the reader can do something about.
+    if (!this.data.length && this.unavailableMessage) {
+      const note = document.createElement('p');
+      note.textContent = this.unavailableMessage;
+      this.appendChild(note);
+    }
   }
-
-  createClassName(name) {
-    return `all-documentations-menu-${name}`;
-  }
-
-  /** Button */
-
-  createMainButton(text) {
-    const element = document.createElement('button')
-    element.classList.add(
-      'btn', 'btn-light', 'd-lg-flex', 'd-none',
-      this.createClassName('button'),
-    );
-    element.setAttribute('popovertarget', 'all-docs-panel');
-    element.setAttribute('aria-controls', 'all-docs-panel');
-    element.setAttribute('aria-expanded', 'false');
-    element.innerHTML = text;
-
-    const icon = document.createElement('i');
-    icon.classList.add('fa-solid', 'fa-bars');
-    element.prepend(icon);
-
-    return element;
-  }
-
-  /** Documentations popup */
 
   createDocumentationVersionBadge(version) {
     const element = document.createElement('a');
     element.setAttribute('href', version.href)
+    element.classList.add('tag-label');
     element.innerHTML = version.name;
     return element;
   }
@@ -56,6 +33,7 @@ class AllDocumentationsMenu extends AllDocumentationsMenuBase {
     const listItemElement = document.createElement('li');
     const anchorElement = document.createElement('a');
     anchorElement.setAttribute('href', documentation.href);
+    anchorElement.classList.add('flyout-group-link');
     anchorElement.innerHTML = documentation.name;
 
     listItemElement.appendChild(anchorElement);
@@ -65,11 +43,15 @@ class AllDocumentationsMenu extends AllDocumentationsMenuBase {
     }
 
     const versionsElement = document.createElement('div');
-    versionsElement.classList.add(this.createClassName('versions'));
+    versionsElement.classList.add('d-flex', 'flex-wrap', 'gap-1');
 
     for (const version of documentation.children) {
       versionsElement.appendChild(this.createDocumentationVersionBadge(version))
     }
+
+    // mainmenu.json names the current version first
+    versionsElement.firstChild.classList.add('is-current');
+    versionsElement.firstChild.title = 'Current version';
 
     listItemElement.appendChild(versionsElement);
 
@@ -78,10 +60,9 @@ class AllDocumentationsMenu extends AllDocumentationsMenuBase {
 
   createDocumentationCategory(category) {
     const section = document.createElement('div');
-    section.classList.add('category');
 
     const header = this.createDocumentationCategoryHeader(category.name, category.href);
-    header.classList.add(this.createClassName('category-header'));
+    header.classList.add('flyout-group-title');
     section.appendChild(header);
 
     if (!category.children || !category.children.length) {
@@ -89,7 +70,7 @@ class AllDocumentationsMenu extends AllDocumentationsMenuBase {
     }
 
     const docsListElement = document.createElement('ul');
-    docsListElement.classList.add(this.createClassName('documentations'))
+    docsListElement.classList.add('flyout-group-list')
 
     for (const child of category.children) {
       docsListElement.appendChild(this.createDocumentationLink(child));
@@ -98,43 +79,6 @@ class AllDocumentationsMenu extends AllDocumentationsMenuBase {
     section.appendChild(docsListElement);
 
     return section;
-  }
-
-  createPanel() {
-    const element = document.createElement('div');
-    element.id = 'all-docs-panel';
-    element.setAttribute('popover', '');
-    element.classList.add(this.createClassName('panel'));
-
-    const categoriesElement = document.createElement('div');
-    categoriesElement.classList.add(this.createClassName('categories'));
-
-    for (const category of this.data) {
-      categoriesElement.appendChild(this.createDocumentationCategory(category));
-    }
-
-    element.appendChild(categoriesElement);
-
-    // An empty panel says nothing about why it is empty, and the reason is
-    // one the reader can do something about.
-    if (!this.data.length && this.unavailableMessage) {
-      const note = document.createElement('p');
-      note.classList.add(this.createClassName('note'));
-      note.textContent = this.unavailableMessage;
-      element.appendChild(note);
-    }
-
-    element.addEventListener('toggle', (e) => {
-      this.mainButton.setAttribute('aria-expanded', e.newState === 'open');
-    });
-
-    element.addEventListener('focusout', (e) => {
-      if (!element.contains(e.relatedTarget)) {
-        element.hidePopover();
-      }
-    });
-
-    return element;
   }
 }
 

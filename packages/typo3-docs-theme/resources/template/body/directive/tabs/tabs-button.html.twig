@@ -1,0 +1,9 @@
+<li class="nav-item" role="presentation">
+    <button class="{{ node.hasOption('nested') ? 'toggle-item' : 'nav-link' }} {%- if tab.active %} active{% endif -%}"
+            id="{{ tab.key }}-tab-{{ tabsId }}" data-bs-toggle="tab" data-bs-target="#{{ tab.key }}-{{ tabsId }}"
+            type="button" role="tab" aria-controls="{{ tab.key }}-{{ tabsId }}"
+            aria-selected="{%- if tab.active -%} true {%- else -%} false {%- endif -%}">
+        {{ renderNode(tab.content) }}
+    </button>
+</li>
+{# force a new line at the end of the file #}

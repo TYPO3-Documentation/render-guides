@@ -1,7 +1,7 @@
 {%- if node.caption %}
-<p class="caption"><span class="caption-text">{{ renderNode(node.caption) }}</span></p>
+<p class="nav-tree-heading">{{ renderNode(node.caption) }}</p>
 {% endif -%}
-<ul class="menu-level-1" role="menubar">
+<ul class="nav-tree-list">
     {% for entry in node.menuEntries -%}
         {% include "structure/navigation/menu-level.html.twig" with {
             menu: node,

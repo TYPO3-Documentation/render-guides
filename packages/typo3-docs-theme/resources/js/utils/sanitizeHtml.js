@@ -22,13 +22,29 @@ const escapeText = (value) =>
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;');
 
-const serialize = (node) => {
+/**
+ * Escapes a plain text for innerHTML and puts a <mark> around each word of
+ * the query in it.
+ */
+export const markWords = (text, query = '') => {
+    const words = query.split(/\s+/).filter(Boolean)
+        .map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    if (words.length === 0) {
+        return escapeText(text);
+    }
+    // The group keeps the words in the result, at the odd places
+    return text.split(new RegExp(`(${words.join('|')})`, 'gi'))
+        .map((part, index) => (index % 2 ? `<mark>${escapeText(part)}</mark>` : escapeText(part)))
+        .join('');
+};
+
+const serialize = (node, query) => {
     let out = '';
     node.childNodes.forEach((child) => {
         if (child.nodeType === Node.TEXT_NODE) {
-            out += escapeText(child.nodeValue ?? '');
+            out += markWords(child.nodeValue ?? '', query);
         } else if (child.nodeType === Node.ELEMENT_NODE) {
-            const inner = serialize(child);
+            const inner = serialize(child, ALLOWED_TAGS.has(child.tagName) ? '' : query);
             if (ALLOWED_TAGS.has(child.tagName)) {
                 const tag = child.tagName.toLowerCase();
                 out += `<${tag}>${inner}</${tag}>`;
@@ -42,11 +58,11 @@ const serialize = (node) => {
     return out;
 };
 
-export const sanitizeHighlight = (input) => {
+export const sanitizeHighlight = (input, query = '') => {
     if (input == null) {
         return '';
     }
     const template = document.createElement('template');
     template.innerHTML = String(input);
-    return serialize(template.content);
+    return serialize(template.content, query);
 };

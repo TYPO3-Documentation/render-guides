@@ -1,0 +1,7 @@
+{#- The link to one entry of a reference, or the note that it has none. -#}
+{%- if not noindex -%}
+    <a class="headerlink heading-anchor" href="#{{ anchor }}" data-bs-toggle="modal" data-bs-target="#linkReferenceModal" data-id="{{ anchor }}"
+       {%- if rstCode|default %} data-rstCode="{{ rstCode }}"{% endif %} title="{{ title }}"><i class="fa-solid fa-paragraph" aria-hidden="true"></i></a>
+{%- else -%}
+    <span class="heading-anchor" title="This entry cannot be linked directly. Consider to link to the section above."><i class="fa-solid fa-link-slash" aria-hidden="true"></i></span>
+{%- endif -%}

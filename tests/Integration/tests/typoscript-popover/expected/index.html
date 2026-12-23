@@ -1,490 +1,350 @@
 <!-- content start -->
-                <section class="section" id="typoscript-options">
-            <h1>TypoScript options<a class="headerlink" href="#typoscript-options" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h1>
+                <section id="typoscript-options">
+            <h1>TypoScript options<a class="headerlink heading-anchor" href="#typoscript-options" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h1>
 
-    <p>An option by its full path: <code class="code-inline code-inline-long"
-          translate="no"
-    >
-        std<wbr>Wrap.<wbr>parse<wbr>Func
-        <button class="btn btn-light"
+    <p>An option by its full path: <span class="code-inline" translate="no"><code>std<wbr>Wrap.<wbr>parse<wbr>Func</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="stdWrap.parseFunc"
                 data-shortdescription="TypoScript option"
                 data-details="Processing instructions to be applied to content."                    data-flags="Type: object path reference / parseFunc / stdWrap"                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/Functions/Stdwrap.html#confval-stdwrap-parsefunc"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>, and a property
-of the top-level object: <code class="code-inline code-inline-long"
-          translate="no"
-    >
-        page.<wbr>include<wbr>JS
-        <button class="btn btn-light"
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>, and a property
+of the top-level object: <span class="code-inline" translate="no"><code>page.<wbr>include<wbr>JS</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="page.includeJS"
                 data-shortdescription="TypoScript option"
                 data-details="Inserts one or more (Java)Scripts in &lt;script&gt; tags. With Properties of &#039;config&#039; set to TRUE all files will be moved to the footer. The file definition must be a valid resource data type, otherwise nothing is inserted."                    data-flags="Type: resource"                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/TopLevelObjects/Page/Index.html#confval-page-includejs"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>.</p>
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>.</p>
 
 
     <p>An option name alone stays code, because the reference documents several
-options of that name: <code class="code-inline"
-          translate="no"
-    >
-        wrap
-        <button class="btn btn-light"
+options of that name: <span class="code-inline" translate="no"><code>wrap</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="wrap"
                 data-shortdescription="Code written in TypoScript"
                 data-details="Directive-based configuration language used by TYPO3."                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>.</p>
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>.</p>
 
 
-    <p>A path the reference does not document stays code: <code class="code-inline code-inline-long"
-          translate="no"
-    >
-        lib.<wbr>my<wbr>Content.<wbr>wrap
-        <button class="btn btn-light"
+    <p>A path the reference does not document stays code: <span class="code-inline" translate="no"><code>lib.<wbr>my<wbr>Content.<wbr>wrap</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="lib.myContent.wrap"
                 data-shortdescription="Code written in TypoScript"
                 data-details="Directive-based configuration language used by TYPO3."                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>.</p>
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>.</p>
 
 
     <p>An option of Extbase plugins, below the key of a plugin:
-<code class="code-inline code-inline-long"
-          translate="no"
-    >
-        plugin.<wbr>tx_<wbr>blog.<wbr>persistence.<wbr>storage<wbr>Pid
-        <button class="btn btn-light"
+<span class="code-inline" translate="no"><code>plugin.<wbr>tx_<wbr>blog.<wbr>persistence.<wbr>storage<wbr>Pid</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="plugin.tx_blog.persistence.storagePid"
                 data-shortdescription="TypoScript option"
                 data-details="List of page IDs from which Extbase reads records."                    data-flags="Type: string"                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/TopLevelObjects/Plugin.html#confval-plugin-persistence-storagepid"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>.</p>
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>.</p>
 
 
     <p>An object type the reference documents by a headline only, as an older
 version of it does, links there without a description. Found by its anchor,
 where a content object that is also a GIFBUILDER object is the content
-object: <code class="code-inline"
-          translate="no"
-    >
-        IMAGE
-        <button class="btn btn-light"
+object: <span class="code-inline" translate="no"><code>IMAGE</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="IMAGE"
                 data-shortdescription="TypoScript object type"
                 data-details=""                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/ContentObjects/Image/Index.html#cobj-image"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>. Found by a page of its own: <code class="code-inline"
-          translate="no"
-    >
-        EMBOSS
-        <button class="btn btn-light"
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>. Found by a page of its own: <span class="code-inline" translate="no"><code>EMBOSS</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="EMBOSS"
                 data-shortdescription="TypoScript object type"
                 data-details=""                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/Gifbuilder/ObjectNames/Emboss/Index.html"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>.</p>
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>.</p>
 
 
     <p>An object type the reference no longer documents stays code:
-<code class="code-inline"
-          translate="no"
-    >
-        FILE
-        <button class="btn btn-light"
+<span class="code-inline" translate="no"><code>FILE</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="FILE"
                 data-shortdescription="Code written in TypoScript"
                 data-details="Directive-based configuration language used by TYPO3."                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>, and so does a word that is no object type:
-<code class="code-inline"
-          translate="no"
-    >
-        GET
-        <button class="btn btn-light"
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>, and so does a word that is no object type:
+<span class="code-inline" translate="no"><code>GET</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="GET"
                 data-shortdescription="Code written in TypoScript"
                 data-details="Directive-based configuration language used by TYPO3."                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>.</p>
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>.</p>
 
 
-    <p>TypoScript that names neither: <code class="code-inline code-inline-long"
-          translate="no"
-    >
-        page = PAGE
-        <button class="btn btn-light"
+    <p>TypoScript that names neither: <span class="code-inline" translate="no"><code>page = PAGE</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="page = PAGE"
                 data-shortdescription="Code written in TypoScript"
                 data-details="Directive-based configuration language used by TYPO3."                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>.</p>
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>.</p>
 
-            <section class="section" id="documented-as-options-of-their-own">
-            <h2>Documented as options of their own<a class="headerlink" href="#documented-as-options-of-their-own" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
+            <section id="documented-as-options-of-their-own">
+            <h2>Documented as options of their own<a class="headerlink heading-anchor" href="#documented-as-options-of-their-own" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h2>
 
     <p>An object type the reference documents as an option of its own says what it
-does: <code class="code-inline"
-          translate="no"
-    >
-        USER
-        <button class="btn btn-light"
+does: <span class="code-inline" translate="no"><code>USER</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="USER"
                 data-shortdescription="TypoScript object type"
                 data-details="Calls a PHP function or a method in a class, to incorporate your own data processing or content. The output is cached with the page."                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/ContentObjects/UserAndUserInt/Index.html#confval-cobj-user"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>, <code class="code-inline"
-          translate="no"
-    >
-        COA_<wbr>INT
-        <button class="btn btn-light"
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>, <span class="code-inline" translate="no"><code>COA_<wbr>INT</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="COA_INT"
                 data-shortdescription="TypoScript object type"
                 data-details="Works like COA, but is rendered non-cached, so every content object inside it is rendered non-cached as well."                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/ContentObjects/CoaAndCoaInt/Index.html#confval-cobj-coa-int"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>, <code class="code-inline"
-          translate="no"
-    >
-        PAGEVIEW
-        <button class="btn btn-light"
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>, <span class="code-inline" translate="no"><code>PAGEVIEW</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="PAGEVIEW"
                 data-shortdescription="TypoScript object type"
                 data-details="Renders a page with a Fluid template, which it finds by naming conventions from the backend layout of the page."                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/ContentObjects/Pageview/Index.html#confval-cobj-pageview"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>,
-<code class="code-inline"
-          translate="no"
-    >
-        PAGE
-        <button class="btn btn-light"
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>,
+<span class="code-inline" translate="no"><code>PAGE</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="PAGE"
                 data-shortdescription="Top-level TypoScript object"
                 data-details="Defines what is rendered in the frontend."                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/TopLevelObjects/Page/Index.html#confval-page"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>. So does a
-function named alone: <code class="code-inline"
-          translate="no"
-    >
-        std<wbr>Wrap
-        <button class="btn btn-light"
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>. So does a
+function named alone: <span class="code-inline" translate="no"><code>std<wbr>Wrap</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="stdWrap"
                 data-shortdescription="TypoScript function"
                 data-details="Gets, changes, and wraps a value. Many properties of content objects and functions accept stdWrap properties."                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/Functions/Stdwrap.html#confval-stdwrap"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>, <code class="code-inline"
-          translate="no"
-    >
-        typolink
-        <button class="btn btn-light"
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>, <span class="code-inline" translate="no"><code>typolink</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="typolink"
                 data-shortdescription="TypoScript function"
                 data-details="Wraps the incoming value in a link with an HTML &#039;a&#039; tag."                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/Functions/Typolink.html#confval-typolink"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>.</p>
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>.</p>
 
 
     <p>A function whose anchor a property already had, and one written in mixed case:
-<code class="code-inline code-inline-long"
-          translate="no"
-    >
-        HTMLparser_<wbr>tags
-        <button class="btn btn-light"
+<span class="code-inline" translate="no"><code>HTMLparser_<wbr>tags</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="HTMLparser_tags"
                 data-shortdescription="TypoScript function"
                 data-details="Configures how HTMLparser handles one tag, set in its property tags.[tagname]."                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/Functions/HtmlparserTags.html#confval-function-htmlparser-tags"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>, <code class="code-inline"
-          translate="no"
-    >
-        HTMLparser
-        <button class="btn btn-light"
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>, <span class="code-inline" translate="no"><code>HTMLparser</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="HTMLparser"
                 data-shortdescription="TypoScript function"
                 data-details="Cleans up HTML: it keeps, removes, or changes tags and their attributes."                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/Functions/Htmlparser.html#confval-htmlparser"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>. A top-level object:
-<code class="code-inline"
-          translate="no"
-    >
-        config
-        <button class="btn btn-light"
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>. A top-level object:
+<span class="code-inline" translate="no"><code>config</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="config"
                 data-shortdescription="Top-level TypoScript object"
                 data-details="Sets options for the rendering and output of the frontend page."                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/TopLevelObjects/Config.html#confval-config"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>.</p>
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>.</p>
 
 
-    <p>The object of <code class="code-inline" translate="no">page = PAGE</code> is not the type: <code class="code-inline"
-          translate="no"
-    >
-        page
-        <button class="btn btn-light"
+    <p>The object of <code class="code-inline" translate="no">page = PAGE</code> is not the type: <span class="code-inline" translate="no"><code>page</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="page"
                 data-shortdescription="Code written in TypoScript"
                 data-details="Directive-based configuration language used by TYPO3."                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>. A name of
-several options stays code: <code class="code-inline"
-          translate="no"
-    >
-        wrap
-        <button class="btn btn-light"
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>. A name of
+several options stays code: <span class="code-inline" translate="no"><code>wrap</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="wrap"
                 data-shortdescription="Code written in TypoScript"
                 data-details="Directive-based configuration language used by TYPO3."                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>.</p>
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>.</p>
 
     </section>
-            <section class="section" id="named-in-angle-brackets">
-            <h2>Named in angle brackets<a class="headerlink" href="#named-in-angle-brackets" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
+            <section id="named-in-angle-brackets">
+            <h2>Named in angle brackets<a class="headerlink heading-anchor" href="#named-in-angle-brackets" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h2>
 
     <p>Where the code alone does not tell the option, a role names its confval as
-<code class="code-inline" translate="no">:confval:</code> does, in this manual or another: <code class="code-inline"
-          translate="no"
-    >
-        current
-        <button class="btn btn-light"
+<code class="code-inline" translate="no">:confval:</code> does, in this manual or another: <span class="code-inline" translate="no"><code>current</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="current"
                 data-shortdescription="TypoScript option"
                 data-details="Sets the content to the &quot;current&quot; value (see -&gt;split)"                    data-flags="Type: boolean / stdWrap"                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/Functions/Stdwrap.html#confval-stdwrap-current"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>,
-<code class="code-inline code-inline-long"
-          translate="no"
-    >
-        config.<wbr>tx_<wbr>extbase
-        <button class="btn btn-light"
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>,
+<span class="code-inline" translate="no"><code>config.<wbr>tx_<wbr>extbase</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="config.tx_extbase"
                 data-shortdescription="TypoScript option"
                 data-details="Configuration that applies to every Extbase plugin and module of the installation."                    data-flags="Type: array"                    data-morelink="https://docs.typo3.org/m/typo3/reference-coreapi/main/en-us/ExtensionArchitecture/Extbase/Configuration/Reference.html#confval-extbase-typoscript-config-tx-extbase"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>.
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>.
 Any kind of option counts, not only TypoScript ones.</p>
 
 
     <p>A key that starts with an underscore can name its confval too:
-<code class="code-inline code-inline-long"
-          translate="no"
-    >
-        _CSS_<wbr>DEFAULT_<wbr>STYLE
-        <button class="btn btn-light"
+<span class="code-inline" translate="no"><code>_CSS_<wbr>DEFAULT_<wbr>STYLE</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="_CSS_DEFAULT_STYLE"
                 data-shortdescription="TypoScript option"
                 data-details="CSS that the plugin adds to the page."                    data-flags="Type: string"                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/TopLevelObjects/Plugin.html#confval-plugin-css-default-style"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>.</p>
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>.</p>
 
 
-    <p>A name the manual does not document is reported: <code class="code-inline"
-          translate="no"
-    >
-        wrap
-        <button class="btn btn-light"
+    <p>A name the manual does not document is reported: <span class="code-inline" translate="no"><code>wrap</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="wrap"
                 data-shortdescription="Code written in TypoScript"
                 data-details="Directive-based configuration language used by TYPO3."                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>.
-A manual that cannot be reached is not: <code class="code-inline"
-          translate="no"
-    >
-        wrap
-        <button class="btn btn-light"
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>.
+A manual that cannot be reached is not: <span class="code-inline" translate="no"><code>wrap</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="wrap"
                 data-shortdescription="Code written in TypoScript"
                 data-details="Directive-based configuration language used by TYPO3."                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>.</p>
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>.</p>
 
     </section>
-            <section class="section" id="in-a-definition-list">
-            <h2>In a definition list<a class="headerlink" href="#in-a-definition-list" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
+            <section id="in-a-definition-list">
+            <h2>In a definition list<a class="headerlink heading-anchor" href="#in-a-definition-list" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h2>
 
     <p>A role in the term of a definition list is described as in running text.</p>
 
             <dl>
-                        <dt><code class="code-inline"
-          translate="no"
-    >
-        current
-        <button class="btn btn-light"
+                        <dt><span class="code-inline" translate="no"><code>current</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="current"
                 data-shortdescription="TypoScript option"
                 data-details="Sets the content to the &quot;current&quot; value (see -&gt;split)"                    data-flags="Type: boolean / stdWrap"                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/Functions/Stdwrap.html#confval-stdwrap-current"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code></dt>
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span></dt>
 
         <dd>Named in angle brackets.</dd>
-                                <dt><code class="code-inline code-inline-long"
-          translate="no"
-    >
-        std<wbr>Wrap.<wbr>parse<wbr>Func
-        <button class="btn btn-light"
+                                <dt><span class="code-inline" translate="no"><code>std<wbr>Wrap.<wbr>parse<wbr>Func</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="stdWrap.parseFunc"
                 data-shortdescription="TypoScript option"
                 data-details="Processing instructions to be applied to content."                    data-flags="Type: object path reference / parseFunc / stdWrap"                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/Functions/Stdwrap.html#confval-stdwrap-parsefunc"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code></dt>
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span></dt>
 
         <dd>By its full path.</dd>
-                                <dt><em>Emphasised</em> <code class="code-inline"
-          translate="no"
-    >
-        COA_<wbr>INT
-        <button class="btn btn-light"
+                                <dt><em>Emphasised</em> <span class="code-inline" translate="no"><code>COA_<wbr>INT</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="COA_INT"
                 data-shortdescription="TypoScript object type"
                 data-details="Works like COA, but is rendered non-cached, so every content object inside it is rendered non-cached as well."                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/ContentObjects/CoaAndCoaInt/Index.html#confval-cobj-coa-int"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code></dt>
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span></dt>
 
         <dd>An object type after other inline text.</dd>
             </dl>
     </section>
-            <section class="section" id="tsconfig">
-            <h2>TSconfig<a class="headerlink" href="#tsconfig" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
+            <section id="tsconfig">
+            <h2>TSconfig<a class="headerlink heading-anchor" href="#tsconfig" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h2>
 
-    <p>A TSconfig option by its full path: <code class="code-inline code-inline-long"
-          translate="no"
-    >
-        mod.<wbr>web_<wbr>list.<wbr>items<wbr>Limit<wbr>Single<wbr>Table
-        <button class="btn btn-light"
+    <p>A TSconfig option by its full path: <span class="code-inline" translate="no"><code>mod.<wbr>web_<wbr>list.<wbr>items<wbr>Limit<wbr>Single<wbr>Table</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="mod.web_list.itemsLimitSingleTable"
                 data-shortdescription="TSconfig option"
                 data-details="Set the default maximum number of items to show in single table view. The number must be between 0 and 10000. If below or above this range, the nearest valid number will be used."                    data-flags="Type: positive integer"                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/PageTsconfig/Mod/WebList.html#confval-mod-web-list-itemslimitsingletable"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>.</p>
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>.</p>
 
 
     <p>A TSconfig option whose anchor does not follow its path, found by the path it
-declares: <code class="code-inline code-inline-long"
-          translate="no"
-    >
-        options.<wbr>page<wbr>Tree.<wbr>doktypes<wbr>To<wbr>Show<wbr>In<wbr>New<wbr>Page<wbr>Drag<wbr>Area
-        <button class="btn btn-light"
+declares: <span class="code-inline" translate="no"><code>options.<wbr>page<wbr>Tree.<wbr>doktypes<wbr>To<wbr>Show<wbr>In<wbr>New<wbr>Page<wbr>Drag<wbr>Area</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="options.pageTree.doktypesToShowInNewPageDragArea"
                 data-shortdescription="TSconfig option"
                 data-details="If set, the node top panel feature can be configured by a comma-separated list. Each number stands for a doktype ID that should be added to the node top panel."                    data-flags="Type: string"                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/UserTsconfig/Options.html#confval-useroptions-pagetree-doktypestoshowinnewpagedragarea"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>. The
-same with <code class="code-inline code-inline-long"
-          translate="no"
-    >
-        options.<wbr>page<wbr>Tree.<wbr>doktypes<wbr>To<wbr>Show<wbr>In<wbr>New<wbr>Page<wbr>Drag<wbr>Area
-        <button class="btn btn-light"
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>. The
+same with <span class="code-inline" translate="no"><code>options.<wbr>page<wbr>Tree.<wbr>doktypes<wbr>To<wbr>Show<wbr>In<wbr>New<wbr>Page<wbr>Drag<wbr>Area</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="options.pageTree.doktypesToShowInNewPageDragArea"
                 data-shortdescription="TypoScript option"
                 data-details="If set, the node top panel feature can be configured by a comma-separated list. Each number stands for a doktype ID that should be added to the node top panel."                    data-flags="Type: string"                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/UserTsconfig/Options.html#confval-useroptions-pagetree-doktypestoshowinnewpagedragarea"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>.</p>
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>.</p>
 
 
     <p>An option with a placeholder in its path is found as the placeholder is
-written: <code class="code-inline code-inline-long"
-          translate="no"
-    >
-        mod.<wbr>wizards.<wbr>new<wbr>Content<wbr>Element.<wbr>wizard<wbr>Items.<wbr>group.<wbr>before
-        <button class="btn btn-light"
+written: <span class="code-inline" translate="no"><code>mod.<wbr>wizards.<wbr>new<wbr>Content<wbr>Element.<wbr>wizard<wbr>Items.<wbr>group.<wbr>before</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="mod.wizards.newContentElement.wizardItems.group.before"
                 data-shortdescription="TSconfig option"
                 data-details="Sorts [group] in front of the group given."                    data-flags="Type: string"                    data-morelink="https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/PageTsconfig/Mod/Wizards.html#confval-mod-wizards-newcontentelement-wizarditems-group-before"                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>,
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>,
 but not with a name in its place:
-<code class="code-inline code-inline-long"
-          translate="no"
-    >
-        mod.<wbr>wizards.<wbr>new<wbr>Content<wbr>Element.<wbr>wizard<wbr>Items.<wbr>common.<wbr>before
-        <button class="btn btn-light"
+<span class="code-inline" translate="no"><code>mod.<wbr>wizards.<wbr>new<wbr>Content<wbr>Element.<wbr>wizard<wbr>Items.<wbr>common.<wbr>before</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="mod.wizards.newContentElement.wizardItems.common.before"
                 data-shortdescription="Code written in TSconfig"
                 data-details="TypoScript Configuration directives."                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>.</p>
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>.</p>
 
 
-    <p>TSconfig the reference does not document stays code: <code class="code-inline code-inline-long"
-          translate="no"
-    >
-        mod.<wbr>web_<wbr>list.<wbr>no<wbr>View<wbr>With<wbr>Dok<wbr>Types
-        <button class="btn btn-light"
+    <p>TSconfig the reference does not document stays code: <span class="code-inline" translate="no"><code>mod.<wbr>web_<wbr>list.<wbr>no<wbr>View<wbr>With<wbr>Dok<wbr>Types</code><button type="button" class="code-inline-info"
                 aria-label="Open modal for code and class information"
                 data-bs-toggle="modal"
                 data-bs-target="#generalModal"
                 data-code="mod.web_list.noViewWithDokTypes"
                 data-shortdescription="Code written in TSconfig"
                 data-details="TypoScript Configuration directives."                data-bs-html="true"
-        ><i class="fa-regular fa-circle-question"></i></button></code>.</p>
+        ><i class="fa-regular fa-circle-question" aria-hidden="true"></i></button></span>.</p>
 
     </section>
     </section>

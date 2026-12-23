@@ -87,6 +87,10 @@ jobs:
           cache: "npm"
           cache-dependency-path: "packages/typo3-docs-theme/package-lock.json"
 
+      # The build copies the files of t3g/hottie-ui out of vendor/.
+      - name: "Install Composer dependencies (no scripts, no plugins)"
+        run: "composer install --no-interaction --no-progress --no-scripts --no-plugins --ignore-platform-reqs"
+
       - name: "Install npm dependencies (no install scripts)"
         working-directory: packages/typo3-docs-theme
         run: "npm ci --ignore-scripts"

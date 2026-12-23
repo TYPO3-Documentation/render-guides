@@ -42,7 +42,13 @@ function setup(currentUrl, dataCurrentVersion, versions) {
   versionSelect.setAttribute('data-current-version', dataCurrentVersion);
   versionSelect.setAttribute('data-override-url-self', currentUrl);
 
-  document.body.append(languageSelect, versionSelect);
+  versionSelect.dataset.ltsVersions = '14.3 13.4';
+
+  const versionState = document.createElement('span');
+  versionState.id = 'versionState';
+  versionState.hidden = true;
+
+  document.body.append(languageSelect, versionState, versionSelect);
 
   global.fetch = vi.fn(() =>
     Promise.resolve({ ok: true, json: () => Promise.resolve(versions) }));
@@ -123,6 +129,32 @@ describe('version switcher', () => {
     const order = (await runAndWait(count)).map(option => option.textContent);
 
     expect(order).toEqual(['main', '14.0', '13.4.21', '13.4', '13.3']);
+  });
+
+  it.each([
+    ['m/typo3/reference-typoscript', '14.3', 'Current version', 'badge badge-success'],
+    ['m/typo3/reference-typoscript', '13.4', 'LTS version', 'badge badge-success'],
+    ['c/typo3/cms-form', '13.4', 'LTS version', 'badge badge-success'],
+    ['m/typo3/reference-typoscript', '12.4', 'Old version', 'badge badge-warning'],
+    // An extension counts its own versions: its 13.4 is no LTS of TYPO3
+    ['p/netresearch/pkg', '13.4', 'Old version', 'badge badge-warning'],
+  ])('shows the state of %s %s', async (manual, version, text, className) => {
+    const versions = versionList(['12.4', '13.4', '14.3', 'main']);
+    const count = setup(`https://docs.typo3.org/${manual}/${version}/en-us/Index.html`, version, versions);
+    await runAndWait(count);
+
+    const badge = document.getElementById('versionState');
+    expect(badge.hidden).toBe(false);
+    expect(badge.textContent).toBe(text);
+    expect(badge.className).toBe(className);
+  });
+
+  it('shows no state for main', async () => {
+    const count = setup(
+      'https://docs.typo3.org/m/typo3/reference-typoscript/main/en-us/Index.html', 'main', versionList(['14.3', 'main']));
+    await runAndWait(count);
+
+    expect(document.getElementById('versionState').hidden).toBe(true);
   });
 
   it('does not throw on pages without the version switcher (e.g. search results)', () => {

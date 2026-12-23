@@ -23,7 +23,6 @@ const setupModalDom = () => {
         <span id="generalModalLabel"></span>
         <div id="generalModalContent"></div>
         <div id="generalModalCustomButtons"></div>
-        <div id="general-alert-success" class="d-none"></div>
       </div>`;
 };
 

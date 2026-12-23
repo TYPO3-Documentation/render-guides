@@ -1,7 +1,4 @@
 {% if node.target %}<a href="{{ node.target.url }}">{% endif %}
-{%- if node.hasOption('zoom') -%}
-<span data-zoom="{{ node.option('zoom') }}"{% if node.hasOption('gallery') %} data-gallery="{{ node.option('gallery') }}"{% endif %}{% if node.hasOption('zoom-factor') %} data-zoom-factor="{{ node.option('zoom-factor') }}"{% endif %}{% if node.hasOption('zoom-indicator') %} data-zoom-indicator="{{ node.option('zoom-indicator') }}"{% endif %}>
-{%- endif -%}
 {# Maps RST :align: values to CSS classes. Duplicated in figure.html.twig — keep in sync. #}
 {# See also: FigureDirective.php / ImageDirective.php for :class: float-left/right rewriting #}
 {%- set alignMap = {'left': 'float-start', 'right': 'float-end', 'center': 'align-center'} -%}
@@ -9,6 +6,14 @@
 {%- set classes = node.classesString|trim -%}
 {%- if alignClass and alignClass not in (classes ? classes|split(' ') : []) -%}
     {%- set classes = ([classes, alignClass]|join(' '))|trim -%}
+{%- endif -%}
+{%- set zoom = node.option('zoom') and not node.target -%}
+{%- if zoom -%}
+    {# The link takes the position, the image inside of it only its look #}
+    {%- set position = ['float-start', 'float-left', 'float-end', 'float-right', 'align-center'] -%}
+    {%- set all = classes|split(' ') -%}
+    {%- set classes = all|filter(class => class not in position)|join(' ') -%}
+    {{- include('body/lightbox-link.html.twig', {image: node, options: node, caption: node.option('alt')|default('')|e, linkClasses: all|filter(class => class in position)|join(' ')}) -}}
 {%- endif -%}
 <img
     src="{%- if node.value is external_target -%} {{ node.value }} {%- else -%} {{ asset(node.value) }} {%- endif -%}"
@@ -18,7 +23,7 @@
     {% if node.hasOption('title') %}title="{{ node.option('title') }}"{% endif%}
     {% if classes %}class="{{ classes }}"{% endif%}
 />
-{%- if node.hasOption('zoom') -%}
-</span>
+{%- if zoom -%}
+</a>
 {%- endif -%}
 {% if node.target %}</a>{% endif %}

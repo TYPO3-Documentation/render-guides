@@ -1,28 +1,22 @@
-{% if name == 'important' %}
-    {% set titleOfSeverity='Important' %}
-{% elseif name == 'danger' %}
-    {% set titleOfSeverity='Danger' %}
-{% elseif name == 'error' %}
-    {% set titleOfSeverity='Error' %}
-{% elseif name == 'attention' %}
-    {% set titleOfSeverity='Attention' %}
-{% elseif name == 'note' %}
-    {% set titleOfSeverity='Note' %}
-{% elseif name == 'warning' %}
-    {% set titleOfSeverity='Warning' %}
-{% elseif name == 'caution' %}
-    {% set titleOfSeverity='Caution' %}
-{% elseif name == 'hint' %}
-    {% set titleOfSeverity='Hint' %}
-{% elseif name == 'tip' %}
-    {% set titleOfSeverity='Tip' %}
-{% elseif name == 'seealso' %}
-    {% set titleOfSeverity='See also' %}
-{% endif %}
-
-<div class="admonition {{ name }}{{ class ? (' '~class) }}{% if node.classes %} {{ node.classesString }}{% endif %}" role="alert">
-    {% if titleOfSeverity %}<p class="admonition-title">{{ titleOfSeverity }}</p>
-    {% elseif title and isTitled %}<p class="admonition-title">{{ renderNode(title) }}</p>
-    {% endif %}
-    {{ renderNode(node) }}
+{%- set kinds = {
+    note: ['Note', 'info', 'fa-circle-info'],
+    hint: ['Hint', 'teal', 'fa-lightbulb'],
+    tip: ['Tip', 'teal', 'fa-lightbulb'],
+    seealso: ['See also', 'neutral', 'fa-book'],
+    important: ['Important', 'orange', 'fa-exclamation'],
+    attention: ['Attention', 'warning', 'fa-exclamation'],
+    caution: ['Caution', 'warning', 'fa-triangle-exclamation'],
+    warning: ['Warning', 'warning', 'fa-triangle-exclamation'],
+    danger: ['Danger', 'danger', 'fa-triangle-exclamation'],
+    error: ['Error', 'danger', 'fa-triangle-exclamation'],
+} -%}
+{%- set kind = kinds[name] ?? [null, 'neutral', 'fa-circle-info'] -%}
+<div class="notice notice-{{ kind[1] }}{{ class ? (' '~class) }}{% if node.classes %} {{ node.classesString }}{% endif %}" role="note">
+    <span class="notice-icon" aria-hidden="true"><i class="fa-solid {{ kind[2] }}"></i></span>
+    <div class="notice-body">
+        {% if kind[0] %}<p class="notice-title">{{ kind[0] }}</p>
+        {% elseif title and isTitled %}<p class="notice-title">{{ renderNode(title) }}</p>
+        {% endif %}
+        {{ renderNode(node) }}
+    </div>
 </div>

@@ -1,30 +1,28 @@
 <!-- content start -->
-                <section class="section" id="with-language-typoscript">
-            <h1>With language &quot;typoscript&quot;<a class="headerlink" href="#with-language-typoscript" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h1>
-            <section class="section" id="imports">
-            <h2>Imports<a class="headerlink" href="#imports" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
-            <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code class="hljs typoscript"><span class="hljs-name">@import '<span class="hljs-bullet">EXT:myproject/Configuration/TypoScript/*.typoscript</span>'</span>
+                <section id="with-language-typoscript">
+            <h1>With language &quot;typoscript&quot;<a class="headerlink heading-anchor" href="#with-language-typoscript" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h1>
+            <section id="imports">
+            <h2>Imports<a class="headerlink heading-anchor" href="#imports" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h2>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">typoscript</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs typoscript"><span class="hljs-name">@import '<span class="hljs-bullet">EXT:myproject/Configuration/TypoScript/*.typoscript</span>'</span>
 <span class="hljs-name">@import '<span class="hljs-bullet">./userIsLoggedIn.typoscript</span>'</span>
 <span class="hljs-name">@import "<span class="hljs-bullet">./subDirectory/*.setup.typoscript</span>"</span>
 
 <span class="hljs-name">&lt;INCLUDE_TYPOSCRIPT: source="<span class="hljs-bullet">FILE:EXT:my_extension/Configuration/TypoScript/myMenu.typoscript</span>"&gt;</span>
 <span class="hljs-name">&lt;INCLUDE_TYPOSCRIPT: source="<span class="hljs-bullet">DIR:fileadmin/templates/</span>" extensions="typoscript"&gt;</span>
 <span class="hljs-name">&lt;INCLUDE_TYPOSCRIPT: source="<span class="hljs-bullet">FILE:EXT:my_extension/Configuration/TypoScript/user.typoscript</span>" condition="<span class="hljs-meta">[frontend.user.isLoggedIn]</span>"&gt;</span></code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+</figure>
     </section>
-            <section class="section" id="conditions">
-            <h2>Conditions<a class="headerlink" href="#conditions" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
-            <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code class="hljs typoscript"><span class="hljs-meta">[date("j") == 9]</span>
+            <section id="conditions">
+            <h2>Conditions<a class="headerlink heading-anchor" href="#conditions" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h2>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">typoscript</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs typoscript"><span class="hljs-meta">[date("j") == 9]</span>
     <span class="hljs-comment"># ...</span>
 <span class="hljs-meta">[END]</span>
 
@@ -33,45 +31,33 @@
 <span class="hljs-meta">[ELSE]</span>
     <span class="hljs-comment"># ...</span>
 <span class="hljs-meta">[GLOBAL]</span></code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+</figure>
     </section>
-            <section class="section" id="quoting-of-sql-identifiers">
-            <h2>Quoting of SQL identifiers<a class="headerlink" href="#quoting-of-sql-identifiers" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
-            <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code class="hljs typoscript">select.where = (<span class="hljs-name">{#title}</span> LIKE <span class="hljs-name">{#%SOMETHING%}</span> AND NOT <span class="hljs-name">{#doktype}</span>)</code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+            <section id="quoting-of-sql-identifiers">
+            <h2>Quoting of SQL identifiers<a class="headerlink heading-anchor" href="#quoting-of-sql-identifiers" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h2>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">typoscript</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs typoscript">select.where = (<span class="hljs-name">{#title}</span> LIKE <span class="hljs-name">{#%SOMETHING%}</span> AND NOT <span class="hljs-name">{#doktype}</span>)</code></pre>
+</figure>
     </section>
-            <section class="section" id="variables">
-            <h2>Variables<a class="headerlink" href="#variables" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
-            <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code class="hljs typoscript">something = <span class="hljs-name">{$foo.bar}</span></code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+            <section id="variables">
+            <h2>Variables<a class="headerlink heading-anchor" href="#variables" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h2>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">typoscript</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs typoscript">something = <span class="hljs-name">{$foo.bar}</span></code></pre>
+</figure>
     </section>
-            <section class="section" id="comments">
-            <h2>Comments<a class="headerlink" href="#comments" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
-            <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code class="hljs typoscript"><span class="hljs-comment"># Some comment</span>
+            <section id="comments">
+            <h2>Comments<a class="headerlink heading-anchor" href="#comments" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h2>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">typoscript</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs typoscript"><span class="hljs-comment"># Some comment</span>
 
 something = 42 <span class="hljs-comment"># Some comment</span>
 
@@ -86,81 +72,59 @@ comment */</span>
 something = 42 <span class="hljs-comment">/* some
 multiline
 comment */</span> and more</code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+</figure>
     </section>
-            <section class="section" id="register">
-            <h2>Register<a class="headerlink" href="#register" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
-            <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code class="hljs typoscript">dataWrap = &lt;ul class="<span class="hljs-name">{register:ulClass}</span>"&gt;|&lt;/ul&gt;</code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+            <section id="register">
+            <h2>Register<a class="headerlink heading-anchor" href="#register" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h2>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">typoscript</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs typoscript">dataWrap = &lt;ul class="<span class="hljs-name">{register:ulClass}</span>"&gt;|&lt;/ul&gt;</code></pre>
+</figure>
     </section>
-            <section class="section" id="colors">
-            <h2>Colors<a class="headerlink" href="#colors" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
-            <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code class="hljs typoscript">something = <span class="hljs-number">#123</span>
+            <section id="colors">
+            <h2>Colors<a class="headerlink heading-anchor" href="#colors" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h2>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">typoscript</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs typoscript">something = <span class="hljs-number">#123</span>
 
 something = <span class="hljs-number">#abcdef</span>
 
 something = 1234 <span class="hljs-comment"># not recognized as color</span></code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+</figure>
     </section>
-            <section class="section" id="array-numbers">
-            <h2>Array numbers<a class="headerlink" href="#array-numbers" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
-            <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code class="hljs typoscript"><span class="hljs-title">10</span> = <span class="hljs-keyword">TEXT</span>
+            <section id="array-numbers">
+            <h2>Array numbers<a class="headerlink heading-anchor" href="#array-numbers" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h2>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">typoscript</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs typoscript"><span class="hljs-title">10</span> = <span class="hljs-keyword">TEXT</span>
 <span class="hljs-title">10</span>.value = something
 
 <span class="hljs-title">10</span> = <span class="hljs-keyword">TEXT</span>
 <span class="hljs-title">10</span> {
     value = something
 }</code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+</figure>
     </section>
-            <section class="section" id="keywords">
-            <h2>Keywords<a class="headerlink" href="#keywords" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline">&nbsp;<i class="fa-solid fa-link"></i></a></h2>
-            <div class="code-block-wrapper" translate="no">
-
-    <pre class="code-block"><code class="hljs typoscript"><span class="hljs-title">10</span> = <span class="hljs-keyword">TEXT</span>
+            <section id="keywords">
+            <h2>Keywords<a class="headerlink heading-anchor" href="#keywords" data-bs-toggle="modal" data-bs-target="#linkReferenceModal"  title="Reference this headline"><i class="fa-solid fa-link" aria-hidden="true"></i></a></h2>
+            <figure class="code-block" translate="no">
+    <figcaption class="code-block-head">
+        <span class="code-block-title">typoscript</span>        <button type="button" class="code-copy-button" data-copy-code><i class="icon fa-regular fa-copy" aria-hidden="true"></i><span>Copy</span></button>
+    </figcaption>
+        <pre tabindex="0"><code class="hljs typoscript"><span class="hljs-title">10</span> = <span class="hljs-keyword">TEXT</span>
 
 <span class="hljs-title">10</span> = <span class="hljs-keyword">GIFBUILDER</span>
 
 <span class="hljs-title">10</span> = <span class="hljs-keyword">TMENU</span>
 
 <span class="hljs-title">10</span> = <span class="hljs-keyword">NO</span></code></pre>
-    <div class="code-block-actions">        <button class="code-block-copy" title="Copy to clipboard">
-            <i class="icon fa-regular fa-copy code-block-copy-icon"></i>
-            <i class="fa-solid fa-check code-block-check-icon code-block-hide"></i>
-        </button>
-        <span class="code-block-check-tooltip code-block-hide" aria-live="polite">Copied!</span>
-    </div>
-</div>
+</figure>
     </section>
     </section>
         <!-- content end -->
