@@ -112,6 +112,55 @@ repositories. Their `composer.json` files are kept in sync by
 roles, node renderers, Twig templates and the SCSS. `packages/typo3-docs-theme-md`
 renders Markdown beside the HTML.
 
+## Updating dependencies
+
+Composer resolves for the PHP version in `config.platform.php` of the root
+`composer.json`, whichever PHP runs it. `config.platform` fixes only the PHP
+version. `phpdocumentor/dev-server` also requires `ext-inotify` and
+`ext-pcntl`, so on a host without them `composer update` stops. Add
+`--ignore-platform-req=ext-inotify --ignore-platform-req=ext-pcntl` to every
+`composer update`, `require`, `remove` and `install`. The `Makefile` installs
+with `--ignore-platform-reqs`.
+Without Composer on the host, run each `composer` command through the image
+that the `Makefile` uses, and keep the flags, because that image lacks both
+extensions as well:
+
+    docker run -i --rm --user $(id -u):$(id -g) -v$PWD:/app composer:2 composer …
+
+**Update only the packages the change is about.** `composer update <package>
+-W` moves that package and its dependencies, root requirements included. A
+full `composer update` moves everything, and a new `phpdocumentor/guides` can
+change the rendered output and with it the integration fixtures of a pull
+request that is about something else. This also applies when the PHP floor
+changes: raise `require.php` and `config.platform.php` together, and update
+only the packages that the new floor makes necessary. Raise other requirements
+in a change of their own. Raise `php` in every `packages/*/composer.json` as
+well: `make test-monorepo` fails while they differ from the root, and
+`make monorepo` copies their value back into the root. The PHP version also
+appears in other files, such as the Docker images, the CI workflows,
+`phpstan.neon` and `.ddev/config.yaml`. `git show --stat 388892f0` lists the
+files that the raise to PHP 8.4 changed. Not every change in that commit is a
+version string.
+
+`composer update --lock` moves no package: it rewrites the hash and refreshes
+package metadata such as mirrors and URLs.
+
+**Resolve a conflict in `composer.lock` by resolving again, not by editing
+it.** During a rebase `--ours` is the branch you rebase onto, so take its lock
+file and run the branch's own update again. During a `git merge` the sides
+swap: there `--theirs` is `main`. If `composer.json` conflicts as
+well, resolve it first and `git add composer.json`, because the update reads
+it. `GIT_EDITOR=true` keeps the commit message, so `git rebase --continue`
+opens no editor. Then:
+
+    git checkout --ours composer.lock
+    composer update <package> -W --ignore-platform-req=ext-inotify --ignore-platform-req=ext-pcntl
+    git add composer.lock
+    GIT_EDITOR=true git rebase --continue
+
+After any rebase that changed `composer.lock`, run `composer install` with the
+same two flags: `vendor/` is not part of the rebase.
+
 ## Commits and pull requests
 
 The documentation's commit conventions apply here too: see
