@@ -12,7 +12,7 @@
     "devDependencies": {
         "@stylistic/stylelint-plugin": "^6.1.0",
         "@testing-library/react": "^16.3.3",
-        "@vitejs/plugin-react": "^6.3.1",
+        "@vitejs/plugin-react": "^6.4.0",
         "jsdom": "^31.3.0",
         "postcss-scss": "^4.0.9",
         "sass": "^1.109.0",
