@@ -131,6 +131,11 @@ class Typo3DocsThemeExtension extends Extension implements PrependExtensionInter
                         // The fields ".. confval::" may carry besides its own,
                         // empty to check none. @see ConfvalFields
                         'confval_fields' => $this->getConfigValue($configs, 'confval_fields', ''),
+                        'lint' => $this->getConfigValue($configs, 'lint', 'false'),
+                        'lint_discouraged_phrases' => $this->getConfigValue($configs, 'lint_discouraged_phrases', ''),
+                        'lint_heading_allowed_words' => $this->getConfigValue($configs, 'lint_heading_allowed_words', ''),
+                        // Comma-separated rule names to leave out, @see AbstractHeadingLintTransformer::getRuleName()
+                        'lint_skip_rules' => $this->getConfigValue($configs, 'lint_skip_rules', ''),
                     ],
                 ],
             );
