@@ -16,7 +16,7 @@
         "jsdom": "^31.3.0",
         "postcss-scss": "^4.0.9",
         "sass": "^1.109.0",
-        "stylelint": "^18.2.0",
+        "stylelint": "^18.3.0",
         "vite": "^8.4.5",
         "vitest": "^5.1.2"
     },
