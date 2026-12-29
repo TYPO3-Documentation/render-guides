@@ -25914,9 +25914,6 @@ figure.uml-diagram {
   flex-wrap: wrap;
   gap: 0.3rem;
 }
-.search-modal__scope p {
-  margin: 0;
-}
 .search-modal__scope-title {
   color: #ff8700;
 }
@@ -25984,6 +25981,15 @@ figure.uml-diagram {
   background-color: #e9ecef;
   margin: 0.5rem 1rem;
 }
+.search-modal__unavailable {
+  margin: 0;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: #6c757d;
+}
+.search-modal__unavailable:empty {
+  display: none;
+}
 .search-modal__loading {
   display: flex;
   flex-direction: column;
@@ -26005,7 +26011,12 @@ figure.uml-diagram {
 .suggest-row {
   display: flex;
   align-items: center;
+  width: 100%;
   padding: 0.75rem 1rem;
+  border: 0;
+  background-color: transparent;
+  color: inherit;
+  text-align: start;
   min-height: 50px;
   cursor: pointer;
   transition: background-color 0.2s ease;
@@ -26072,9 +26083,6 @@ figure.uml-diagram {
   padding: 0.5rem;
   font-size: 0.875rem;
   color: #6c757d;
-}
-.suggest-row p {
-  margin: 0;
 }
 .suggest-row ul {
   margin: 0;

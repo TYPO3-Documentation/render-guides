@@ -54,12 +54,12 @@
     tocToggle.setAttribute('aria-expanded', tocCollapse.classList.contains('show'));
   }
 
-  // Mobile search toggle: forwards to the GlobalSearch trigger button, which opens the search modal directly
+  // Mobile search toggle: forwards to the <docs-search> button, which opens the search modal directly
   function makeSearchToggle() {
     const searchToggle = document.getElementById('search-toggle');
     if (!searchToggle) return;
     searchToggle.addEventListener('click', () => {
-      document.getElementById('global-search-root')?.querySelector('button')?.click();
+      document.querySelector('docs-search > button')?.click();
     }, true);
   }
 

@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+## Description: Pick the search backend of a local render
+## Usage: search-backend [prod|local|off|<url>]
+## Example: "ddev search-backend local"
+##
+## Sets where suggestions come from and where "Search all" and the other
+## search rows lead.
+##
+## prod   docs.typo3.org (the default)
+## local  ../t3docs-search-indexer, which has to run in DDEV with an index
+## off    no suggestions, as when the backend is down
+## <url>  any t3docs-search-indexer that both the web container and the
+##        browser reach at this URL
+##
+## Without an argument, prints the current backend. The choice is kept in
+## .ddev/config.search-backend.yaml, which git ignores, and takes effect
+## after the restart this command does.
+
+set -euo pipefail
+
+file=.ddev/config.search-backend.yaml
+
+if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
+  sed -n 's/^## //p' "$0"
+  exit 0
+fi
+
+if [ $# -eq 0 ]; then
+  sed -n 's/^  - DOCS_SEARCH_BACKEND=//p' "$file" 2>/dev/null | grep . || echo "prod"
+  exit 0
+fi
+
+case "$1" in
+  prod) rm -f "$file" ;;
+  # DDEV projects share a network; inside it, *.ddev.site names the web container itself.
+  local)
+    backend=http://ddev-t3docs-search-indexer-web
+    public_url=https://t3docs-search-indexer.ddev.site
+    ;;
+  off) backend=off ;;
+  http://*|https://*) backend="$1" ;;
+  *)
+    echo "error: unknown backend: $1" >&2
+    echo "Usage: ddev search-backend [prod|local|off|<url>]" >&2
+    exit 2
+    ;;
+esac
+
+if [ "$1" != prod ]; then
+  {
+    printf 'web_environment:\n  - DOCS_SEARCH_BACKEND=%s\n' "$backend"
+    # The results page is opened by the browser, which knows the indexer by its *.ddev.site name.
+    if [ -n "${public_url:-}" ]; then
+      printf '  - DOCS_SEARCH_PUBLIC_URL=%s\n' "$public_url"
+    fi
+  } > "$file"
+fi
+
+ddev restart

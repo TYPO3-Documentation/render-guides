@@ -21,14 +21,14 @@ final class CopyResources
 
     /**
      * The proxies fetch what only docs.typo3.org may fetch of itself: the menu
-     * of all documentation, and the versions of a manual. A page rendered
+     * of all documentation, the versions of a manual, and search suggestions. A page rendered
      * anywhere else is refused by the browser as a foreign origin, so it asks
      * its own server instead, which passes the request on. They are PHP, so
      * they do nothing on a server that only serves files, and they have no
      * place in a deployed render, which needs no proxy.
      */
     private const PROXY_SOURCE_PATH = '../../assets/js';
-    private const PROXY_FILE_NAMES = ['menu-proxy.php', 'versions-proxy.php'];
+    private const PROXY_FILE_NAMES = ['menu-proxy.php', 'search-proxy.php', 'versions-proxy.php'];
 
     public function __construct(
         private readonly LoggerInterface $logger,
