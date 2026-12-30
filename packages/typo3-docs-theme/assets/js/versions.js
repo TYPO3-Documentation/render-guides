@@ -67,8 +67,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
           if (versions && versions.length > 0) {
             renderVersionSelect(versions);
-            const firstVersionUrl = toAbsoluteUrl(versions[0].url);
-            window.location.href = firstVersionUrl;
+            // The same version in the other language, or else its newest.
+            const sorted = [...versions].sort((a, b) => compareVersionsDescending(a.version, b.version));
+            const currentVersion = getVersionFromUrl(currentURL);
+            const target = sorted.find(item => item.version === currentVersion) ?? sorted[0];
+            window.location.href = toAbsoluteUrl(target.url);
           }
         });
       }
@@ -180,11 +183,10 @@ document.addEventListener('DOMContentLoaded', () => {
     return b.localeCompare(a);
   }
 
+  // Against the page the switcher stands for, so a local render links to docs.typo3.org.
   function toAbsoluteUrl(url) {
     try {
-      const link = document.createElement('a');
-      link.href = url;
-      return link.href;
+      return new URL(url, currentURL).href;
     } catch {
       return url;
     }
