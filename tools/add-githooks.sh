@@ -4,23 +4,24 @@ set -e
 # Get directory of this file.
 SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
 
-# Ensure to be in the parent of this directory (where .git is located)
-cd $SCRIPT_DIR/../
+cd "$SCRIPT_DIR/../"
 
-if [ ! -d .git ] || [ ! -d .git/hooks ] ; then
-    echo "There is no .git(/hooks) directory to operate on."
-    echo "Run via ./tools/add-githooks.sh on parent directory."
-    exit 1;
+# Ask git for the hooks directory: in a linked worktree .git is a file, and
+# the hooks live in the common git directory.
+if ! HOOKS_DIR=$(git rev-parse --git-path hooks 2>/dev/null) ; then
+    echo "This is not a git repository: $(pwd)"
+    exit 1
 fi
+mkdir -p "$HOOKS_DIR"
 
 useGithookTemplate() {
     hook="$1"
-    githook=".git/hooks/$hook"
-    if [ -f $githook ] ; then
+    githook="$HOOKS_DIR/$hook"
+    if [ -f "$githook" ] ; then
         echo "$githook already exists. Please maintain manually."
     else
-        cp ./tools/githook-templates/$hook $githook
-        chmod 755 $githook
+        cp "./tools/githook-templates/$hook" "$githook"
+        chmod 755 "$githook"
         echo "Created $githook from template."
     fi
 }
