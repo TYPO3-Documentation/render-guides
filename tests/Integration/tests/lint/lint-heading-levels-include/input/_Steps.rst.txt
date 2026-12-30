@@ -1,0 +1,6 @@
+..  _included-deep:
+
+Included deep heading
+~~~~~~~~~~~~~~~~~~~~~
+
+included text.
